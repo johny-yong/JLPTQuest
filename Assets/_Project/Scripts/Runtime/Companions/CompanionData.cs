@@ -9,6 +9,18 @@ namespace JLPTQuest
         Edit the lines straight in the Inspector, no code needed. Lines can use {floor}, {title} and {name}.
         One line is picked from each list, and it stays the same for the whole day so Home doesn't flicker.
     */
+    [Serializable]
+    public class CompanionAnimationSpeeds
+    {
+        [Min(1f)] public float homeIdle = 4f;
+        [Min(1f)] public float companionPageIdle = 4f;
+        [Min(1f)] public float battleIdle = 4f;
+        [Min(1f)] public float attack = 16f;
+        [Min(1f)] public float block = 16f;
+        [Min(1f)] public float hurt = 16f;
+        [Min(1f)] public float cheer = 16f;
+    }
+
     [CreateAssetMenu(menuName = "JLPT Quest/Companion", fileName = "Companion")]
     public class CompanionData : ScriptableObject
     {
@@ -21,6 +33,21 @@ namespace JLPTQuest
         [TextArea(2, 5)] public string blurb;
 
         [Header("Art")]
+        public Sprite[] idleFrames, attackFrames, blockFrames, hurtFrames, cheerFrames, homeFrames;
+
+        [Header("Animation Speeds (Frames Per Second)")]
+        public CompanionAnimationSpeeds animationSpeeds = new CompanionAnimationSpeeds();
+
+        [Header("Everyday Conversation")]
+        [TextArea(1, 3)] public List<string> everydayConversation = new List<string>();
+
+        public string NextConversation(ref int index)
+        {
+            if (everydayConversation == null || everydayConversation.Count == 0) return null;
+            index %= everydayConversation.Count;
+            return everydayConversation[index++];
+        }
+
         public Sprite portrait; //Full body on a transparent background
         public bool artFacesLeft; //Ticked flips the art so they face right, toward the enemy
         public Sprite avatar; //Head and shoulders for speech rows. Empty crops the portrait

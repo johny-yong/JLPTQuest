@@ -32,14 +32,28 @@ namespace JLPTQuest
             tapArea.onClick.AddListener(TryClose);
         }
 
-        public void Show(RoundResult result, float minSeconds, float autoSeconds, Action onClosed)
+        public static Button CreateReviewButton(Button template)
+        {
+            Button button = Instantiate(template, template.transform.parent);
+            button.name = "Review mistakes";
+            button.onClick = new Button.ButtonClickedEvent();
+            button.GetComponentInChildren<TMP_Text>().text = "Review mistakes";
+            var rect = (RectTransform)button.transform;
+            float height = rect.anchorMax.y - rect.anchorMin.y;
+            var offset = new Vector2(0f, height + 0.015f);
+            rect.anchorMin -= offset;
+            rect.anchorMax -= offset;
+            return button;
+        }
+
+        public void Show(RoundResult result, float minSeconds, float autoSeconds, Action onClosed, string heading = null)
         {
             this.minSeconds = minSeconds;
             this.autoSeconds = autoSeconds;
             this.onClosed = onClosed;
 
             QuestionData question = result.round.question;
-            header.text = (result.timedOut ? "Time's up" : "Not quite") + (result.playerDamage > 0 ? "   -" + result.playerDamage + " HP" : string.Empty);
+            header.text = heading ?? (result.timedOut ? "Time's up" : "Not quite") + (result.playerDamage > 0 ? "   -" + result.playerDamage + " HP" : string.Empty);
             sentence.Markup = PromptDisplay.Filled(question.prompt, result.round.CorrectOption);
             translation.text = question.english;
             translation.gameObject.SetActive(!string.IsNullOrWhiteSpace(question.english));

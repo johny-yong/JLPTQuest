@@ -40,6 +40,10 @@ namespace JLPTQuest
 
         private BattleSession session;
         private StagePlan plan;
+        private readonly List<QuestionData> missed = new List<QuestionData>();
+        private readonly System.Random reviewRandom = new System.Random();
+        private int reviewIndex;
+        private QuestionRound reviewRound;
         private bool paused;
         private bool introducing; //A new-grammar card is up, the clock waits for it
         private string lastMissedGrammar; //Read the scroll after a defeat opens on this one
@@ -95,6 +99,8 @@ namespace JLPTQuest
             StopAllCoroutines();
             Unhook();
             paused = false;
+            missed.Clear();
+            reviewRound = null;
             lastMissedGrammar = null;
             Time.timeScale = 1f;
             pauseView.Hide();
@@ -134,7 +140,17 @@ namespace JLPTQuest
 
         private void OnPicked(int index)
         {
-            session?.Answer(index);
+            if (reviewRound == null)
+            {
+                session?.Answer(index);
+                return;
+            }
+
+            QuestionRound round = reviewRound;
+            reviewRound = null;
+            var result = new RoundResult { round = round, chosenIndex = index, correct = index == round.correctIndex };
+            answerTiles.ShowResult(result);
+            teachCard.Show(result, config.teachMinSeconds, 0f, ShowReviewQuestion, result.correct ? "Correct" : "Review the rule");
         }
 
         private void OnHintPicked(HintKind kind)
@@ -198,7 +214,14 @@ namespace JLPTQuest
         private void OnRoundResolved(RoundResult result)
         {
             answerTiles.ShowResult(result);
-            if (!result.correct && !string.IsNullOrEmpty(result.round.question.grammar)) lastMissedGrammar = result.round.question.grammar;
+            if (!result.correct)
+            {
+                QuestionData question = result.round.question;
+                if (!string.IsNullOrEmpty(question.grammar)) lastMissedGrammar = question.grammar;
+                if (!missed.Exists(previous => previous == question ||
+                    (!string.IsNullOrEmpty(question.grammar) && previous.grammar == question.grammar)))
+                    missed.Add(question);
+            }
             questionCard.Reveal(result.round.CorrectOption);
             enemyView.Refresh(session.Enemy);
             playerHud.Refresh(session.Player);
@@ -274,13 +297,13 @@ namespace JLPTQuest
             Action onNext = null;
             if (next != null) onNext = () => PlayStage(next);
             string heading = plan.stage.title + (difficulty == Difficulty.Normal ? " cleared!" : " cleared on " + DifficultyText.Name(difficulty) + "!");
-            victory.Show(heading, stars, StatsLine(), WordSeals(), StartStage, onNext, BackToTower);
+            victory.Show(heading, stars, StatsLine(), WordSeals(), StartStage, onNext, BackToTower, ReviewAction());
         }
 
         private void ShowDefeat()
         {
             string detail = "Wave " + (session.WaveIndex + 1) + "/" + session.WaveCount + "  ·  " + session.CurrentEnemy.displayName + " won this time\n" + StatsLine();
-            defeat.Show("Out of HP", detail, StartStage, BackToTower, ReadScroll);
+            defeat.Show("Out of HP", detail, StartStage, BackToTower, ReadScroll, ReviewAction());
         }
 
         //Time scale 0 stops the question clock and every WaitForSeconds in here and the views in one go
@@ -307,6 +330,38 @@ namespace JLPTQuest
             session.Calm = GameSettings.CalmMode;
             questionCard.SetCalm(session.Calm);
             hintBar.Refresh(session);
+        }
+
+        private Action ReviewAction()
+        {
+            if (missed.Count == 0) return null;
+            return () =>
+            {
+                victory.Hide();
+                defeat.Hide();
+                reviewIndex = 0;
+                questionCard.SetCalm(true);
+                ShowReviewQuestion();
+            };
+        }
+
+        private void ShowReviewQuestion()
+        {
+            if (reviewIndex == missed.Count)
+            {
+                answerTiles.Clear();
+                questionCard.Clear();
+                victory.SetVisible(session.Phase == BattlePhase.StageCleared);
+                defeat.SetVisible(session.Phase == BattlePhase.Defeated);
+                return;
+            }
+
+            QuestionData original = missed[reviewIndex++];
+            QuestionData practice = ScrollPlan.ExampleFor(database, original.grammar, original.id) ?? original;
+            reviewRound = ChoiceBuilder.Build(practice, reviewRandom, config.rules.normal.choices, 0f, reviewIndex);
+            waveLabel.text = "Review " + reviewIndex + "/" + missed.Count;
+            questionCard.Show(reviewRound);
+            answerTiles.Show(reviewRound.options, practice.format == QuestionFormat.Parry);
         }
 
         private void ReadScroll()

@@ -163,7 +163,7 @@ namespace JLPTQuest
             DifficultyRules level = rules.For(Difficulty);
             Round = ChoiceBuilder.Build(question, random, level.choices, 0f, roundCount);
             Round.isParry = parry;
-            Round.StartClock(rules.TimeLimit(question, Round.options, parry) + level.extraSeconds); //Longer questions and replies get more time, so do the extra tiles on Hard
+            Round.StartClock(rules.TimeLimit(question, Round.options, parry) + rules.ChoiceAllowance(level, Round.options.Count)); //Longer questions and replies get more time, so do the extra tiles on Hard
             Phase = BattlePhase.Asking;
             RoundStarted?.Invoke(Round);
         }

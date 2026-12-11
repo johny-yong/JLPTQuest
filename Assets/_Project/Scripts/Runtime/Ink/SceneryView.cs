@@ -37,6 +37,25 @@ namespace JLPTQuest
 
         private static readonly List<SceneryView> live = new List<SceneryView>();
 
+        private Image valley;
+
+        void Awake()
+        {
+            Sprite art = Resources.Load<Sprite>("RiverValley");
+            if (art == null) return;
+            var go = new GameObject("River valley", typeof(RectTransform), typeof(Image));
+            valley = go.GetComponent<Image>();
+            valley.raycastTarget = false;
+            valley.sprite = art;
+            var rect = valley.rectTransform;
+            rect.SetParent(sky.transform, false);
+            rect.anchorMin = new Vector2(0f, celestialShift == Vector2.zero ? 0f : 0.44f);
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            foreach (var layer in new[] { farHills, nearHills, torii, hillMist })
+                if (layer != null) layer.gameObject.SetActive(false);
+        }
+
         private TimeOfDay shown;
         private bool applied;
         private float nextCheck;
@@ -90,6 +109,7 @@ namespace JLPTQuest
             if (look == null) return;
 
             SceneTint tint = look.For(now);
+            if (valley != null) valley.color = Color.Lerp(Color.white, tint.sky[0], now == TimeOfDay.Night ? 0.7f : 0.18f);
             int n = tint.sky.Length;
             var colors = new Color[n + 1];
             var stops = new float[n + 1];

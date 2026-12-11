@@ -25,6 +25,8 @@ namespace JLPTQuest
         private Action onNext;
         private Action onTower;
 
+        private Button reviewButton;
+
         void Awake()
         {
             againButton.onClick.AddListener(() =>
@@ -37,15 +39,19 @@ namespace JLPTQuest
                 Hide();
                 onNext?.Invoke();
             });
+            reviewButton = TeachCardView.CreateReviewButton(towerButton);
             towerButton.onClick.AddListener(() => onTower?.Invoke());
         }
 
         //onNext null hides the Next button, there's no floor after this one
-        public void Show(string heading, bool[] earned, string stats, IList<string> wordSeals, Action onAgain, Action onNext, Action onTower)
+        public void Show(string heading, bool[] earned, string stats, IList<string> wordSeals, Action onAgain, Action onNext, Action onTower, Action onReview = null)
         {
             this.onAgain = onAgain;
             this.onNext = onNext;
             this.onTower = onTower;
+            reviewButton.onClick.RemoveAllListeners();
+            reviewButton.gameObject.SetActive(onReview != null);
+            if (onReview != null) reviewButton.onClick.AddListener(() => onReview());
             title.text = heading;
 
             //Earned stars in gold, missed ones faint, and the note under each says what it was for
@@ -72,7 +78,7 @@ namespace JLPTQuest
             SetVisible(false);
         }
 
-        private void SetVisible(bool visible)
+        public void SetVisible(bool visible)
         {
             group.alpha = visible ? 1f : 0f;
             group.blocksRaycasts = visible;

@@ -15,6 +15,33 @@ namespace JLPTQuest
         [SerializeField] private TMP_Text skillName;
         [SerializeField] private TMP_Text skillText;
 
+        public override void Init(MenuRouter router)
+        {
+            base.Init(router);
+            if (art != null)
+            {
+                art.raycastTarget = true;
+                var button = art.GetComponent<Button>() ?? art.gameObject.AddComponent<Button>();
+                button.transition = Selectable.Transition.None;
+                button.onClick.AddListener(() =>
+                {
+                    string line = Router.Companion?.NextConversation(ref conversationIndex);
+                    if (line != null) about.text = line;
+                });
+            }
+        }
+
+        private int conversationIndex;
+        private float idleTime;
+        void Update()
+        {
+            if (!IsOpen) return;
+            var frames = Router?.Companion?.idleFrames;
+            if (art == null || frames == null || frames.Length == 0) return;
+            idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.companionPageIdle)) % frames.Length;
+            art.sprite = frames[(int)idleTime];
+        }
+
         public override void Open()
         {
             base.Open();

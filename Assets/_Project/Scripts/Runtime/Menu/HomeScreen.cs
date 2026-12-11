@@ -32,8 +32,30 @@ namespace JLPTQuest
         public override void Init(MenuRouter router)
         {
             base.Init(router);
+            if (companionArt != null)
+            {
+                companionArt.raycastTarget = true;
+                var button = companionArt.GetComponent<Button>() ?? companionArt.gameObject.AddComponent<Button>();
+                button.transition = Selectable.Transition.None;
+                button.onClick.AddListener(() =>
+                {
+                    string line = Router.Companion?.NextConversation(ref conversationIndex);
+                    if (line != null) speech.text = line;
+                });
+            }
             continueButton.onClick.AddListener(() => Router.PreviewFloor(next));
             sealsButton.onClick.AddListener(() => Router.Show(MenuScreen.Codex));
+        }
+
+        private int conversationIndex;
+        private float idleTime;
+        void Update()
+        {
+            if (!IsOpen) return;
+            var frames = Router?.Companion?.homeFrames;
+            if (companionArt == null || frames == null || frames.Length == 0) return;
+            idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.homeIdle)) % frames.Length;
+            companionArt.sprite = frames[(int)idleTime];
         }
 
         public override void Open()

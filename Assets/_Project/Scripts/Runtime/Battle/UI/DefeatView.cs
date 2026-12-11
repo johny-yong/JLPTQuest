@@ -19,6 +19,8 @@ namespace JLPTQuest
         private Action onTower;
         private Action onScroll;
 
+        private Button reviewButton;
+
         void Awake()
         {
             retryButton.onClick.AddListener(() =>
@@ -26,14 +28,18 @@ namespace JLPTQuest
                 Hide();
                 onRetry?.Invoke();
             });
+            reviewButton = TeachCardView.CreateReviewButton(towerButton);
             towerButton.onClick.AddListener(() => onTower?.Invoke());
             scrollButton.onClick.AddListener(() => onScroll?.Invoke());
         }
 
-        public void Show(string heading, string detail, Action onRetry, Action onTower, Action onScroll)
+        public void Show(string heading, string detail, Action onRetry, Action onTower, Action onScroll, Action onReview = null)
         {
             this.onRetry = onRetry;
             this.onTower = onTower;
+            reviewButton.onClick.RemoveAllListeners();
+            reviewButton.gameObject.SetActive(onReview != null);
+            if (onReview != null) reviewButton.onClick.AddListener(() => onReview());
             this.onScroll = onScroll;
             title.text = heading;
             subtitle.text = detail;
@@ -45,7 +51,7 @@ namespace JLPTQuest
             SetVisible(false);
         }
 
-        private void SetVisible(bool visible)
+        public void SetVisible(bool visible)
         {
             group.alpha = visible ? 1f : 0f;
             group.blocksRaycasts = visible;

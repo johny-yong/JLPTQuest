@@ -19,6 +19,74 @@ MonoBehaviour:
   role: Dragon scribe
   blurb: Brush-spear swordsman. Strikes when you answer right, blocks with you on
     a parry, and cuts in on counters and every 5th Perfect.
+  idleFrames:
+  - {fileID: 21300010, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300011, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300012, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300013, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300014, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300015, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300016, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  - {fileID: 21300017, guid: 9697b924856f95db9fb8b63ad1793be9, type: 3}
+  attackFrames:
+  - {fileID: 21300010, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300011, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300012, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300013, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300014, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300015, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300016, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  - {fileID: 21300017, guid: 17cea4b02f55b7637eea7abf42071da0, type: 3}
+  blockFrames:
+  - {fileID: 21300010, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300011, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300012, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300013, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300014, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300015, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300016, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  - {fileID: 21300017, guid: 0071a17170d99ed672f2941522581074, type: 3}
+  hurtFrames:
+  - {fileID: 21300010, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300011, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300012, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300013, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300014, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300015, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300016, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  - {fileID: 21300017, guid: eb8c26e4de546c0a7c842c47dcdda269, type: 3}
+  cheerFrames:
+  - {fileID: 21300010, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300011, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300012, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300013, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300014, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300015, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300016, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  - {fileID: 21300017, guid: 8fa310df7cf992a5bd6d6984df0830e0, type: 3}
+  homeFrames:
+  - {fileID: 21300010, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300011, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300012, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300013, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300014, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300015, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300016, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  - {fileID: 21300017, guid: ae1724eacb2fbc07718d11677df3ef6e, type: 3}
+  animationSpeeds:
+    homeIdle: 12
+    companionPageIdle: 12
+    battleIdle: 12
+    attack: 12
+    block: 12
+    hurt: 12
+    cheer: 12
+  everydayConversation:
+  - I washed my brush this morning. Somehow the ink still found my sleeve.
+  - See that bridge? The planks sound different when it rains.
+  - I tried drawing a sparrow. It came out looking like a very small dragon.
+  - The tea is ready. Shall we take a minute before the next floor?
+  - My tail gives me away every time I try to sneak past the lanterns.
   portrait: {fileID: 21300000, guid: 58df040316ece284bb6e29914705fe85, type: 3}
   artFacesLeft: 0
   avatar: {fileID: 0}

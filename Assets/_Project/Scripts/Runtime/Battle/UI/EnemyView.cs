@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using UnityEngine.UI;
 using UnityEngine;
 
 namespace JLPTQuest
@@ -19,13 +20,44 @@ namespace JLPTQuest
         [SerializeField] private float damageRise = 90f;
         [SerializeField] private float damageSeconds = 0.7f;
 
+        private Image illustration;
+        private Image brushMark;
+        private Sprite slash, ring, stamp;
+        private int strikeCount;
+        private readonly Image[] flecks = new Image[7];
+
         private Vector2 damageStart;
         private Coroutine damageRoutine;
 
         void Awake()
         {
+            illustration = AddImage("Yokai", body.transform);
+            illustration.preserveAspect = true;
+            RectTransform art = illustration.rectTransform;
+            art.anchorMin = Vector2.zero;
+            art.anchorMax = Vector2.one;
+            art.offsetMin = art.offsetMax = Vector2.zero;
+            brushMark = AddImage("Brush impact", art);
+            brushMark.enabled = false;
+            slash = Resources.Load<Sprite>("ImpactStroke");
+            ring = Resources.Load<Sprite>("ImpactBrushRing");
+            stamp = Resources.Load<Sprite>("ImpactHanko");
+            for (int i = 0; i < flecks.Length; i++)
+            {
+                flecks[i] = AddImage("Ink fleck", art);
+                flecks[i].enabled = false;
+            }
             damageStart = damageLabel.rectTransform.anchoredPosition;
             damageLabel.alpha = 0f;
+        }
+
+        private static Image AddImage(string label, Transform parent)
+        {
+            var go = new GameObject(label, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            Image image = go.GetComponent<Image>();
+            image.raycastTarget = false;
+            return image;
         }
 
         public void Show(EnemyData data, EnemyState state)
@@ -33,6 +65,13 @@ namespace JLPTQuest
             StopAllCoroutines();
             damageRoutine = null;
 
+            brushMark.enabled = false;
+            illustration.sprite = Resources.Load<Sprite>("Enemies/" + data.id);
+            illustration.enabled = illustration.sprite != null;
+            eyes.enabled = nose.enabled = mouth.enabled = !illustration.enabled;
+            illustration.rectTransform.localRotation = Quaternion.identity;
+            illustration.rectTransform.localScale = Vector3.one;
+            foreach (Image fleck in flecks) fleck.enabled = false;
             eyes.text = data.faceEyes;
             nose.text = data.faceNose;
             mouth.text = data.faceMouth;
@@ -75,21 +114,52 @@ namespace JLPTQuest
             damageLabel.text = text;
             damageLabel.color = hit.perfect ? InkColors.GoldLight : InkColors.Moon;
             if (damageRoutine != null) StopCoroutine(damageRoutine);
-            damageRoutine = StartCoroutine(FloatDamage());
+            damageRoutine = StartCoroutine(FloatDamage(counter, hit.perfect));
         }
 
-        private IEnumerator FloatDamage()
+        private IEnumerator FloatDamage(bool counter, bool perfect)
         {
             RectTransform rect = damageLabel.rectTransform;
+            float diagonal = (++strikeCount % 2 == 0) ? 32f : -25f;
+            brushMark.sprite = counter ? ring : perfect ? stamp : slash;
+            brushMark.color = counter ? InkColors.Matcha : perfect ? InkColors.GoldLight : InkColors.VermilionGlow;
             for (float t = 0f; t < damageSeconds; t += Time.deltaTime)
             {
                 float k = t / damageSeconds;
+                float impact = Mathf.Clamp01(t / 0.24f);
+                float kick = Mathf.Sin(impact * Mathf.PI) * (1f - impact);
+                illustration.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -11f * kick);
+                illustration.rectTransform.localScale = new Vector3(1f + kick * 0.12f, 1f - kick * 0.08f, 1f);
+                float size = Mathf.Min(illustration.rectTransform.rect.width, illustration.rectTransform.rect.height);
+                float sweep = 1f - (1f - impact) * (1f - impact);
+                brushMark.enabled = impact < 1f;
+                brushMark.rectTransform.sizeDelta = counter ? Vector2.one * size * (0.45f + sweep * 0.8f)
+                    : perfect ? Vector2.one * size * Mathf.Lerp(1.1f, 0.65f, sweep)
+                    : new Vector2(size * 1.45f * sweep, size * 0.22f * (1f - impact));
+                brushMark.rectTransform.localRotation = Quaternion.Euler(0f, 0f, counter ? 55f * sweep : perfect ? -8f : diagonal);
+                brushMark.canvasRenderer.SetAlpha(1f - impact * impact);
+                for (int i = 0; i < flecks.Length; i++)
+                {
+                    Image fleck = flecks[i];
+                    fleck.enabled = impact < 1f;
+                    if (!fleck.enabled) continue;
+                    float angle = i * 51f + 19f;
+                    Vector2 dir = Quaternion.Euler(0f, 0f, angle) * Vector2.right;
+                    fleck.rectTransform.anchoredPosition = dir * size * (0.08f + impact * 0.43f);
+                    fleck.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+                    fleck.rectTransform.sizeDelta = new Vector2(0.14f, 0.018f) * size * (1f - impact);
+                    fleck.color = counter || perfect ? InkColors.GoldLight : InkColors.VermilionGlow;
+                }
                 rect.anchoredPosition = damageStart + Vector2.up * (damageRise * k);
                 damageLabel.alpha = 1f - k * k;
                 yield return null;
             }
             damageLabel.alpha = 0f;
             rect.anchoredPosition = damageStart;
+            brushMark.enabled = false;
+            illustration.rectTransform.localRotation = Quaternion.identity;
+            illustration.rectTransform.localScale = Vector3.one;
+            foreach (Image fleck in flecks) fleck.enabled = false;
         }
 
         private IEnumerator FadeBody(float fromAlpha, float toAlpha, float fromScale, float toScale, float seconds)

@@ -88,6 +88,43 @@ namespace JLPTQuest.Tests
         }
 
         [Test]
+        public void FastBossClearsSampleEveryLesson()
+        {
+            var database = UnityEditor.AssetDatabase.LoadAssetAtPath<ContentDatabase>(
+                "Assets/_Project/Data/Generated/ContentDatabase.asset");
+            StagePlan plan = StagePlan.Build(database, "R1-BOSS", out string problem);
+            Assert.IsNull(problem);
+            var config = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleConfig>(
+                "Assets/_Project/Data/Settings/BattleConfig.asset");
+            foreach (Difficulty level in System.Enum.GetValues(typeof(Difficulty)))
+            for (int seed = 0; seed < 12; seed++)
+            {
+                var battle = new BattleSession(plan.waves, plan.questions, config.rules, seed, plan.parryQuestions);
+                battle.Difficulty = level;
+                battle.Calm = seed % 2 == 1;
+                var lessons = new HashSet<int>();
+                battle.Start();
+                while (battle.Phase != BattlePhase.StageCleared)
+                {
+                    Assert.Less(battle.Stats.answered, 100);
+                    if (battle.Phase == BattlePhase.WaveCleared) battle.NextWave();
+                    battle.NextRound();
+                    if (!battle.Round.isParry) lessons.Add(battle.Round.question.lesson);
+                    battle.Answer(battle.Round.correctIndex);
+                }
+                CollectionAssert.AreEquivalent(plan.stage.lessons, lessons);
+            }
+        }
+
+        [Test]
+        public void FourTilesGetTheSameClockOnEveryDifficulty()
+        {
+            float seconds = Fight(Difficulty.Normal, 3).Round.timeLimit;
+            Assert.AreEqual(seconds, Fight(Difficulty.Hard, 3).Round.timeLimit);
+            Assert.AreEqual(seconds, Fight(Difficulty.VeryHard, 3).Round.timeLimit);
+        }
+
+        [Test]
         public void FiftyFiftyLeavesHalfTheTiles()
         {
             foreach (Difficulty difficulty in new[] { Difficulty.Normal, Difficulty.Hard, Difficulty.VeryHard })

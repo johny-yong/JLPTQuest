@@ -11,7 +11,7 @@ namespace JLPTQuest.Experiments
         the rest loop. Switching crossfades for a moment so nothing pops. Blinks run on their own.
         Change State in the Inspector during play, or use the buttons in the test scene.
     */
-    public class RyuStates : MonoBehaviour
+    public class RyuStates : MonoBehaviour, ICompanionMotion
     {
         [SerializeField] private RyuRig rig;
         [SerializeField] private RyuState state = RyuState.Idle;
@@ -56,6 +56,22 @@ namespace JLPTQuest.Experiments
             if (Application.isPlaying && isActiveAndEnabled && state != playing) Play(state);
         }
 
+        private RyuState resting = RyuState.Idle;
+
+        public void SetPose(CompanionPose pose)
+        {
+            switch (pose)
+            {
+                case CompanionPose.Attack: Play(RyuState.Attack); break;
+                case CompanionPose.Hurt: Play(RyuState.Hurt); break;
+                case CompanionPose.Cheer: Play(RyuState.Cheer); break;
+                default:
+                    resting = pose == CompanionPose.Worried ? RyuState.Worried : RyuState.Idle;
+                    if (!IsOneShot(playing)) Play(resting);
+                    break;
+            }
+        }
+
         public void Play(RyuState next)
         {
             from = rig != null ? rig.Pose : RigPose.Rest;
@@ -76,7 +92,7 @@ namespace JLPTQuest.Experiments
 
             if (IsOneShot(playing) && time >= Length(playing))
             {
-                if (!loopOneShots) Play(RyuState.Idle);
+                if (!loopOneShots) Play(resting);
                 else if (gap < 0f) gap = 0.5f;
             }
 

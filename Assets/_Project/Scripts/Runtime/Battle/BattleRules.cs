@@ -70,6 +70,14 @@ namespace JLPTQuest
 
         public float starAccuracy = 0.8f; //Share of right answers the second star needs
 
+        public float ChoiceAllowance(DifficultyRules level, int displayed)
+        {
+            int capacity = level.choices - normal.choices;
+            if (capacity <= 0) return normal.extraSeconds;
+            float fraction = Math.Min(1f, Math.Max(0, displayed - normal.choices) / (float)capacity);
+            return normal.extraSeconds + fraction * (level.extraSeconds - normal.extraSeconds);
+        }
+
         public DifficultyRules For(Difficulty difficulty)
         {
             switch (difficulty)

@@ -14,6 +14,10 @@ namespace JLPTQuest
         Rule: big moves only happen after an answer (attack, block, hurt, cheer).
         While the clock runs the only change is the worried tint, so it never pulls eyes off the question.
     */
+    public enum CompanionPose { Idle, Attack, Hurt, Cheer, Worried }
+
+    public interface ICompanionMotion { void SetPose(CompanionPose pose); }
+
     public class CompanionView : MonoBehaviour
     {
         [SerializeField] private RectTransform body;
@@ -27,6 +31,11 @@ namespace JLPTQuest
         [SerializeField] private float moveSeconds = 0.3f;
         [SerializeField] private Vector2 lunge = new Vector2(60f, 50f); //Toward the enemy
 
+        private CompanionData companion;
+        private Sprite[][] frames;
+        private int sequence;
+        private float frameTime;
+
         private Vector2 restPosition;
         private Vector2 popupStart;
         private Color restColor;
@@ -37,7 +46,7 @@ namespace JLPTQuest
 
         void Awake()
         {
-            CompanionData companion = roster != null ? roster.Equipped : null;
+            companion = roster != null ? roster.Equipped : null;
             if (companion != null && companion.portrait != null)
             {
                 portrait.sprite = companion.portrait;
@@ -51,10 +60,60 @@ namespace JLPTQuest
             portrait.rectTransform.localScale = new Vector3(flipArt ? -1f : 1f, 1f, 1f);
             tintTarget = hasArt ? (Graphic)portrait : bodyImage;
 
+            if (companion != null)
+            {
+                frames = new[] { companion.idleFrames, companion.attackFrames, companion.blockFrames, companion.hurtFrames, companion.cheerFrames };
+                if (System.Array.TrueForAll(frames, clip => clip != null && clip.Length > 0))
+                {
+                    portrait.sprite = frames[0][0];
+                    portrait.preserveAspect = true;
+                    var bounds = portrait.rectTransform;
+                    bounds.anchorMin = new Vector2(0.39f, 0.28f);
+                    bounds.anchorMax = new Vector2(1f, 0.93f);
+                    bounds.offsetMin = bounds.offsetMax = Vector2.zero;
+                }
+                else frames = null;
+            }
             restPosition = body.anchoredPosition;
             popupStart = popup.rectTransform.anchoredPosition;
             restColor = tintTarget.color;
             popup.alpha = 0f;
+        }
+
+        void Update()
+        {
+            if (frames == null) return;
+            frameTime += Time.deltaTime * BattleFps();
+            int index = (int)frameTime;
+            if (index >= frames[sequence].Length)
+            {
+                sequence = 0;
+                frameTime = 0f;
+                index = 0;
+            }
+            portrait.sprite = frames[sequence][index];
+        }
+
+        private float BattleFps()
+        {
+            var speeds = companion.animationSpeeds;
+            switch (sequence)
+            {
+                case 1: return Mathf.Max(1f, speeds.attack);
+                case 2: return Mathf.Max(1f, speeds.block);
+                case 3: return Mathf.Max(1f, speeds.hurt);
+                case 4: return Mathf.Max(1f, speeds.cheer);
+                default: return Mathf.Max(1f, speeds.battleIdle);
+            }
+        }
+
+        private bool PlayFrames(int clip)
+        {
+            if (frames == null) return false;
+            sequence = clip;
+            frameTime = 0f;
+            portrait.sprite = frames[clip][0];
+            return true;
         }
 
         public Sprite Art => portrait.sprite;
@@ -69,29 +128,30 @@ namespace JLPTQuest
             body.localScale = Vector3.one;
             popup.alpha = 0f;
             worried = false;
+            PlayFrames(0);
             tintTarget.color = restColor;
         }
 
         public void Attack()
         {
-            Move(Lunge());
+            if (!PlayFrames(1)) Move(Lunge());
         }
 
         public void Block()
         {
-            Move(Pulse());
+            if (!PlayFrames(2)) Move(Pulse());
             Pop("Blocked!", InkColors.Matcha);
         }
 
         public void Hurt(int damage)
         {
-            Move(Shake());
+            if (!PlayFrames(3)) Move(Shake());
             Pop("-" + damage, InkColors.VermilionGlow);
         }
 
         public void Cheer()
         {
-            Move(Hop());
+            if (!PlayFrames(4)) Move(Hop());
         }
 
         //Low HP or the last seconds of the clock. A tint, no movement

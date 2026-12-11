@@ -28,6 +28,19 @@ namespace JLPTQuest
             if (pile.Count == 0) Refill();
             QuestionData next = pile[pile.Count - 1];
             pile.RemoveAt(pile.Count - 1);
+            if (pile.Count == source.Count - 1)
+            {
+                // Put one representative of every other lesson at the top of this lap.
+                var covered = new HashSet<int> { next.lesson };
+                int target = pile.Count - 1;
+                for (int i = target; i >= 0; i--)
+                {
+                    if (!covered.Add(pile[i].lesson)) continue;
+                    QuestionData representative = pile[i];
+                    pile[i] = pile[target];
+                    pile[target--] = representative;
+                }
+            }
             last = next;
             return next;
         }
