@@ -42,13 +42,16 @@ namespace JLPTQuest
         private Image chibi;
         private int conversationIndex;
         private float idleTime;
+        private FrameBlend blend;
         void Update()
         {
             if (!IsOpen) return;
             var frames = Router?.Companion?.idleFrames;
             if (art == null || frames == null || frames.Length == 0) return;
             idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.companionPageIdle)) % frames.Length;
-            chibi.sprite = frames[(int)idleTime];
+            int index = (int)idleTime;
+            if (blend == null) blend = new FrameBlend(chibi);
+            blend.Show(frames[index], Router.Companion.blendIdleFrames && frames.Length > 1 ? frames[(index + 1) % frames.Length] : null, idleTime - index);
         }
 
         public override void Open()
@@ -61,6 +64,7 @@ namespace JLPTQuest
             {
                 chibi.enabled = companion.idleFrames?.Length > 0;
                 if (chibi.enabled) chibi.sprite = companion.idleFrames[0];
+            blend?.Hide();
                 art.sprite = companion.portrait;
                 art.enabled = companion.portrait != null;
                 art.preserveAspect = true;

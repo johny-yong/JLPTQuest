@@ -36,8 +36,14 @@ namespace JLPTQuest
         public Sprite[] risingFrames, sealFrames;
         public Sprite[] idleFrames, attackFrames, blockFrames, hurtFrames, cheerFrames, homeFrames;
 
+        [Tooltip("Zero-based hit frames for the brush strike, rising strike and seal slam.")]
+        public Vector3Int attackContactFrames = new Vector3Int(3, 3, 3);
+
         [Header("Animation Speeds (Frames Per Second)")]
         public CompanionAnimationSpeeds animationSpeeds = new CompanionAnimationSpeeds();
+
+        [Tooltip("Fade each idle frame into the next on Home, the Companions page and in battle, so small differences between frames don't flicker. Action clips always cut.")]
+        public bool blendIdleFrames = true;
 
         [Header("Everyday Conversation")]
         [TextArea(1, 3)] public List<string> everydayConversation = new List<string>();

@@ -139,30 +139,23 @@ MonoBehaviour:
   - {fileID: 21300024, guid: 93e1c0b2f4a3463fa0c815da98caf9f1, type: 3}
   - {fileID: 21300025, guid: 93e1c0b2f4a3463fa0c815da98caf9f1, type: 3}
   homeFrames:
-  - {fileID: 21300010, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300011, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300012, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300013, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300014, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300015, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300016, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300017, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300018, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300019, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300020, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300021, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300022, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300023, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300024, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
-  - {fileID: 21300025, guid: b5cc69b6ff7c4a6f9db998acd6f37c9a, type: 3}
+  - {fileID: 21300010, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300011, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300012, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300013, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300014, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300015, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300016, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  - {fileID: 21300017, guid: b1fde789c660417a8852d7ac37c4f1e2, type: 3}
+  attackContactFrames: {x: 6, y: 8, z: 10}
   animationSpeeds:
-    homeIdle: 16
-    companionPageIdle: 24
-    battleIdle: 24
-    attack: 24
-    block: 24
-    hurt: 24
-    cheer: 24
+    homeIdle: 8
+    companionPageIdle: 14
+    battleIdle: 14
+    attack: 28
+    block: 28
+    hurt: 28
+    cheer: 22
   everydayConversation:
   - I washed my brush this morning. Somehow the ink still found my sleeve.
   - See that bridge? The planks sound different when it rains.

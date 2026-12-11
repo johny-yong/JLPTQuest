@@ -12455,6 +12455,9 @@ MonoBehaviour:
   kicker: {fileID: 2529020327104708135}
   speech: {fileID: 2109109712791551073}
   companionArt: {fileID: 2003806219303822058}
+  companionLayer: {fileID: 387852681970285610}
+  speechLayer: {fileID: 8114577094198733827}
+  reviewLayer: {fileID: 3132015470749069634}
   companionGlow: {fileID: 1486315209471979499}
   scenery: {fileID: 2348142502942974101}
 --- !u!1 &3560828368947475828

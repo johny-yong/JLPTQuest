@@ -36,6 +36,7 @@ namespace JLPTQuest
         private int sequence;
         private int nextAttack;
         private float frameTime;
+        private FrameBlend blend;
 
         private Vector2 restPosition;
         private Vector2 popupStart;
@@ -95,7 +96,9 @@ namespace JLPTQuest
                 frameTime = excess * BattleFps() % frames[0].Length;
                 index = (int)frameTime;
             }
-            portrait.sprite = frames[sequence][index];
+            bool blendIdle = sequence == 0 && companion.blendIdleFrames && frames[0].Length > 1;
+            if (blend == null) blend = new FrameBlend(portrait);
+            blend.Show(frames[sequence][index], blendIdle ? frames[0][(index + 1) % frames[0].Length] : null, frameTime - index);
         }
 
         private float BattleFps()
@@ -119,10 +122,20 @@ namespace JLPTQuest
             sequence = clip;
             frameTime = 0f;
             portrait.sprite = frames[clip][0];
+            blend?.Hide();
             return true;
         }
 
-        public float ContactDelay => frames == null ? 0f : 3f / BattleFps();
+        public float ContactDelay
+        {
+            get
+            {
+                if (frames == null) return 0f;
+                Vector3Int contact = companion.attackContactFrames;
+                int frame = sequence == 5 ? contact.y : sequence == 6 ? contact.z : contact.x;
+                return Mathf.Clamp(frame, 0, frames[sequence].Length - 1) / BattleFps();
+            }
+        }
         public Sprite Art => portrait.sprite;
         public string Glyph => glyph.text;
 

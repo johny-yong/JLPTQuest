@@ -25,6 +25,34 @@ namespace JLPTQuest
         [SerializeField] private Image companionGlow; //Rim light from the scene behind them
         [SerializeField] private SceneryView scenery;
 
+        [SerializeField] private RectTransform companionLayer;
+        [SerializeField] private RectTransform speechLayer;
+        [SerializeField] private RectTransform reviewLayer;
+
+        private void OnRectTransformDimensionsChange()
+        {
+            if (!companionLayer || !speechLayer || !reviewLayer) return;
+            float height = ((RectTransform)transform).rect.height;
+            if (height <= 0f) return;
+            // Home has 1670 units available inside the 1080 x 1920 reference layout.
+            float shortage = Mathf.Clamp(1670f - height, 0f, 580f);
+            ShiftAnchor(companionLayer, shortage * 0.78f / height);
+            float compact = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(100f, 470f, shortage));
+            float bubbleX = -0.49f * compact;
+            float bubbleY = 1f - 165f * compact / height;
+            speechLayer.anchorMin = speechLayer.anchorMax = new Vector2(bubbleX, bubbleY);
+            speechLayer.localScale = Vector3.one * Mathf.Lerp(1f, 0.78f, compact);
+            ShiftAnchor(reviewLayer, (shortage * 1.05f + Mathf.Clamp(1790f - height, 0f, 120f) * (1f - compact)) / height);
+            reviewLayer.localScale = Vector3.one * Mathf.Lerp(1f, 0.72f, shortage / 480f);
+        }
+
+        private static void ShiftAnchor(RectTransform layer, float offset)
+        {
+            // Parallax owns anchoredPosition, so adjust its reference point.
+            layer.anchorMin = new Vector2(layer.anchorMin.x, 1f + offset);
+            layer.anchorMax = new Vector2(layer.anchorMax.x, 1f + offset);
+        }
+
         private StageData next;
         private Vector2 artRest;
         private bool artRestKnown;
@@ -32,6 +60,7 @@ namespace JLPTQuest
         public override void Init(MenuRouter router)
         {
             base.Init(router);
+            OnRectTransformDimensionsChange();
             if (companionArt != null)
             {
                 companionArt.raycastTarget = true;
@@ -49,13 +78,16 @@ namespace JLPTQuest
 
         private int conversationIndex;
         private float idleTime;
+        private FrameBlend blend;
         void Update()
         {
             if (!IsOpen) return;
             var frames = Router?.Companion?.homeFrames;
             if (companionArt == null || frames == null || frames.Length == 0) return;
             idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.homeIdle)) % frames.Length;
-            companionArt.sprite = frames[(int)idleTime];
+            int index = (int)idleTime;
+            if (blend == null) blend = new FrameBlend(companionArt);
+            blend.Show(frames[index], Router.Companion.blendIdleFrames && frames.Length > 1 ? frames[(index + 1) % frames.Length] : null, idleTime - index);
         }
 
         public override void Open()
@@ -98,8 +130,11 @@ namespace JLPTQuest
             {
                 RectTransform rect = companionArt.rectTransform;
                 if (!artRestKnown) { artRest = rect.anchoredPosition; artRestKnown = true; }
-                companionArt.sprite = companion.portrait;
-                companionArt.enabled = companion.portrait != null;
+                idleTime = 0f;
+                companionArt.sprite = companion.homeFrames != null && companion.homeFrames.Length > 0
+                    ? companion.homeFrames[0] : companion.portrait;
+                companionArt.enabled = companionArt.sprite != null;
+                blend?.Hide();
                 companionArt.preserveAspect = true;
                 rect.localScale = new Vector3(companion.artFacesLeft ? -companion.homeScale : companion.homeScale, companion.homeScale, 1f);
                 rect.anchoredPosition = artRest + companion.homeOffset;
