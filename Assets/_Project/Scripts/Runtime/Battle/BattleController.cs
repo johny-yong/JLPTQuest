@@ -163,7 +163,7 @@ namespace JLPTQuest
 
         private void OnRoundStarted(QuestionRound round)
         {
-            if (!round.isParry && TryIntroduce(round)) return;
+            if (TryIntroduce(round)) return;
             ShowRound(round);
         }
 
@@ -323,6 +323,12 @@ namespace JLPTQuest
 
         public void PlayStage(string id)
         {
+            if (SaveSystem.Progress.ShouldIntroduceFloor(id, Difficulty.Normal))
+            {
+                GameFlow.OpenScroll(id, null);
+                return;
+            }
+
             stageId = id;
             difficulty = Difficulty.Normal; //The floor above hasn't been cleared yet, so Normal is all it has
             StartStage();

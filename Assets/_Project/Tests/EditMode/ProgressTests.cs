@@ -5,6 +5,16 @@ namespace JLPTQuest.Tests
 {
     public class ProgressTests
     {
+        [Test]
+        public void FirstNormalVisitIntroducesEachFloorOnce()
+        {
+            var progress = new Progress(new SaveData());
+            progress.MarkScrollRead("R1-F1");
+            Assert.IsFalse(progress.ShouldIntroduceFloor("R1-F1", Difficulty.Normal));
+            Assert.IsTrue(progress.ShouldIntroduceFloor("R1-F2", Difficulty.Normal));
+            Assert.IsFalse(progress.ShouldIntroduceFloor("R1-F2", Difficulty.Hard));
+        }
+
         private static List<StageData> Floors()
         {
             var floors = new List<StageData>();

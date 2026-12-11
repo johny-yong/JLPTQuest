@@ -96,6 +96,11 @@ namespace JLPTQuest
             return true;
         }
 
+        public bool ShouldIntroduceFloor(string id, Difficulty difficulty)
+        {
+            return difficulty == Difficulty.Normal && !HasReadScroll(id);
+        }
+
         public bool HasReadScroll(string stageId)
         {
             return data.scrollsRead.Contains(stageId);

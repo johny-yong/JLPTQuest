@@ -1,0 +1,21 @@
+{
+    "name": "JLPTQuest.Experiments.Editor",
+    "rootNamespace": "JLPTQuest.Experiments.EditorTools",
+    "references": [
+        "JLPTQuest.Experiments",
+        "JLPTQuest.Runtime",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

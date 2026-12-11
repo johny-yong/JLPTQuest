@@ -1,0 +1,806 @@
+fileFormatVersion: 2
+guid: 8b5e04241c5179d4f81312c26e6c318f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1200939121674768091
+    second: Ryu_Body_0
+  - first:
+      213: 6488839981893399672
+    second: Ryu_Body_1
+  - first:
+      213: 2524116378603315230
+    second: Ryu_Body_2
+  - first:
+      213: 5378740005994886601
+    second: Ryu_Body_3
+  - first:
+      213: 623127124844097269
+    second: Ryu_Body_4
+  - first:
+      213: -8515547745218552837
+    second: Ryu_Body_5
+  - first:
+      213: 6351289633874536772
+    second: Ryu_Body_6
+  - first:
+      213: -6343064930914427939
+    second: Ryu_Body_7
+  - first:
+      213: -7595540257331785620
+    second: Ryu_Body_8
+  - first:
+      213: 622916266270855020
+    second: Ryu_Body_9
+  - first:
+      213: -4014920814444952295
+    second: Ryu_Body_10
+  - first:
+      213: 6965874395678604512
+    second: Ryu_Body_11
+  - first:
+      213: -448496208278237483
+    second: Ryu_Body_12
+  - first:
+      213: -741807837547645586
+    second: Ryu_Body_13
+  - first:
+      213: 1711023280228843824
+    second: Ryu_Body_14
+  - first:
+      213: -5583639503806685365
+    second: Ryu_Body_15
+  - first:
+      213: 8639964811299731283
+    second: Ryu_Body_16
+  - first:
+      213: -2957093908699938071
+    second: Ryu_Body_17
+  - first:
+      213: -9063815551136261824
+    second: Ryu_Body_18
+  - first:
+      213: 969727431510384861
+    second: Ryu_Body_19
+  - first:
+      213: -4609114369583593106
+    second: Ryu_Body_20
+  - first:
+      213: 5125215501586113210
+    second: Ryu_Body_21
+  - first:
+      213: 9150317344558432016
+    second: Ryu_Body_22
+  - first:
+      213: -5868174182183308560
+    second: Ryu_Body_23
+  - first:
+      213: -1028234743642945417
+    second: Ryu_Body_24
+  - first:
+      213: 238619213079664650
+    second: Ryu_Body_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ryu_Body_0
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 417
+        width: 221
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521b4bf4b38655fe0800000000000000
+      internalID: -1200939121674768091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_1
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 497
+        width: 110
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874bb1d859dfc0a50800000000000000
+      internalID: 6488839981893399672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_2
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 552
+        width: 97
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1065661976770320800000000000000
+      internalID: 2524116378603315230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_3
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 398
+        width: 132
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5f184a98f15aa40800000000000000
+      internalID: 5378740005994886601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_4
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 309
+        width: 115
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe2e3e81dac5a800800000000000000
+      internalID: 623127124844097269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_5
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 525
+        width: 8
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb9e5a6172b2d980800000000000000
+      internalID: -8515547745218552837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_6
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 471
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44966bc7540542850800000000000000
+      internalID: 6351289633874536772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_7
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 450
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb9b956d08e8f7a0800000000000000
+      internalID: -6343064930914427939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_8
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 465
+        width: 23
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c605f8cf068379690800000000000000
+      internalID: -7595540257331785620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_9
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 419
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f03e73b0b05a800800000000000000
+      internalID: 622916266270855020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_10
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 443
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915cfad8ac22848c0800000000000000
+      internalID: -4014920814444952295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_11
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 345
+        width: 104
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec79682bd1cba060800000000000000
+      internalID: 6965874395678604512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_12
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 397
+        width: 78
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de4776231f96c9f0800000000000000
+      internalID: -448496208278237483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_13
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 0
+        width: 513
+        height: 439
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e653f57b3b194b5f0800000000000000
+      internalID: -741807837547645586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_14
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 331
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031c674ab96ceb710800000000000000
+      internalID: 1711023280228843824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_15
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 331
+        width: 91
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f93c5647de282b0800000000000000
+      internalID: -5583639503806685365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_16
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 338
+        width: 93
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3573569283257e770800000000000000
+      internalID: 8639964811299731283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_17
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 133
+        width: 47
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e20874e1ca46f6d0800000000000000
+      internalID: -2957093908699938071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_18
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 200
+        width: 51
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0499cd447cbd63280800000000000000
+      internalID: -9063815551136261824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_19
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 243
+        width: 70
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd0e02c06f9257d00800000000000000
+      internalID: 969727431510384861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 96
+        width: 15
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6942d7a6e22900c0800000000000000
+      internalID: -4609114369583593106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_21
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 123
+        width: 39
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2ad59185c602740800000000000000
+      internalID: 5125215501586113210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_22
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 80
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f3088f4257cfe70800000000000000
+      internalID: 9150317344558432016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_23
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 22
+        width: 40
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f278d61cae009ea0800000000000000
+      internalID: -5868174182183308560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_24
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 10
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778827fc2f9fab1f0800000000000000
+      internalID: -1028234743642945417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryu_Body_25
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 0
+        width: 32
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a085238f8eebf4300800000000000000
+      internalID: 238619213079664650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ryu_Body_0: -1200939121674768091
+      Ryu_Body_1: 6488839981893399672
+      Ryu_Body_10: -4014920814444952295
+      Ryu_Body_11: 6965874395678604512
+      Ryu_Body_12: -448496208278237483
+      Ryu_Body_13: -741807837547645586
+      Ryu_Body_14: 1711023280228843824
+      Ryu_Body_15: -5583639503806685365
+      Ryu_Body_16: 8639964811299731283
+      Ryu_Body_17: -2957093908699938071
+      Ryu_Body_18: -9063815551136261824
+      Ryu_Body_19: 969727431510384861
+      Ryu_Body_2: 2524116378603315230
+      Ryu_Body_20: -4609114369583593106
+      Ryu_Body_21: 5125215501586113210
+      Ryu_Body_22: 9150317344558432016
+      Ryu_Body_23: -5868174182183308560
+      Ryu_Body_24: -1028234743642945417
+      Ryu_Body_25: 238619213079664650
+      Ryu_Body_3: 5378740005994886601
+      Ryu_Body_4: 623127124844097269
+      Ryu_Body_5: -8515547745218552837
+      Ryu_Body_6: 6351289633874536772
+      Ryu_Body_7: -6343064930914427939
+      Ryu_Body_8: -7595540257331785620
+      Ryu_Body_9: 622916266270855020
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

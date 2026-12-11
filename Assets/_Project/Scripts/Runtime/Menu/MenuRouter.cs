@@ -102,7 +102,7 @@ namespace JLPTQuest
         {
             if (stage == null) return;
             //The scroll only comes first on Normal, Hard needs a Normal clear so it's been read by then anyway
-            if (difficulty == Difficulty.Normal && !Progress.HasReadScroll(stage.id)) scroll.Show(stage, true);
+            if (Progress.ShouldIntroduceFloor(stage.id, difficulty)) scroll.Show(stage, true);
             else GameFlow.PlayStage(stage.id, difficulty);
         }
 
