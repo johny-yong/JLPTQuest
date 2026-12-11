@@ -15,6 +15,26 @@ namespace JLPTQuest.Tests
             Assert.IsFalse(progress.ShouldIntroduceFloor("R1-F2", Difficulty.Hard));
         }
 
+        [Test]
+        public void MissedGrammarSurvivesReloadAndHintedAnswersDoNotClearIt()
+        {
+            var progress = new Progress(SaveJson.Read("{\"version\":1}"));
+            var first = new QuestionData { id = "a", grammar = "point" };
+            var fresh = new QuestionData { id = "b", grammar = "point" };
+            var now = new System.DateTime(2026, 12, 11, 0, 0, 0, System.DateTimeKind.Utc);
+            progress.RecordGrammarAnswer(first, false, false, now);
+
+            progress = new Progress(SaveJson.Read(SaveJson.Write(progress.Data)));
+            Assert.IsTrue(progress.ReviewRecord("point").needsReview);
+            progress.RecordGrammarAnswer(fresh, true, true, now.AddHours(4));
+            Assert.IsTrue(progress.ReviewRecord("point").needsReview);
+            progress.RecordGrammarAnswer(fresh, true, false, now.AddHours(4));
+            Assert.IsFalse(progress.ReviewRecord("point").needsReview);
+            Assert.AreEqual(2, progress.ReviewRecord("point").box);
+            progress.RecordGrammarAnswer(fresh, true, false, now.AddHours(4));
+            Assert.AreEqual(2, progress.ReviewRecord("point").box);
+        }
+
         private static List<StageData> Floors()
         {
             var floors = new List<StageData>();

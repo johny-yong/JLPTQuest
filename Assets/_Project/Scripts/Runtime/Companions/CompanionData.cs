@@ -33,6 +33,7 @@ namespace JLPTQuest
         [TextArea(2, 5)] public string blurb;
 
         [Header("Art")]
+        public Sprite[] risingFrames, sealFrames;
         public Sprite[] idleFrames, attackFrames, blockFrames, hurtFrames, cheerFrames, homeFrames;
 
         [Header("Animation Speeds (Frames Per Second)")]

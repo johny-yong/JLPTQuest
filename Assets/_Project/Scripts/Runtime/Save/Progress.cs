@@ -111,6 +111,43 @@ namespace JLPTQuest
             if (!string.IsNullOrEmpty(stageId) && !data.scrollsRead.Contains(stageId)) data.scrollsRead.Add(stageId);
         }
 
+        public GrammarReviewRecord ReviewRecord(string grammarId)
+        {
+            return data.grammarReview.Find(record => record.grammarId == grammarId);
+        }
+
+        private static readonly double[] ReviewHoursByBox = { 4, 24, 72, 168, 336 };
+
+        public bool RecordGrammarAnswer(QuestionData question, bool correct, bool usedHint, System.DateTime? nowUtc = null)
+        {
+            if (question == null || string.IsNullOrWhiteSpace(question.grammar)) return false;
+            if (correct && usedHint) return false;
+            GrammarReviewRecord record = ReviewRecord(question.grammar);
+            if (record == null)
+            {
+                record = new GrammarReviewRecord { grammarId = question.grammar };
+                data.grammarReview.Add(record);
+            }
+
+            System.DateTime now = nowUtc ?? System.DateTime.UtcNow;
+            if (correct && now.Ticks < record.dueUtcTicks) return false;
+
+            if (!correct)
+            {
+                record.dueUtcTicks = now.AddHours(4).Ticks;
+                record.box = System.Math.Max(1, record.box - 1);
+                record.needsReview = true;
+            }
+            else
+            {
+                record.box = System.Math.Min(GrammarReviewRecord.MaxBox, record.box + 1);
+                record.needsReview = false;
+                record.dueUtcTicks = now.AddHours(ReviewHoursByBox[record.box - 1]).Ticks;
+            }
+            record.lastQuestionId = question.id;
+            return true;
+        }
+
         public bool HasSeenGrammar(string grammarId)
         {
             return data.grammarSeen.Contains(grammarId);

@@ -105,7 +105,7 @@ namespace JLPTQuest
         }
 
         //counter is the hit back after a blocked attack
-        public void ShowHit(DamageBreakdown hit, bool counter = false)
+        public void ShowHit(DamageBreakdown hit, bool counter = false, int variant = 0, float delay = 0f)
         {
             //The number stays big, the words around it are small so they never crowd the face
             string text = hit.total.ToString();
@@ -114,14 +114,15 @@ namespace JLPTQuest
             damageLabel.text = text;
             damageLabel.color = hit.perfect ? InkColors.GoldLight : InkColors.Moon;
             if (damageRoutine != null) StopCoroutine(damageRoutine);
-            damageRoutine = StartCoroutine(FloatDamage(counter, hit.perfect));
+            damageRoutine = StartCoroutine(FloatDamage(counter, hit.perfect, variant, delay));
         }
 
-        private IEnumerator FloatDamage(bool counter, bool perfect)
+        private IEnumerator FloatDamage(bool counter, bool perfect, int variant, float delay)
         {
             RectTransform rect = damageLabel.rectTransform;
+            if (delay > 0f) yield return new WaitForSeconds(Mathf.Min(delay, 0.25f));
             float diagonal = (++strikeCount % 2 == 0) ? 32f : -25f;
-            brushMark.sprite = counter ? ring : perfect ? stamp : slash;
+            brushMark.sprite = counter || variant == 1 ? ring : variant == 2 ? stamp : slash;
             brushMark.color = counter ? InkColors.Matcha : perfect ? InkColors.GoldLight : InkColors.VermilionGlow;
             for (float t = 0f; t < damageSeconds; t += Time.deltaTime)
             {
@@ -133,10 +134,10 @@ namespace JLPTQuest
                 float size = Mathf.Min(illustration.rectTransform.rect.width, illustration.rectTransform.rect.height);
                 float sweep = 1f - (1f - impact) * (1f - impact);
                 brushMark.enabled = impact < 1f;
-                brushMark.rectTransform.sizeDelta = counter ? Vector2.one * size * (0.45f + sweep * 0.8f)
-                    : perfect ? Vector2.one * size * Mathf.Lerp(1.1f, 0.65f, sweep)
+                brushMark.rectTransform.sizeDelta = counter || variant == 1 ? Vector2.one * size * (0.45f + sweep * 0.8f)
+                    : variant == 2 ? Vector2.one * size * Mathf.Lerp(1.1f, 0.65f, sweep)
                     : new Vector2(size * 1.45f * sweep, size * 0.22f * (1f - impact));
-                brushMark.rectTransform.localRotation = Quaternion.Euler(0f, 0f, counter ? 55f * sweep : perfect ? -8f : diagonal);
+                brushMark.rectTransform.localRotation = Quaternion.Euler(0f, 0f, counter || variant == 1 ? 130f * sweep : variant == 2 ? -8f : diagonal);
                 brushMark.canvasRenderer.SetAlpha(1f - impact * impact);
                 for (int i = 0; i < flecks.Length; i++)
                 {

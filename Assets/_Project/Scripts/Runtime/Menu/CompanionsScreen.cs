@@ -20,6 +20,14 @@ namespace JLPTQuest
             base.Init(router);
             if (art != null)
             {
+                var inset = new GameObject("Chibi inset", typeof(RectTransform), typeof(Image));
+                chibi = inset.GetComponent<Image>();
+                chibi.transform.SetParent(art.transform, false);
+                chibi.rectTransform.anchorMin = new Vector2(0f, 0.66f);
+                chibi.rectTransform.anchorMax = new Vector2(0.30f, 1f);
+                chibi.rectTransform.offsetMin = chibi.rectTransform.offsetMax = Vector2.zero;
+                chibi.preserveAspect = true;
+                chibi.raycastTarget = false;
                 art.raycastTarget = true;
                 var button = art.GetComponent<Button>() ?? art.gameObject.AddComponent<Button>();
                 button.transition = Selectable.Transition.None;
@@ -31,6 +39,7 @@ namespace JLPTQuest
             }
         }
 
+        private Image chibi;
         private int conversationIndex;
         private float idleTime;
         void Update()
@@ -39,7 +48,7 @@ namespace JLPTQuest
             var frames = Router?.Companion?.idleFrames;
             if (art == null || frames == null || frames.Length == 0) return;
             idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.companionPageIdle)) % frames.Length;
-            art.sprite = frames[(int)idleTime];
+            chibi.sprite = frames[(int)idleTime];
         }
 
         public override void Open()
@@ -50,6 +59,8 @@ namespace JLPTQuest
 
             if (art != null)
             {
+                chibi.enabled = companion.idleFrames?.Length > 0;
+                if (chibi.enabled) chibi.sprite = companion.idleFrames[0];
                 art.sprite = companion.portrait;
                 art.enabled = companion.portrait != null;
                 art.preserveAspect = true;

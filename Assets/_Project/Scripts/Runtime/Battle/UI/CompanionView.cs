@@ -34,6 +34,7 @@ namespace JLPTQuest
         private CompanionData companion;
         private Sprite[][] frames;
         private int sequence;
+        private int nextAttack;
         private float frameTime;
 
         private Vector2 restPosition;
@@ -62,7 +63,9 @@ namespace JLPTQuest
 
             if (companion != null)
             {
-                frames = new[] { companion.idleFrames, companion.attackFrames, companion.blockFrames, companion.hurtFrames, companion.cheerFrames };
+                frames = new[] { companion.idleFrames, companion.attackFrames, companion.blockFrames, companion.hurtFrames, companion.cheerFrames,
+                    companion.risingFrames?.Length > 0 ? companion.risingFrames : companion.attackFrames,
+                    companion.sealFrames?.Length > 0 ? companion.sealFrames : companion.attackFrames };
                 if (System.Array.TrueForAll(frames, clip => clip != null && clip.Length > 0))
                 {
                     portrait.sprite = frames[0][0];
@@ -87,9 +90,10 @@ namespace JLPTQuest
             int index = (int)frameTime;
             if (index >= frames[sequence].Length)
             {
+                float excess = (frameTime - frames[sequence].Length) / BattleFps();
                 sequence = 0;
-                frameTime = 0f;
-                index = 0;
+                frameTime = excess * BattleFps() % frames[0].Length;
+                index = (int)frameTime;
             }
             portrait.sprite = frames[sequence][index];
         }
@@ -99,6 +103,8 @@ namespace JLPTQuest
             var speeds = companion.animationSpeeds;
             switch (sequence)
             {
+                case 5:
+                case 6:
                 case 1: return Mathf.Max(1f, speeds.attack);
                 case 2: return Mathf.Max(1f, speeds.block);
                 case 3: return Mathf.Max(1f, speeds.hurt);
@@ -116,6 +122,7 @@ namespace JLPTQuest
             return true;
         }
 
+        public float ContactDelay => frames == null ? 0f : 3f / BattleFps();
         public Sprite Art => portrait.sprite;
         public string Glyph => glyph.text;
 
@@ -132,9 +139,12 @@ namespace JLPTQuest
             tintTarget.color = restColor;
         }
 
-        public void Attack()
+        public int Attack()
         {
-            if (!PlayFrames(1)) Move(Lunge());
+            int variant = nextAttack;
+            nextAttack = (nextAttack + 1) % 3;
+            if (!PlayFrames(variant == 0 ? 1 : variant + 4)) Move(Lunge());
+            return variant;
         }
 
         public void Block()

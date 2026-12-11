@@ -51,12 +51,15 @@ namespace JLPTQuest
         private readonly QuestionDeck parryDeck; //Null when the stage has no parry questions, the offense deck stands in
         private readonly Random random;
         private int roundCount;
+        private int offenseCount;
+        private QuestionData carryoverReview;
 
-        public BattleSession(IList<EnemyData> waves, IList<QuestionData> questions, BattleRules rules, int seed, IList<QuestionData> parryQuestions = null)
+        public BattleSession(IList<EnemyData> waves, IList<QuestionData> questions, BattleRules rules, int seed, IList<QuestionData> parryQuestions = null, QuestionData carryoverReview = null)
         {
             if (waves == null || waves.Count == 0) throw new ArgumentException("A stage needs at least one wave.");
             this.waves = new List<EnemyData>(waves);
             this.rules = rules;
+            this.carryoverReview = carryoverReview;
             random = new Random(seed);
             deck = new QuestionDeck(questions, random);
             if (parryQuestions != null && parryQuestions.Count > 0) parryDeck = new QuestionDeck(parryQuestions, random);
@@ -157,7 +160,13 @@ namespace JLPTQuest
         private void BeginRound()
         {
             bool parry = ParryPending;
-            QuestionData question = parry && parryDeck != null ? parryDeck.Draw() : deck.Draw();
+            QuestionData question;
+            if (!parry && ++offenseCount >= 3 && carryoverReview != null)
+            {
+                question = carryoverReview;
+                carryoverReview = null;
+            }
+            else question = parry && parryDeck != null ? parryDeck.Draw() : deck.Draw();
 
             roundCount++;
             DifficultyRules level = rules.For(Difficulty);

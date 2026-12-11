@@ -11,7 +11,7 @@ namespace JLPTQuest
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 3;
 
         public int version = CurrentVersion;
         public bool introSeen; //Meet Ryū and How battles work only show on the very first launch
@@ -19,7 +19,19 @@ namespace JLPTQuest
         public List<string> seals = new List<string>(); //Word Seals found, in the order they were found
         public List<string> scrollsRead = new List<string>(); //Floors whose scroll has been shown, so it only pops up by itself once
         public List<string> grammarSeen = new List<string>(); //Grammar points shown on a scroll card or a new-grammar card
+        public List<GrammarReviewRecord> grammarReview = new List<GrammarReviewRecord>();
         public SettingsData settings = new SettingsData();
+    }
+
+    [Serializable]
+    public class GrammarReviewRecord
+    {
+        public const int MaxBox = 5;
+        public string grammarId;
+        public int box = 1;
+        public bool needsReview;
+        public long dueUtcTicks;
+        public string lastQuestionId;
     }
 
     [Serializable]

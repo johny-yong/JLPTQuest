@@ -27,6 +27,37 @@ namespace JLPTQuest
             return null;
         }
 
+        //Reserve one earlier-lesson review without changing this floor's teaching or boss deck.
+        public QuestionData CarryoverReview(ContentDatabase database, Progress progress, DateTime? nowUtc = null)
+        {
+            if (stage.lessons.Count != 1) return null;
+            int currentLesson = stage.lessons[0];
+            QuestionData selected = null;
+            int selectedBox = int.MaxValue;
+            bool selectedFresh = false;
+            bool selectedMiss = false;
+            long now = (nowUtc ?? DateTime.UtcNow).Ticks;
+            foreach (QuestionSet set in database.lessons)
+            {
+                if (set.lesson >= currentLesson) continue;
+                foreach (QuestionData question in set.questions)
+                {
+                    if (question.format != QuestionFormat.Strike || database.GetGrammar(question.grammar) == null) continue;
+                    GrammarReviewRecord record = progress.ReviewRecord(question.grammar);
+                    if (record == null || record.dueUtcTicks > now) continue;
+                    if (selectedMiss && !record.needsReview) continue;
+                    bool fresh = question.id != record.lastQuestionId;
+                    if (record.needsReview == selectedMiss && (record.box > selectedBox ||
+                        (record.box == selectedBox && (!fresh || selectedFresh)))) continue;
+                    selectedMiss = record.needsReview;
+                    selected = question;
+                    selectedBox = record.box;
+                    selectedFresh = fresh;
+                }
+            }
+            return selected;
+        }
+
         //Returns null and says why when the stage can't be played
         public static StagePlan Build(ContentDatabase database, string stageId, out string problem)
         {

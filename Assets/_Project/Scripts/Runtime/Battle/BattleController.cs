@@ -113,7 +113,8 @@ namespace JLPTQuest
                 return;
             }
 
-            session = new BattleSession(plan.waves, plan.questions, config.rules, Environment.TickCount, plan.parryQuestions);
+            session = new BattleSession(plan.waves, plan.questions, config.rules, Environment.TickCount, plan.parryQuestions,
+                plan.CarryoverReview(database, SaveSystem.Progress));
             session.Calm = GameSettings.CalmMode;
             session.Difficulty = difficulty;
             questionCard.SetCalm(session.Calm);
@@ -213,6 +214,8 @@ namespace JLPTQuest
 
         private void OnRoundResolved(RoundResult result)
         {
+            if (SaveSystem.Progress.RecordGrammarAnswer(result.round.question, result.correct, result.round.hintsUsed.Count > 0))
+                SaveSystem.Save();
             answerTiles.ShowResult(result);
             if (!result.correct)
             {
@@ -247,8 +250,8 @@ namespace JLPTQuest
             }
             else if (result.correct)
             {
-                companion.Attack();
-                enemyView.ShowHit(result.damage);
+                int variant = companion.Attack();
+                enemyView.ShowHit(result.damage, false, variant, companion.ContactDelay);
             }
 
             if (result.enemyDefeated)

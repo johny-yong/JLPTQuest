@@ -39,6 +39,12 @@ namespace JLPTQuest
             if (data.seals == null) data.seals = new List<string>();
             if (data.scrollsRead == null) data.scrollsRead = new List<string>();
             if (data.grammarSeen == null) data.grammarSeen = new List<string>();
+            if (data.grammarReview == null) data.grammarReview = new List<GrammarReviewRecord>();
+            var knownGrammar = new HashSet<string>(StringComparer.Ordinal);
+            data.grammarReview.RemoveAll(record => record == null || string.IsNullOrWhiteSpace(record.grammarId) ||
+                !knownGrammar.Add(record.grammarId));
+            foreach (GrammarReviewRecord record in data.grammarReview)
+                record.box = Mathf.Clamp(record.box, 1, GrammarReviewRecord.MaxBox);
             if (data.settings == null) data.settings = new SettingsData();
             data.stages.RemoveAll(record => record == null || string.IsNullOrEmpty(record.id));
             foreach (StageRecord record in data.stages)

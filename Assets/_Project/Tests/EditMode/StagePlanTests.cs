@@ -58,6 +58,39 @@ namespace JLPTQuest.Tests
         }
 
         [Test]
+        public void LaterFloorAsksOneFreshQuestionForEarlierMissedGrammar()
+        {
+            var content = UnityEditor.AssetDatabase.LoadAssetAtPath<ContentDatabase>(
+                "Assets/_Project/Data/Generated/ContentDatabase.asset");
+            var first = StagePlan.Build(content, "R1-F1", out _);
+            var next = StagePlan.Build(content, "R1-F2", out _);
+            var progress = new Progress(new SaveData());
+            QuestionData missed = first.questions.Find(question => question.id == "L01-001");
+            var now = new System.DateTime(2026, 12, 11, 0, 0, 0, System.DateTimeKind.Utc);
+            Assert.IsTrue(progress.RecordGrammarAnswer(missed, false, false, now));
+            Assert.IsNull(next.CarryoverReview(content, progress, now.AddHours(3)));
+            var due = now.AddHours(4);
+            QuestionData review = next.CarryoverReview(content, progress, due);
+            Assert.IsNotNull(review);
+            Assert.AreEqual(missed.grammar, review.grammar);
+            Assert.AreNotEqual(missed.id, review.id);
+
+            var waves = new[] { new EnemyData { hits = 50, attackCd = 99 } };
+            var battle = new BattleSession(waves, next.questions, new BattleRules(), 18, next.parryQuestions, review);
+            battle.Start();
+            for (int turn = 1; turn <= 4; turn++)
+            {
+                battle.NextRound();
+                Assert.AreEqual(turn == 3 ? review.lesson : 2, battle.Round.question.lesson);
+                battle.Answer(battle.Round.correctIndex);
+            }
+
+            progress.RecordGrammarAnswer(review, true, false, due);
+            Assert.IsNull(next.CarryoverReview(content, progress, due));
+            Assert.IsNotNull(next.CarryoverReview(content, progress, due.AddDays(1)));
+        }
+
+        [Test]
         public void WavesKeepTheirOrderAndRepeats()
         {
             StagePlan plan = StagePlan.Build(database, "floor", out string problem);
