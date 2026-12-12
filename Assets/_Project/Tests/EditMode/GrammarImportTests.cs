@@ -13,7 +13,7 @@ namespace JLPTQuest.Tests
 
         private static string Question(string id, string grammar)
         {
-            return id + ",1,particle,strike,わたし＿ {学生|がくせい}です。,,は,を|に|で,A rule.,I am a student.,," + grammar + ",ready,\n";
+            return id + ",1,particle,strike,わたし＿ {学生|がくせい}です。,,は,を|に|で|へ,A rule.,I am a student.,," + grammar + ",ready,\n";
         }
 
         private static ContentBundle Import(string questionRows, string grammarRows, string wordRows, out ImportReport report)

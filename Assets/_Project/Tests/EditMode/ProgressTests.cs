@@ -30,9 +30,9 @@ namespace JLPTQuest.Tests
             Assert.IsTrue(progress.ReviewRecord("point").needsReview);
             progress.RecordGrammarAnswer(fresh, true, false, now.AddHours(4));
             Assert.IsFalse(progress.ReviewRecord("point").needsReview);
-            Assert.AreEqual(2, progress.ReviewRecord("point").box);
+            Assert.AreEqual(1, progress.ReviewRecord("point").box);
             progress.RecordGrammarAnswer(fresh, true, false, now.AddHours(4));
-            Assert.AreEqual(2, progress.ReviewRecord("point").box);
+            Assert.AreEqual(1, progress.ReviewRecord("point").box);
         }
 
         private static List<StageData> Floors()

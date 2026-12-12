@@ -50,15 +50,17 @@ namespace JLPTQuest
         private readonly QuestionDeck deck;
         private readonly QuestionDeck parryDeck; //Null when the stage has no parry questions, the offense deck stands in
         private readonly Random random;
+        private readonly LearningDeck learning;
         private int roundCount;
         private int offenseCount;
         private QuestionData carryoverReview;
 
-        public BattleSession(IList<EnemyData> waves, IList<QuestionData> questions, BattleRules rules, int seed, IList<QuestionData> parryQuestions = null, QuestionData carryoverReview = null)
+        public BattleSession(IList<EnemyData> waves, IList<QuestionData> questions, BattleRules rules, int seed, IList<QuestionData> parryQuestions = null, QuestionData carryoverReview = null, LearningDeck learning = null)
         {
             if (waves == null || waves.Count == 0) throw new ArgumentException("A stage needs at least one wave.");
             this.waves = new List<EnemyData>(waves);
             this.rules = rules;
+            this.learning = learning;
             this.carryoverReview = carryoverReview;
             random = new Random(seed);
             deck = new QuestionDeck(questions, random);
@@ -161,17 +163,22 @@ namespace JLPTQuest
         {
             bool parry = ParryPending;
             QuestionData question;
+            string source = "floor", mistakeId = null;
             if (!parry && ++offenseCount >= 3 && carryoverReview != null)
             {
                 question = carryoverReview;
                 carryoverReview = null;
             }
+            else if (!parry && learning != null) question = learning.Draw(random, out source, out mistakeId);
             else question = parry && parryDeck != null ? parryDeck.Draw() : deck.Draw();
 
             roundCount++;
             DifficultyRules level = rules.For(Difficulty);
             Round = ChoiceBuilder.Build(question, random, level.choices, 0f, roundCount);
             Round.isParry = parry;
+            Round.source = source;
+            Round.mistakeId = mistakeId;
+            Round.isHeart = mistakeId != null;
             Round.StartClock(rules.TimeLimit(question, Round.options, parry) + rules.ChoiceAllowance(level, Round.options.Count)); //Longer questions and replies get more time, so do the extra tiles on Hard
             Phase = BattlePhase.Asking;
             RoundStarted?.Invoke(Round);
@@ -190,6 +197,12 @@ namespace JLPTQuest
             if (Round.isParry) ResolveParry(result);
             else ResolveOffense(result);
 
+            if (Round.isHeart && result.correct)
+            {
+                int before = Player.Hp;
+                Player.Heal(Math.Max(1, Player.MaxHp / 5));
+                result.healed = Player.Hp - before;
+            }
             if (result.correct) RefillHint(result);
             Count(result);
 

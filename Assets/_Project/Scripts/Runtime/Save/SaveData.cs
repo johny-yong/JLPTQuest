@@ -11,7 +11,7 @@ namespace JLPTQuest
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
 
         public int version = CurrentVersion;
         public bool introSeen; //Meet Ryū and How battles work only show on the very first launch
@@ -20,6 +20,8 @@ namespace JLPTQuest
         public List<string> scrollsRead = new List<string>(); //Floors whose scroll has been shown, so it only pops up by itself once
         public List<string> grammarSeen = new List<string>(); //Grammar points shown on a scroll card or a new-grammar card
         public List<GrammarReviewRecord> grammarReview = new List<GrammarReviewRecord>();
+        public List<AnswerHistory> playLog = new List<AnswerHistory>();
+        public List<string> mistakes = new List<string>();
         public SettingsData settings = new SettingsData();
     }
 
@@ -28,10 +30,20 @@ namespace JLPTQuest
     {
         public const int MaxBox = 5;
         public string grammarId;
-        public int box = 1;
+        public int box;
         public bool needsReview;
         public long dueUtcTicks;
         public string lastQuestionId;
+    }
+
+    [Serializable]
+    public class AnswerHistory
+    {
+        public string stage, question, grammar, prompt, source;
+        public long utcTicks;
+        public int boxBefore, boxAfter;
+        public float seconds;
+        public bool correct, hinted, timedOut, familiar;
     }
 
     [Serializable]

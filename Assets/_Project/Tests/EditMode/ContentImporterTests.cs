@@ -23,7 +23,7 @@ namespace JLPTQuest.Tests
         [Test]
         public void MissingEnglishIsFlagged()
         {
-            string row = "L01-001,1,particle,strike,わたし＿ {学生|がくせい}です。,,は,を|に|で,A rule.,,,ready,\n";
+            string row = "L01-001,1,particle,strike,わたし＿ {学生|がくせい}です。,,は,を|に|で|へ,A rule.,,,ready,\n";
             ContentBundle bundle = Import(row, out ImportReport report);
             Assert.AreEqual(1, bundle.questions.Count, "Still imports, it's a warning");
             Assert.AreEqual(1, report.WarningCount);
@@ -33,12 +33,12 @@ namespace JLPTQuest.Tests
         [Test]
         public void ParryWithoutFactsIsFlagged()
         {
-            ContentBundle bundle = Import(Row("L01-026", "parry", "おなまえは？", "アンナです。", "アンナさんです。|アンナですか。|いいえ、アンナです。"), out ImportReport report);
+            ContentBundle bundle = Import(Row("L01-026", "parry", "おなまえは？", "アンナです。", "アンナさんです。|アンナですか。|いいえ、アンナです。|ケンです。"), out ImportReport report);
             Assert.AreEqual(1, bundle.questions.Count, "Still imports, it's a warning");
             Assert.AreEqual(1, report.WarningCount);
             StringAssert.Contains("facts", report.issues[0].message);
 
-            string withFacts = "L01-026,1,expression,parry,おなまえは？,\"you: Anna, 28, student\",アンナです。,アンナさんです。|アンナですか。|いいえ、アンナです。,A rule.,An English line.,,ready,\n";
+            string withFacts = "L01-026,1,expression,parry,おなまえは？,\"you: Anna, 28, student\",アンナです。,アンナさんです。|アンナですか。|いいえ、アンナです。|ケンです。,A rule.,An English line.,,ready,\n";
             Import(withFacts, out ImportReport clean);
             Assert.AreEqual(0, clean.WarningCount, string.Join("\n", clean.issues));
         }
@@ -62,7 +62,7 @@ namespace JLPTQuest.Tests
             ContentBundle bundle = Import(Row("L05-001", "strike", "{京都|きょうと}＿ {行|い}きます。", "へ|に", "に|で|と"), out ImportReport report);
 
             Assert.AreEqual(0, bundle.questions.Count);
-            StringAssert.Contains("also a right answer", report.issues[0].message);
+            StringAssert.Contains("also a right answer", report.issues.Find(issue => issue.message.Contains("also a right answer")).message);
             Assert.AreEqual(2, report.issues[0].row);
         }
 
@@ -117,7 +117,7 @@ namespace JLPTQuest.Tests
             ContentBundle bundle = Import(rows, out ImportReport report);
 
             Assert.AreEqual(1, bundle.questions.Count);
-            StringAssert.Contains("already used on row 2", report.issues[0].message);
+            Assert.IsTrue(report.issues.Exists(issue => issue.message.Contains("already used on row 2")));
         }
 
         [Test]
@@ -159,7 +159,7 @@ namespace JLPTQuest.Tests
             ContentBundle bundle = Import(Row("L01-001", "strike", "わたし＿ がくせいです。", "は", "を|に|で"), out ImportReport report, stageCsv);
 
             Assert.AreEqual(0, bundle.stages.Count);
-            StringAssert.Contains("'ghost'", report.issues[0].message);
+            Assert.IsTrue(report.issues.Exists(issue => issue.message.Contains("'ghost'")));
         }
 
         [Test]

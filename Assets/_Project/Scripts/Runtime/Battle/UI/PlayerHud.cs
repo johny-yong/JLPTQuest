@@ -19,6 +19,27 @@ namespace JLPTQuest
             hpLabel.text = "HP " + player.Hp;
         }
 
+        public void ShowHeal(PlayerState player, int amount)
+        {
+            if (amount <= 0) return;
+            if (flashRoutine != null) StopCoroutine(flashRoutine);
+            flashRoutine = StartCoroutine(FillHeart(player, amount));
+        }
+
+        private IEnumerator FillHeart(PlayerState player, int amount)
+        {
+            float from = (player.Hp - amount) / (float)player.MaxHp;
+            hpLabel.color = InkColors.Matcha;
+            for (float t = 0; t < 0.22f; t += Time.deltaTime)
+            {
+                hpBar.Value = Mathf.Lerp(from, player.HpFraction, t / 0.22f);
+                yield return null;
+            }
+            hpBar.Value = player.HpFraction;
+            hpLabel.color = InkColors.Moon;
+            flashRoutine = null;
+        }
+
         public void ShowHit()
         {
             if (flashRoutine != null) StopCoroutine(flashRoutine);

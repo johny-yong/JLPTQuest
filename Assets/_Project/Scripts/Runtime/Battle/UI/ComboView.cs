@@ -32,6 +32,7 @@ namespace JLPTQuest
             if (streak >= showFrom)
             {
                 count.text = streak.ToString();
+                count.color = streak >= 10 ? InkColors.GoldLight : streak >= 5 ? InkColors.Matcha : InkColors.Moon;
                 routine = StartCoroutine(Pop());
             }
             else if (broke && group.alpha > 0f)

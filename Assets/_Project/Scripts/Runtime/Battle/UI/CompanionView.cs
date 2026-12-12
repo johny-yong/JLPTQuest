@@ -37,6 +37,8 @@ namespace JLPTQuest
         private int nextAttack;
         private float frameTime;
         private FrameBlend blend;
+        private Vector2 artAnchorsX; //Horizontal anchors of the art box for a square frame
+        private float artAspect = 1f;
 
         private Vector2 restPosition;
         private Vector2 popupStart;
@@ -75,6 +77,7 @@ namespace JLPTQuest
                     bounds.anchorMin = new Vector2(0.39f, 0.28f);
                     bounds.anchorMax = new Vector2(1f, 0.93f);
                     bounds.offsetMin = bounds.offsetMax = Vector2.zero;
+                    artAnchorsX = new Vector2(bounds.anchorMin.x, bounds.anchorMax.x);
                 }
                 else frames = null;
             }
@@ -99,6 +102,7 @@ namespace JLPTQuest
             bool blendIdle = sequence == 0 && companion.blendIdleFrames && frames[0].Length > 1;
             if (blend == null) blend = new FrameBlend(portrait);
             blend.Show(frames[sequence][index], blendIdle ? frames[0][(index + 1) % frames[0].Length] : null, frameTime - index);
+            FitAspect(frames[sequence][index]);
         }
 
         private float BattleFps()
@@ -122,8 +126,24 @@ namespace JLPTQuest
             sequence = clip;
             frameTime = 0f;
             portrait.sprite = frames[clip][0];
+            FitAspect(portrait.sprite);
             blend?.Hide();
             return true;
+        }
+
+        //Some clips use wider frames (padding left and right) so big swings are not cut off.
+        //Widen the art box around its centre by the same ratio, so the character keeps its size and spot.
+        private void FitAspect(Sprite sprite)
+        {
+            if (sprite == null || artAnchorsX == Vector2.zero) return;
+            float aspect = sprite.rect.width / sprite.rect.height;
+            if (Mathf.Approximately(aspect, artAspect)) return;
+            artAspect = aspect;
+            float centre = (artAnchorsX.x + artAnchorsX.y) * 0.5f, half = (artAnchorsX.y - artAnchorsX.x) * 0.5f * aspect;
+            var bounds = portrait.rectTransform;
+            bounds.anchorMin = new Vector2(centre - half, bounds.anchorMin.y);
+            bounds.anchorMax = new Vector2(centre + half, bounds.anchorMax.y);
+            bounds.offsetMin = bounds.offsetMax = Vector2.zero;
         }
 
         public float ContactDelay
@@ -171,6 +191,8 @@ namespace JLPTQuest
             if (!PlayFrames(3)) Move(Shake());
             Pop("-" + damage, InkColors.VermilionGlow);
         }
+
+        public void ShowHeart(int healed) => Pop(healed > 0 ? "+" + healed + " HP" : "Heart review ✓", InkColors.Matcha);
 
         public void Cheer()
         {

@@ -19,7 +19,7 @@ MonoBehaviour:
     wordClass: 0
     format: 0
     prompt: "\u30D1\u30F3\uFF3F {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
-    instruction: 
+    instruction: Mark the food being eaten.
     slots:
     - accepted:
       - "\u3092"
@@ -27,6 +27,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3078"
       - "\u306E"
+      - "\u3068"
+      - "\u3067"
     rule: "\u3092 marks the thing an action is done to."
     english: I eat bread.
     grammar: G06-wo
@@ -39,7 +41,7 @@ MonoBehaviour:
     format: 0
     prompt: "{\u6BCE\u671D|\u307E\u3044\u3042\u3055} {\u65B0\u805E|\u3057\u3093\u3076\u3093}\uFF3F
       {\u8AAD|\u3088}\u307F\u307E\u3059\u3002"
-    instruction: 
+    instruction: Mark what is being read.
     slots:
     - accepted:
       - "\u3092"
@@ -47,6 +49,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3078"
       - "\u304C"
+      - "\u306E"
+      - "\u3068"
     rule: "\u3092 marks what you read: the newspaper."
     english: I read the newspaper every morning.
     grammar: G06-wo
@@ -59,7 +63,7 @@ MonoBehaviour:
     format: 0
     prompt: "{\u99C5|\u3048\u304D}\uFF3F {\u65B0\u805E|\u3057\u3093\u3076\u3093}\u3092
       {\u8CB7|\u304B}\u3044\u307E\u3059\u3002"
-    instruction: 
+    instruction: Give the place of the purchase.
     slots:
     - accepted:
       - "\u3067"
@@ -67,6 +71,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3078"
+      - "\u306E"
+      - "\u3068"
     rule: "\u3067 marks the place where an action happens."
     english: I buy a newspaper at the station.
     grammar: G06-de
@@ -78,7 +84,7 @@ MonoBehaviour:
     wordClass: 0
     format: 0
     prompt: "{\u56F3\u66F8\u9928|\u3068\u3057\u3087\u304B\u3093}\uFF3F {\u52C9\u5F37|\u3079\u3093\u304D\u3087\u3046}\u3057\u307E\u3059\u3002"
-    instruction: 
+    instruction: Give the place where you study.
     slots:
     - accepted:
       - "\u3067"
@@ -86,6 +92,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3078"
       - "\u304C"
+      - "\u306E"
+      - "\u3068"
     rule: "\u3067 marks the place where an action happens."
     english: I study at the library.
     grammar: G06-de
@@ -98,7 +106,7 @@ MonoBehaviour:
     format: 0
     prompt: "{\u65E5\u66DC\u65E5|\u306B\u3061\u3088\u3046\u3073} \u30C6\u30CB\u30B9\uFF3F
       \u3057\u307E\u3059\u3002"
-    instruction: 
+    instruction: Mark the activity you do.
     slots:
     - accepted:
       - "\u3092"
@@ -106,6 +114,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u306B"
       - "\u304C"
+      - "\u3078"
+      - "\u306E"
     rule: "Sports and activities take \u3092 with \u3057\u307E\u3059."
     english: I play tennis on Sundays.
     grammar: G06-wo
@@ -117,7 +127,7 @@ MonoBehaviour:
     wordClass: 0
     format: 0
     prompt: "{\u53CB\u9054|\u3068\u3082\u3060\u3061}\uFF3F {\u4F1A|\u3042}\u3044\u307E\u3059\u3002"
-    instruction: 
+    instruction: Say who you meet.
     slots:
     - accepted:
       - "\u306B"
@@ -126,6 +136,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u3067"
       - "\u3078"
+      - "\u306E"
+      - "\u304B\u3089"
     rule: "\u4F1A\u3044\u307E\u3059 takes \u306B (or \u3068) for the person you meet."
     english: I'm meeting a friend.
     grammar: G06-ni
@@ -147,6 +159,8 @@ MonoBehaviour:
       - "\u3069\u3053"
       - "\u3060\u308C"
       - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3055\u3044"
     rule: "\u306A\u306B\u3092 asks what you'll do."
     english: What will you do tomorrow? ...I'm going to Kyoto.
     grammar: G06-nani
@@ -167,6 +181,8 @@ MonoBehaviour:
       - "{\u98DF|\u305F}\u3079\u307E\u305B\u3093"
       - "{\u98DF|\u305F}\u3079\u307E\u3057\u305F\u304B"
       - "{\u98DF|\u305F}\u3079\u307E\u3057\u305F"
+      - "{\u98DF|\u305F}\u3079\u306A\u3044\u3067\u304F\u3060\u3055\u3044"
+      - "{\u98DF|\u305F}\u3079\u307E\u305B\u3093\u3067\u3057\u305F"
     rule: "\u307E\u305B\u3093\u304B invites someone politely: won't you...?"
     english: Won't you have lunch with me?
     grammar: G06-invite
@@ -186,6 +202,8 @@ MonoBehaviour:
       - "{\u884C|\u3044}\u304D\u307E\u305B\u3093\u304B"
       - "{\u884C|\u3044}\u304D\u307E\u3059"
       - "{\u884C|\u3044}\u304D\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "{\u884C|\u3044}\u304D\u307E\u3057\u305F"
+      - "{\u884C|\u3044}\u304D\u307E\u3059\u304B"
     rule: "\u307E\u3057\u3087\u3046 means let's."
     english: Yes, sounds good. Let's go.
     grammar: G06-invite
@@ -205,6 +223,8 @@ MonoBehaviour:
       - "{\u624B\u7D19|\u3066\u304C\u307F}"
       - "{\u5BBF\u984C|\u3057\u3085\u304F\u3060\u3044}"
       - "{\u6C34|\u307F\u305A}"
+      - "{\u65B0\u805E|\u3057\u3093\u3076\u3093}"
+      - "\u304B\u304E"
     rule: "\u5199\u771F\u3092\u64AE\u308A\u307E\u3059 means take a photo."
     english: I take photos in the garden.
     grammar: G06-wo
@@ -224,6 +244,8 @@ MonoBehaviour:
       - "\u30D1\u30F3"
       - "{\u8089|\u306B\u304F}"
       - "{\u5375|\u305F\u307E\u3054}"
+      - "{\u6C34|\u307F\u305A}"
+      - "\u30B8\u30E5\u30FC\u30B9"
     rule: "\u304A\u8336 (\u304A\u3061\u3083) means tea, and you drink it with \u98F2\u307F\u307E\u3059."
     english: I drink tea every night.
     grammar: G06-wo
@@ -243,6 +265,8 @@ MonoBehaviour:
       - "{\u8AAD|\u3088}\u307F\u307E\u3059"
       - "{\u805E|\u304D}\u304D\u307E\u3059"
       - "{\u898B|\u307F}\u307E\u3059"
+      - "{\u8CB7|\u304B}\u3044\u307E\u3059"
+      - "{\u64AE|\u3068}\u308A\u307E\u3059"
     rule: "\u66F8\u304D\u307E\u3059 (\u304B\u304D\u307E\u3059) means write."
     english: I write a letter.
     grammar: G06-wo
@@ -256,7 +280,7 @@ MonoBehaviour:
     format: 0
     prompt: "{\u6765\u9031|\u3089\u3044\u3057\u3085\u3046} {\u56FD|\u304F\u306B}\u3078
       {\u5E30|\u304B\u3048}\u308A\u307E\u3059\u3002\u2026\u305D\u3046\u3067\u3059\uFF3F\u3002"
-    instruction: 
+    instruction: 'Acknowledge the news: I see.'
     slots:
     - accepted:
       - "\u304B"
@@ -264,6 +288,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306E"
       - "\u3082"
+      - "\u3067"
+      - "\u3078"
     rule: "\u305D\u3046\u3067\u3059\u304B with a falling tone means oh, I see."
     english: I'm going back to my country next week. ...Oh, I see.
     grammar: G06-souka
@@ -565,6 +591,8 @@ MonoBehaviour:
       - "\u306F\u3044\u3001{\u98DF|\u305F}\u3079\u307E\u3059\u3002"
       - "\u30D1\u30F3\u304C {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
       - "\u30D1\u30F3\u3067 {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
+      - "\u3054\u306F\u3093\u3092 {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
+      - "{\u5375|\u305F\u307E\u3054}\u3092 {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
     rule: "\u306A\u306B\u3092 asks what, so answer with a thing and \u3092."
     english: What will you eat? ...I'll eat bread.
     grammar: G06-nani
@@ -584,6 +612,8 @@ MonoBehaviour:
       - "{\u5EAD|\u306B\u308F}\u3078 {\u64AE|\u3068}\u308A\u307E\u3057\u305F\u3002"
       - "{\u53CB\u9054|\u3068\u3082\u3060\u3061}\u3068 {\u64AE|\u3068}\u308A\u307E\u3057\u305F\u3002"
       - "\u306F\u3044\u3001{\u64AE|\u3068}\u308A\u307E\u3057\u305F\u3002"
+      - "\u3046\u3061\u3067 {\u64AE|\u3068}\u308A\u307E\u3057\u305F\u3002"
+      - "{\u5B66\u6821|\u304C\u3063\u3053\u3046}\u3067 {\u64AE|\u3068}\u308A\u307E\u3057\u305F\u3002"
     rule: "\u3069\u3053\u3067 asks where something happened, so answer with a place
       and \u3067."
     english: Where did you take the photo? ...In the garden.
@@ -606,6 +636,8 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001{\u98DF|\u305F}\u3079\u307E\u3057\u3087\u3046\u3002"
       - "\u3048\u3048\u3001{\u98DF|\u305F}\u3079\u307E\u305B\u3093\u304B\u3002"
       - "\u306F\u3044\u3001{\u98DF|\u305F}\u3079\u307E\u305B\u3093\u3002"
+      - "\u3059\u307F\u307E\u305B\u3093\u3001\u304D\u3087\u3046\u306F \u3061\u3087\u3063\u3068\u3002"
+      - "\u3044\u3044\u3048\u3001\u3082\u3046 {\u98DF|\u305F}\u3079\u307E\u3057\u305F\u3002"
     rule: "Accept an invitation with \u3048\u3048 and \u307E\u3057\u3087\u3046 or
       \u3044\u3044\u3067\u3059\u306D."
     english: Won't you have lunch with me? ...Sure, let's eat.

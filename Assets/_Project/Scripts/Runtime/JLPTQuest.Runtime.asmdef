@@ -3,7 +3,8 @@
     "rootNamespace": "JLPTQuest",
     "references": [
         "Unity.TextMeshPro",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Lofelt.NiceVibrations"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

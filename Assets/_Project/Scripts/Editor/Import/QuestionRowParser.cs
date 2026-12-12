@@ -27,7 +27,7 @@ namespace JLPTQuest.EditorTools
                 prompt = RowHelpers.ReadMarkup(row, "prompt", true, Tab, report),
                 instruction = row.Get("instruction"),
                 rule = row.Get("rule"),
-                english = row.Get("english"),
+                english = System.Text.RegularExpressions.Regex.Replace(row.Get("english"), @"\{([a-z][a-z0-9_]*)\}", "@$1"),
                 grammar = row.Get("grammar"),
                 tags = ContentText.SplitOutsideBraces(row.Get("tags"), ContentText.OrSeparator)
             };
@@ -174,6 +174,20 @@ namespace JLPTQuest.EditorTools
                         continue;
                     }
                     kept.Add(option);
+                }
+                if ((question.format == QuestionFormat.Strike || question.format == QuestionFormat.Parry) && kept.Count == 3)
+                    report.Warn(Tab, question.sheetRow, "wrongChoices", "Only three decoys: add plausible alternatives so tiles rotate on repeat visits.");
+                foreach (string decoy in kept)
+                {
+                    string plain = ContentText.Comparable(decoy);
+                    string answer = ContentText.Comparable(slot.MainAnswer);
+                    if (question.wordClass == WordClass.Particle && question.format == QuestionFormat.Strike &&
+                        System.Text.RegularExpressions.Regex.IsMatch(decoy, @"[A-Za-z0-9ァ-ヶ一-龯]"))
+                        report.Warn(Tab, question.sheetRow, "wrongChoices", "Check '" + decoy + "': its script differs from a kana particle.");
+                    if (question.grammar == "G05-he" && ((answer == "へ" && plain == "に") || (answer == "に" && plain == "へ")))
+                        report.Error(Tab, question.sheetRow, "wrongChoices", "Both へ and に can mark a destination here.");
+                    if (plain.Length > answer.Length * 3 + 2 || answer.Length > plain.Length * 3 + 2)
+                        report.Warn(Tab, question.sheetRow, "wrongChoices", "Check length or word class of '" + decoy + "': its shape may give it away.");
                 }
                 slot.wrong = kept;
             }

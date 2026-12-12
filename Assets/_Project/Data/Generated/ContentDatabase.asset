@@ -566,360 +566,432 @@ MonoBehaviour:
     lesson: 1
     word: "{\u5B66\u751F|\u304C\u304F\u305B\u3044}"
     meaning: student
+    category: occupation
     sheetRow: 2
   - id: W01-02
     lesson: 1
     word: "{\u5148\u751F|\u305B\u3093\u305B\u3044}"
     meaning: teacher
+    category: occupation
     sheetRow: 3
   - id: W01-03
     lesson: 1
     word: "{\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}"
     meaning: company employee
+    category: occupation
     sheetRow: 4
   - id: W01-04
     lesson: 1
     word: "{\u533B\u8005|\u3044\u3057\u3083}"
     meaning: doctor
+    category: occupation
     sheetRow: 5
   - id: W01-05
     lesson: 1
     word: "{\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}"
     meaning: bank employee
+    category: occupation
     sheetRow: 6
   - id: W01-06
     lesson: 1
     word: "\u30A8\u30F3\u30B8\u30CB\u30A2"
     meaning: engineer
+    category: occupation
     sheetRow: 7
   - id: W01-07
     lesson: 1
     word: "{\u5927\u5B66|\u3060\u3044\u304C\u304F}"
     meaning: university
+    category: 
     sheetRow: 8
   - id: W01-08
     lesson: 1
     word: "{\u4EBA|\u3072\u3068}"
     meaning: person
+    category: 
     sheetRow: 9
   - id: W01-09
     lesson: 1
     word: "{\u540D\u524D|\u306A\u307E\u3048}"
     meaning: name
+    category: 
     sheetRow: 10
   - id: W01-10
     lesson: 1
     word: "{\u56FD|\u304F\u306B}"
     meaning: country
+    category: 
     sheetRow: 11
   - id: W01-11
     lesson: 1
     word: "\u301C{\u6B73|\u3055\u3044}"
     meaning: ... years old
+    category: 
     sheetRow: 12
   - id: W01-12
     lesson: 1
     word: "\u306F\u3044 / \u3044\u3044\u3048"
     meaning: yes / no
+    category: 
     sheetRow: 13
   - id: W02-01
     lesson: 2
     word: "{\u672C|\u307B\u3093}"
     meaning: book
+    category: 
     sheetRow: 14
   - id: W02-02
     lesson: 2
     word: "{\u8F9E\u66F8|\u3058\u3057\u3087}"
     meaning: dictionary
+    category: 
     sheetRow: 15
   - id: W02-03
     lesson: 2
     word: "{\u96D1\u8A8C|\u3056\u3063\u3057}"
     meaning: magazine
+    category: 
     sheetRow: 16
   - id: W02-04
     lesson: 2
     word: "{\u65B0\u805E|\u3057\u3093\u3076\u3093}"
     meaning: newspaper
+    category: 
     sheetRow: 17
   - id: W02-05
     lesson: 2
     word: "{\u5098|\u304B\u3055}"
     meaning: umbrella
+    category: 
     sheetRow: 18
   - id: W02-06
     lesson: 2
     word: "\u304B\u304E"
     meaning: key
+    category: 
     sheetRow: 19
   - id: W02-07
     lesson: 2
     word: "{\u6642\u8A08|\u3068\u3051\u3044}"
     meaning: watch, clock
+    category: 
     sheetRow: 20
   - id: W02-08
     lesson: 2
     word: "\u304F\u308B\u307E"
     meaning: car
+    category: 
     sheetRow: 21
   - id: W02-09
     lesson: 2
     word: "\u30AB\u30E1\u30E9"
     meaning: camera
+    category: 
     sheetRow: 22
   - id: W02-10
     lesson: 2
     word: "\u30DC\u30FC\u30EB\u30DA\u30F3"
     meaning: ballpoint pen
+    category: 
     sheetRow: 23
   - id: W02-11
     lesson: 2
     word: "\u30B3\u30F3\u30D4\u30E5\u30FC\u30BF\u30FC"
     meaning: computer
+    category: 
     sheetRow: 24
   - id: W02-12
     lesson: 2
     word: "\u3061\u304C\u3044\u307E\u3059"
     meaning: that's wrong
+    category: 
     sheetRow: 25
   - id: W03-01
     lesson: 3
     word: "{\u98DF\u5802|\u3057\u3087\u304F\u3069\u3046}"
     meaning: cafeteria
+    category: 
     sheetRow: 26
   - id: W03-02
     lesson: 3
     word: "{\u6559\u5BA4|\u304D\u3087\u3046\u3057\u3064}"
     meaning: classroom
+    category: 
     sheetRow: 27
   - id: W03-03
     lesson: 3
     word: "\u30C8\u30A4\u30EC"
     meaning: toilet
+    category: 
     sheetRow: 28
   - id: W03-04
     lesson: 3
     word: "{\u4E8B\u52D9\u6240|\u3058\u3080\u3057\u3087}"
     meaning: office
+    category: 
     sheetRow: 29
   - id: W03-05
     lesson: 3
     word: "{\u4F1A\u8B70\u5BA4|\u304B\u3044\u304E\u3057\u3064}"
     meaning: meeting room
+    category: 
     sheetRow: 30
   - id: W03-06
     lesson: 3
     word: "\u3046\u3051\u3064\u3051"
     meaning: reception desk
+    category: 
     sheetRow: 31
   - id: W03-07
     lesson: 3
     word: "{\u58F2|\u3046}\u308A{\u5834|\u3070}"
     meaning: department (in a shop)
+    category: 
     sheetRow: 32
   - id: W03-08
     lesson: 3
     word: "\u301C{\u968E|\u304B\u3044}"
     meaning: ... floor
+    category: 
     sheetRow: 33
   - id: W03-09
     lesson: 3
     word: "{\u5186|\u3048\u3093}"
     meaning: yen
+    category: 
     sheetRow: 34
   - id: W03-10
     lesson: 3
     word: "{\u9774|\u304F\u3064}"
     meaning: shoes
+    category: 
     sheetRow: 35
   - id: W03-11
     lesson: 3
     word: "\u30EF\u30A4\u30F3"
     meaning: wine
+    category: 
     sheetRow: 36
   - id: W03-12
     lesson: 3
     word: "{\u99C5|\u3048\u304D}"
     meaning: station
+    category: 
     sheetRow: 37
   - id: W04-01
     lesson: 4
     word: "{\u8D77|\u304A}\u304D\u307E\u3059"
     meaning: get up
+    category: 
     sheetRow: 38
   - id: W04-02
     lesson: 4
     word: "{\u5BDD|\u306D}\u307E\u3059"
     meaning: go to bed
+    category: 
     sheetRow: 39
   - id: W04-03
     lesson: 4
     word: "{\u50CD|\u306F\u305F\u3089}\u304D\u307E\u3059"
     meaning: work
+    category: 
     sheetRow: 40
   - id: W04-04
     lesson: 4
     word: "{\u52C9\u5F37|\u3079\u3093\u304D\u3087\u3046}\u3057\u307E\u3059"
     meaning: study
+    category: 
     sheetRow: 41
   - id: W04-05
     lesson: 4
     word: "{\u4F11|\u3084\u3059}\u307F"
     meaning: day off, break
+    category: 
     sheetRow: 42
   - id: W04-06
     lesson: 4
     word: "{\u4ECA|\u3044\u307E}"
     meaning: now
+    category: 
     sheetRow: 43
   - id: W04-07
     lesson: 4
     word: "{\u6BCE\u671D|\u307E\u3044\u3042\u3055}"
     meaning: every morning
+    category: 
     sheetRow: 44
   - id: W04-08
     lesson: 4
     word: "{\u6BCE\u6669|\u307E\u3044\u3070\u3093}"
     meaning: every night
+    category: 
     sheetRow: 45
   - id: W04-09
     lesson: 4
     word: "\u304D\u306E\u3046"
     meaning: yesterday
+    category: 
     sheetRow: 46
   - id: W04-10
     lesson: 4
     word: "\u3042\u3057\u305F"
     meaning: tomorrow
+    category: 
     sheetRow: 47
   - id: W04-11
     lesson: 4
     word: "{\u5348\u524D|\u3054\u305C\u3093} / {\u5348\u5F8C|\u3054\u3054}"
     meaning: a.m. / p.m.
+    category: 
     sheetRow: 48
   - id: W04-12
     lesson: 4
     word: "{\u9280\u884C|\u304E\u3093\u3053\u3046}"
     meaning: bank
+    category: 
     sheetRow: 49
   - id: W05-01
     lesson: 5
     word: "{\u884C|\u3044}\u304D\u307E\u3059"
     meaning: go
+    category: 
     sheetRow: 50
   - id: W05-02
     lesson: 5
     word: "{\u6765|\u304D}\u307E\u3059"
     meaning: come
+    category: 
     sheetRow: 51
   - id: W05-03
     lesson: 5
     word: "{\u5E30|\u304B\u3048}\u308A\u307E\u3059"
     meaning: go home, go back
+    category: 
     sheetRow: 52
   - id: W05-04
     lesson: 5
     word: "{\u96FB\u8ECA|\u3067\u3093\u3057\u3083}"
     meaning: train
+    category: 
     sheetRow: 53
   - id: W05-05
     lesson: 5
     word: "{\u81EA\u8EE2\u8ECA|\u3058\u3066\u3093\u3057\u3083}"
     meaning: bicycle
+    category: 
     sheetRow: 54
   - id: W05-06
     lesson: 5
     word: "\u30D0\u30B9"
     meaning: bus
+    category: 
     sheetRow: 55
   - id: W05-07
     lesson: 5
     word: "{\u53CB\u9054|\u3068\u3082\u3060\u3061}"
     meaning: friend
+    category: 
     sheetRow: 56
   - id: W05-08
     lesson: 5
     word: "{\u5BB6\u65CF|\u304B\u305E\u304F}"
     meaning: family
+    category: 
     sheetRow: 57
   - id: W05-09
     lesson: 5
     word: "{\u4E00\u4EBA|\u3072\u3068\u308A}\u3067"
     meaning: alone
+    category: 
     sheetRow: 58
   - id: W05-10
     lesson: 5
     word: "{\u6B69|\u3042\u308B}\u3044\u3066"
     meaning: on foot
+    category: 
     sheetRow: 59
   - id: W05-11
     lesson: 5
     word: "{\u53BB\u5E74|\u304D\u3087\u306D\u3093}"
     meaning: last year
+    category: 
     sheetRow: 60
   - id: W05-12
     lesson: 5
     word: "{\u8A95\u751F\u65E5|\u305F\u3093\u3058\u3087\u3046\u3073}"
     meaning: birthday
+    category: 
     sheetRow: 61
   - id: W06-01
     lesson: 6
     word: "{\u98DF|\u305F}\u3079\u307E\u3059"
     meaning: eat
+    category: 
     sheetRow: 62
   - id: W06-02
     lesson: 6
     word: "{\u98F2|\u306E}\u307F\u307E\u3059"
     meaning: drink
+    category: 
     sheetRow: 63
   - id: W06-03
     lesson: 6
     word: "{\u8AAD|\u3088}\u307F\u307E\u3059"
     meaning: read
+    category: 
     sheetRow: 64
   - id: W06-04
     lesson: 6
     word: "{\u8CB7|\u304B}\u3044\u307E\u3059"
     meaning: buy
+    category: 
     sheetRow: 65
   - id: W06-05
     lesson: 6
     word: "{\u66F8|\u304B}\u304D\u307E\u3059"
     meaning: write
+    category: 
     sheetRow: 66
   - id: W06-06
     lesson: 6
     word: "{\u64AE|\u3068}\u308A\u307E\u3059"
     meaning: take (a photo)
+    category: 
     sheetRow: 67
   - id: W06-07
     lesson: 6
     word: "{\u4F1A|\u3042}\u3044\u307E\u3059"
     meaning: meet
+    category: 
     sheetRow: 68
   - id: W06-08
     lesson: 6
     word: "\u30D1\u30F3"
     meaning: bread
+    category: 
     sheetRow: 69
   - id: W06-09
     lesson: 6
     word: "\u304A{\u8336|\u3061\u3083}"
     meaning: tea
+    category: 
     sheetRow: 70
   - id: W06-10
     lesson: 6
     word: "{\u5199\u771F|\u3057\u3083\u3057\u3093}"
     meaning: photo
+    category: 
     sheetRow: 71
   - id: W06-11
     lesson: 6
     word: "{\u56F3\u66F8\u9928|\u3068\u3057\u3087\u304B\u3093}"
     meaning: library
+    category: 
     sheetRow: 72
   - id: W06-12
     lesson: 6
     word: "\u3044\u3063\u3057\u3087\u306B"
     meaning: together
+    category: 
     sheetRow: 73
-  lastImport: 2026-12-11 13:52
+  lastImport: 2026-12-12 18:53

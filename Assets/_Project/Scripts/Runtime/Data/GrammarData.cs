@@ -22,6 +22,7 @@ namespace JLPTQuest
         public int lesson;
         public string word; //{学生|がくせい}
         public string meaning;
+        public string category;
         public int sheetRow;
     }
 }

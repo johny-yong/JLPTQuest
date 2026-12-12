@@ -101,6 +101,7 @@ namespace JLPTQuest
 
                 foreach (QuestionData question in set.questions)
                 {
+                    if (question.tags.Contains("boss-only") && !plan.waves.Exists(w => w.kind == EnemyKind.Boss)) continue;
                     if (Array.IndexOf(OffenseFormats, question.format) >= 0) plan.questions.Add(question);
                     else if (question.format == QuestionFormat.Parry) plan.parryQuestions.Add(question);
                 }

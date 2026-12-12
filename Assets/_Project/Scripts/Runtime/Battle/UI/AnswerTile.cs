@@ -41,6 +41,10 @@ namespace JLPTQuest
 
         public void SetState(TileState state)
         {
+            StopAllCoroutines();
+            ResetAccent();
+            if (isActiveAndEnabled && !GameSettings.CalmMode && (state == TileState.Right || state == TileState.Wrong))
+                StartCoroutine(Accent(state == TileState.Right));
             button.interactable = state == TileState.Idle;
             Color text = state == TileState.Locked ? InkColors.MoonDim : InkColors.Moon;
             if (state == TileState.Removed) text.a = 0.2f; //50/50 took it, nearly gone
@@ -54,7 +58,7 @@ namespace JLPTQuest
                     break;
                 case TileState.Missed: //The right answer the player didn't pick
                     background.color = InkColors.TileRight;
-                    ShowMark(string.Empty);
+                    ShowMark("○");
                     break;
                 case TileState.Wrong:
                     background.color = InkColors.TileWrong;
@@ -71,6 +75,26 @@ namespace JLPTQuest
                     break;
             }
         }
+
+        private System.Collections.IEnumerator Accent(bool correct)
+        {
+            for (float t = 0; t < 0.16f; t += Time.deltaTime)
+            {
+                float beat = Mathf.Sin(Mathf.PI * t / 0.16f);
+                transform.localScale = new Vector3(1f + 0.045f * beat, 1f - 0.035f * beat, 1f);
+                if (!correct) transform.localRotation = Quaternion.Euler(0, 0, 1.5f * Mathf.Sin(3f * Mathf.PI * t / 0.16f) * beat);
+                yield return null;
+            }
+            ResetAccent();
+        }
+
+        private void ResetAccent()
+        {
+            transform.localScale = Vector3.one;
+            transform.localRotation = Quaternion.identity;
+        }
+
+        void OnDisable() => ResetAccent();
 
         private void ShowMark(string text)
         {

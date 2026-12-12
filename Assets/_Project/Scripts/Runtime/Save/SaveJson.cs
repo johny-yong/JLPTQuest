@@ -40,11 +40,23 @@ namespace JLPTQuest
             if (data.scrollsRead == null) data.scrollsRead = new List<string>();
             if (data.grammarSeen == null) data.grammarSeen = new List<string>();
             if (data.grammarReview == null) data.grammarReview = new List<GrammarReviewRecord>();
+            if (data.mistakes == null) data.mistakes = new List<string>();
             var knownGrammar = new HashSet<string>(StringComparer.Ordinal);
             data.grammarReview.RemoveAll(record => record == null || string.IsNullOrWhiteSpace(record.grammarId) ||
                 !knownGrammar.Add(record.grammarId));
             foreach (GrammarReviewRecord record in data.grammarReview)
-                record.box = Mathf.Clamp(record.box, 1, GrammarReviewRecord.MaxBox);
+            {
+                if (data.version < 4 && record.needsReview)
+                {
+                    record.box = 0;
+                    record.dueUtcTicks = 0;
+                    if (!string.IsNullOrEmpty(record.lastQuestionId) && !data.mistakes.Contains(record.lastQuestionId))
+                        data.mistakes.Add(record.lastQuestionId);
+                }
+                record.box = Mathf.Clamp(record.box, 0, GrammarReviewRecord.MaxBox);
+            }
+            if (data.playLog == null) data.playLog = new List<AnswerHistory>();
+            data.playLog.RemoveAll(entry => entry == null);
             if (data.settings == null) data.settings = new SettingsData();
             data.stages.RemoveAll(record => record == null || string.IsNullOrEmpty(record.id));
             foreach (StageRecord record in data.stages)

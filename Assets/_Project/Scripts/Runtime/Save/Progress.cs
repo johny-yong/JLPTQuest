@@ -116,7 +116,7 @@ namespace JLPTQuest
             return data.grammarReview.Find(record => record.grammarId == grammarId);
         }
 
-        private static readonly double[] ReviewHoursByBox = { 4, 24, 72, 168, 336 };
+        private static readonly double[] ReviewHoursByBox = { 24, 72, 168, 336, 720 };
 
         public bool RecordGrammarAnswer(QuestionData question, bool correct, bool usedHint, System.DateTime? nowUtc = null)
         {
@@ -134,18 +134,61 @@ namespace JLPTQuest
 
             if (!correct)
             {
-                record.dueUtcTicks = now.AddHours(4).Ticks;
-                record.box = System.Math.Max(1, record.box - 1);
+                record.dueUtcTicks = now.Ticks;
+                record.box = 0;
                 record.needsReview = true;
             }
             else
             {
+                if (record.box >= 2 && Familiar(question, now)) return false;
                 record.box = System.Math.Min(GrammarReviewRecord.MaxBox, record.box + 1);
                 record.needsReview = false;
                 record.dueUtcTicks = now.AddHours(ReviewHoursByBox[record.box - 1]).Ticks;
             }
             record.lastQuestionId = question.id;
             return true;
+        }
+
+        private bool Familiar(QuestionData q, System.DateTime now)
+        {
+            long since = now.AddDays(-7).Ticks;
+            return data.playLog.Exists(e => e.utcTicks >= since && e.grammar == q.grammar && e.prompt == q.prompt);
+        }
+
+        public void RecordTurn(string stage, RoundResult result)
+        {
+            QuestionRound round = result.round;
+            QuestionData q = round.question;
+            bool hinted = round.hintsUsed.Count > 0;
+            var now = System.DateTime.UtcNow;
+            bool familiar = Familiar(q, now);
+            int before = ReviewRecord(q.grammar)?.box ?? 0;
+            RecordGrammarAnswer(q, result.correct, hinted, now);
+            if (!result.correct && !data.mistakes.Contains(q.id)) data.mistakes.Add(q.id);
+            if (round.isHeart && result.correct && !hinted) data.mistakes.Remove(round.mistakeId);
+            data.playLog.Add(new AnswerHistory { stage = stage, question = q.id, grammar = q.grammar,
+                prompt = q.prompt, source = round.isParry ? "parry" : round.source,
+                correct = result.correct, hinted = hinted, timedOut = result.timedOut,
+                boxBefore = before, boxAfter = ReviewRecord(q.grammar)?.box ?? 0,
+                seconds = System.Math.Max(0f, round.timeLimit - round.timeLeft), familiar = familiar, utcTicks = now.Ticks });
+            data.playLog.RemoveAll(e => e.utcTicks < now.AddDays(-30).Ticks);
+            // Evaluate in batches to avoid demoting the same point on every turn.
+            var samples = data.playLog.FindAll(e => e.grammar == q.grammar && !e.hinted);
+            if (!hinted && samples.Count >= 12 && samples.Count % 12 == 0)
+            {
+                var recent = samples.GetRange(samples.Count - 12, 12);
+                var known = recent.FindAll(e => e.familiar);
+                var novel = recent.FindAll(e => !e.familiar);
+                var record = ReviewRecord(q.grammar);
+                if (record != null && record.box > 1 && known.Count >= 4 && novel.Count >= 4 &&
+                    (double)known.FindAll(e => e.correct).Count / known.Count -
+                    (double)novel.FindAll(e => e.correct).Count / novel.Count >= 0.30)
+                {
+                    record.box--;
+                    data.playLog[data.playLog.Count - 1].boxAfter = record.box;
+                    record.dueUtcTicks = now.Ticks;
+                }
+            }
         }
 
         public bool HasSeenGrammar(string grammarId)

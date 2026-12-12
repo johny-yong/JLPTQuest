@@ -21,7 +21,7 @@ namespace JLPTQuest
         {
             this.round = round;
             prompt.Markup = PromptDisplay.WithBlanks(round.question.prompt);
-            background.color = round.isParry ? InkColors.ParryTint : Color.white; //The washi sprite carries its own colour
+            background.color = round.isHeart ? new Color(1f, 0.86f, 0.9f) : round.isParry ? InkColors.ParryTint : Color.white; //The washi sprite carries its own colour
             parryTag.gameObject.SetActive(round.isParry);
             SetCue(false);
         }
@@ -47,6 +47,7 @@ namespace JLPTQuest
         private void SetCue(bool withTranslation)
         {
             string cue = PromptDisplay.Cue(round.question.instruction);
+            if (round.isHeart) cue = "Heart turn · Answer correctly to recover HP" + (cue.Length > 0 ? "\n" + cue : "");
             string english = withTranslation ? round.question.english : string.Empty;
             if (!string.IsNullOrWhiteSpace(english))
                 cue = "<i><color=" + InkColors.ToTag(InkColors.Ink) + ">" + english + "</color></i>" + (cue.Length > 0 ? "\n" + cue : string.Empty);
@@ -71,7 +72,9 @@ namespace JLPTQuest
         {
             if (round == null) return;
             timerBar.Value = round.TimeFraction;
-            timerFill.color = round.timeLeft <= warnSeconds ? InkColors.Vermilion : InkColors.InkSoft;
+            timerFill.color = round.timeLeft <= warnSeconds && !GameSettings.CalmMode
+                ? Color.Lerp(InkColors.Vermilion, InkColors.VermilionGlow, Mathf.PingPong(round.timeLeft * 2f, 1f))
+                : round.isParry ? InkColors.Vermilion : InkColors.InkSoft;
         }
     }
 }

@@ -27,6 +27,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
     rule: "\u306F marks the topic, what the sentence is about."
     english: I am a student.
     grammar: G01-wa
@@ -38,7 +40,7 @@ MonoBehaviour:
     wordClass: 0
     format: 0
     prompt: "\u30A2\u30F3\u30CA\u3055\u3093\uFF3F {\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}\u3067\u3059\u3002"
-    instruction: 
+    instruction: Mark Anna as the topic.
     slots:
     - accepted:
       - "\u306F"
@@ -46,6 +48,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u3078"
       - "\u3067"
+      - "\u306B"
+      - "\u304B\u3089"
     rule: "\u306F marks who the sentence is about: \u30A2\u30F3\u30CA\u3055\u3093."
     english: Anna is a company employee.
     grammar: G01-wa
@@ -66,6 +70,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u3067"
       - "\u306B"
+      - "\u304B\u3089"
+      - "\u3078"
     rule: "\u3082 means also, and it takes the place of \u306F."
     english: I'm a student. Lee is a student too.
     grammar: G01-mo
@@ -78,7 +84,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u308F\u305F\u3057\u306F \u3055\u304F\u3089{\u5927\u5B66|\u3060\u3044\u304C\u304F}\uFF3F
       {\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u3002"
-    instruction: 
+    instruction: Connect the student to their university.
     slots:
     - accepted:
       - "\u306E"
@@ -86,6 +92,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
     rule: "\u306E joins two nouns: a student of Sakura University."
     english: I'm a student at Sakura University.
     grammar: G01-no
@@ -97,7 +105,7 @@ MonoBehaviour:
     wordClass: 0
     format: 0
     prompt: "\u305F\u306A\u304B\u3055\u3093\u306F IMC\uFF3F {\u793E\u54E1|\u3057\u3083\u3044\u3093}\u3067\u3059\u3002"
-    instruction: 
+    instruction: Connect the employee to their company.
     slots:
     - accepted:
       - "\u306E"
@@ -105,6 +113,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u3078"
       - "\u3067"
+      - "\u306B"
+      - "\u304B\u3089"
     rule: "\u306E joins the company to \u793E\u54E1: an IMC employee."
     english: Mr Tanaka is an employee of IMC.
     grammar: G01-no
@@ -124,6 +134,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306F"
       - "\u3078"
+      - "\u306B"
+      - "\u3067"
     rule: "\u304B at the end turns a sentence into a question."
     english: Are you a student?
     grammar: G01-ka
@@ -144,6 +156,8 @@ MonoBehaviour:
       - "\u3067\u3059"
       - "\u3067\u3059\u304B"
       - "\u3042\u308A\u307E\u305B\u3093"
+      - "\u3067\u3057\u305F"
+      - "\u3067\u3057\u305F\u304B"
     rule: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 is the negative of \u3067\u3059."
     english: I am not a doctor.
     grammar: G01-neg
@@ -163,6 +177,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
     rule: "\u306F marks the topic: that person."
     english: Who is that person?
     grammar: G01-wa
@@ -183,6 +199,8 @@ MonoBehaviour:
       - "\u306A\u3093\u3055\u3044"
       - "\u304A\u3044\u304F\u3064"
       - "\u3042\u306A\u305F"
+      - "\u3069\u3053"
+      - "\u3069\u308C"
     rule: "\u3060\u308C asks who. \u3069\u306A\u305F is the polite version."
     english: Who is that person? ...It's Lee.
     grammar: G01-who
@@ -203,6 +221,8 @@ MonoBehaviour:
       - "\u3060\u308C"
       - "\u3069\u306A\u305F"
       - "\u3042\u306A\u305F"
+      - "\u3044\u304F\u3089"
+      - "\u3069\u3053"
     rule: "\u306A\u3093\u3055\u3044 asks someone's age. \u304A\u3044\u304F\u3064
       is the polite version."
     english: How old is Lee? ...26.
@@ -224,6 +244,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306F"
       - "\u3082"
+      - "\u306B"
+      - "\u3078"
     rule: "\u304B\u3089 marks where something comes from."
     english: I came from Thailand.
     grammar: G01-kara
@@ -244,6 +266,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
     rule: "\u3082 means also."
     english: Ken is an engineer. Anna is an engineer too.
     grammar: G01-mo
@@ -256,7 +280,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u30EA\u30FC\u3055\u3093\u306F ABC{\u9280\u884C|\u304E\u3093\u3053\u3046}\uFF3F
       {\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}\u3067\u3059\u3002"
-    instruction: 
+    instruction: Connect the employee to their bank.
     slots:
     - accepted:
       - "\u306E"
@@ -264,6 +288,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
     rule: "\u306E joins the bank to \u9280\u884C\u54E1: an ABC Bank employee."
     english: Lee is an employee of ABC Bank.
     grammar: G01-no
@@ -512,6 +538,8 @@ MonoBehaviour:
       - "\u30A2\u30F3\u30CA\u3055\u3093\u3067\u3059\u3002"
       - "\u3044\u3044\u3048\u3001\u30A2\u30F3\u30CA\u3067\u3059\u3002"
       - "\u30A2\u30F3\u30CA\u3067\u3059\u304B\u3002"
+      - "\u30B1\u30F3\u3067\u3059\u3002"
+      - "\u30EA\u30FC\u3067\u3059\u3002"
     rule: "Never put \u3055\u3093 on your own name."
     english: What's your name? ...I'm Anna.
     grammar: G01-san
@@ -531,6 +559,8 @@ MonoBehaviour:
       - "\u306F\u3044\u3001{\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3002"
       - "\u3044\u3044\u3048\u3001{\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u3002"
       - "{\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u304B\u3002"
+      - "\u3044\u3044\u3048\u3001{\u5148\u751F|\u305B\u3093\u305B\u3044}\u3067\u3059\u3002"
+      - "\u3044\u3044\u3048\u3001{\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}\u3067\u3059\u3002"
     rule: "\u306F\u3044 goes with \u3067\u3059, \u3044\u3044\u3048 goes with \u3058\u3083\u3042\u308A\u307E\u305B\u3093."
     english: Are you a student? ...Yes, I am.
     grammar: G01-ka
@@ -550,6 +580,8 @@ MonoBehaviour:
       - "{\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u3002"
       - "\u306F\u3044\u3001\u305D\u3046\u3067\u3059\u3002"
       - "\u30A2\u30F3\u30CA\u3067\u3059\u3002"
+      - "18{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
+      - "38{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
     rule: "\u304A\u3044\u304F\u3064 asks your age, so answer with a number of years."
     english: How old are you? ...I'm 28.
     grammar: G01-who
@@ -569,6 +601,8 @@ MonoBehaviour:
       - "\u305F\u306A\u304B\u3055\u3093\u306E \u304B\u3055\u3067\u3059\u3002"
       - "{\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3002"
       - "26{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
+      - "\u30EA\u30FC\u3055\u3093\u3067\u3059\u3002"
+      - "\u30B1\u30F3\u3055\u3093\u3067\u3059\u3002"
     rule: "\u3060\u308C asks who the person is. Give their name."
     english: Who is that person? ...It's Mr Tanaka.
     grammar: G01-who
@@ -588,6 +622,8 @@ MonoBehaviour:
       - "\u306F\u3044\u3001\u30B1\u30F3\u3055\u3093\u306F \u30A8\u30F3\u30B8\u30CB\u30A2\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3002"
       - "\u3044\u3044\u3048\u3001\u30B1\u30F3\u3055\u3093\u3082 \u30A8\u30F3\u30B8\u30CB\u30A2\u3067\u3059\u3002"
       - "\u306F\u3044\u3001\u30B1\u30F3\u3055\u3093\u3082 \u30A8\u30F3\u30B8\u30CB\u30A2\u3067\u3059\u304B\u3002"
+      - "\u3044\u3044\u3048\u3001\u30B1\u30F3\u3055\u3093\u306F {\u533B\u8005|\u3044\u3057\u3083}\u3067\u3059\u3002"
+      - "\u3044\u3044\u3048\u3001\u30B1\u30F3\u3055\u3093\u306F {\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u3002"
     rule: "Answer \u306F\u3044 with \u3082...\u3067\u3059, and \u3044\u3044\u3048
       with \u306F...\u3058\u3083\u3042\u308A\u307E\u305B\u3093."
     english: Is Ken an engineer too? ...Yes, he is.
@@ -596,3 +632,159 @@ MonoBehaviour:
     - mo
     - yes-no
     sheetRow: 31
+  - id: L01-B01
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30B1\u30F3\u3055\u3093\u306F {\u533B\u8005|\u3044\u3057\u3083}\u3067\u3059\u3002\u30EA\u30FC\u3055\u3093\uFF3F
+      {\u533B\u8005|\u3044\u3057\u3083}\u3067\u3059\u3002"
+    instruction: Say that Lee is a doctor too.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "Use \u3082 to show that the same description applies to Lee."
+    english: Ken is a doctor. Lee is a doctor too.
+    grammar: G01-mo
+    tags:
+    - boss-only
+    sheetRow: 183
+  - id: L01-T01-W01-01
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F {\u5B66\u751F|\u304C\u304F\u305B\u3044} \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
+      {\u5B66\u751F|\u304C\u304F\u305B\u3044} \u3067\u3059\u3002"
+    instruction: Say that Anna has the same role.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "\u3082 means also when the second person shares the same description."
+    english: 'We have the same role: student.'
+    grammar: G01-mo
+    tags:
+    - template
+    sheetRow: 182
+  - id: L01-T01-W01-02
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F {\u5148\u751F|\u305B\u3093\u305B\u3044} \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
+      {\u5148\u751F|\u305B\u3093\u305B\u3044} \u3067\u3059\u3002"
+    instruction: Say that Anna has the same role.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "\u3082 means also when the second person shares the same description."
+    english: 'We have the same role: teacher.'
+    grammar: G01-mo
+    tags:
+    - template
+    sheetRow: 182
+  - id: L01-T01-W01-03
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F {\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}
+      \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F {\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}
+      \u3067\u3059\u3002"
+    instruction: Say that Anna has the same role.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "\u3082 means also when the second person shares the same description."
+    english: 'We have the same role: company employee.'
+    grammar: G01-mo
+    tags:
+    - template
+    sheetRow: 182
+  - id: L01-T01-W01-04
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F {\u533B\u8005|\u3044\u3057\u3083} \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
+      {\u533B\u8005|\u3044\u3057\u3083} \u3067\u3059\u3002"
+    instruction: Say that Anna has the same role.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "\u3082 means also when the second person shares the same description."
+    english: 'We have the same role: doctor.'
+    grammar: G01-mo
+    tags:
+    - template
+    sheetRow: 182
+  - id: L01-T01-W01-05
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F {\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}
+      \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F {\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}
+      \u3067\u3059\u3002"
+    instruction: Say that Anna has the same role.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "\u3082 means also when the second person shares the same description."
+    english: 'We have the same role: bank employee.'
+    grammar: G01-mo
+    tags:
+    - template
+    sheetRow: 182
+  - id: L01-T01-W01-06
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F \u30A8\u30F3\u30B8\u30CB\u30A2 \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
+      \u30A8\u30F3\u30B8\u30CB\u30A2 \u3067\u3059\u3002"
+    instruction: Say that Anna has the same role.
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+      - "\u3078"
+    rule: "\u3082 means also when the second person shares the same description."
+    english: 'We have the same role: engineer.'
+    grammar: G01-mo
+    tags:
+    - template
+    sheetRow: 182

@@ -13,6 +13,7 @@ namespace JLPTQuest
     public class CompanionAnimationSpeeds
     {
         [Min(1f)] public float homeIdle = 4f;
+        [Min(1f)] public float homeTalk = 16f;
         [Min(1f)] public float companionPageIdle = 4f;
         [Min(1f)] public float battleIdle = 4f;
         [Min(1f)] public float attack = 16f;
@@ -35,6 +36,8 @@ namespace JLPTQuest
         [Header("Art")]
         public Sprite[] risingFrames, sealFrames;
         public Sprite[] idleFrames, attackFrames, blockFrames, hurtFrames, cheerFrames, homeFrames;
+        [Tooltip("Home talking loop, played once each time the companion says a line (Home opening, or a tap). Starts and ends on the same pose as Home Frames. Empty = no talking animation.")]
+        public Sprite[] homeTalkFrames;
 
         [Tooltip("Zero-based hit frames for the brush strike, rising strike and seal slam.")]
         public Vector3Int attackContactFrames = new Vector3Int(3, 3, 3);
@@ -69,6 +72,62 @@ namespace JLPTQuest
 
         [Header("Lines")]
         public CompanionLines lines = new CompanionLines();
+
+        /*
+            Every animation clip this companion has, in one list: frames, speed, whether it loops, its hit frame
+            and which clip plays after it. The Animation Test scene reads this, so a new clip only needs a line here.
+        */
+        public List<CompanionClip> Clips()
+        {
+            var s = animationSpeeds;
+            return new List<CompanionClip>
+            {
+                new CompanionClip("Battle Idle", idleFrames, s.battleIdle, true, -1, null),
+                new CompanionClip("Attack", attackFrames, s.attack, false, attackContactFrames.x, "Battle Idle"),
+                new CompanionClip("Rising", risingFrames != null && risingFrames.Length > 0 ? risingFrames : attackFrames, s.attack, false, attackContactFrames.y, "Battle Idle"),
+                new CompanionClip("Seal", sealFrames != null && sealFrames.Length > 0 ? sealFrames : attackFrames, s.attack, false, attackContactFrames.z, "Battle Idle"),
+                new CompanionClip("Block", blockFrames, s.block, false, -1, "Battle Idle"),
+                new CompanionClip("Hurt", hurtFrames, s.hurt, false, -1, "Battle Idle"),
+                new CompanionClip("Cheer", cheerFrames, s.cheer, false, -1, "Battle Idle"),
+                new CompanionClip("Home Idle", homeFrames, s.homeIdle, true, -1, null),
+                new CompanionClip("Home Talk", homeTalkFrames, s.homeTalk, false, -1, "Home Idle"),
+                new CompanionClip("Companion Page Idle", idleFrames, s.companionPageIdle, true, -1, null),
+            };
+        }
+
+        //Writes a speed back by clip name (the Animation Test scene's Save button).
+        public void SetClipSpeed(string clip, float fps)
+        {
+            var s = animationSpeeds;
+            switch (clip)
+            {
+                case "Battle Idle": s.battleIdle = fps; break;
+                case "Attack": case "Rising": case "Seal": s.attack = fps; break;
+                case "Block": s.block = fps; break;
+                case "Hurt": s.hurt = fps; break;
+                case "Cheer": s.cheer = fps; break;
+                case "Home Idle": s.homeIdle = fps; break;
+                case "Home Talk": s.homeTalk = fps; break;
+                case "Companion Page Idle": s.companionPageIdle = fps; break;
+            }
+        }
+    }
+
+    public struct CompanionClip
+    {
+        public readonly string name;
+        public readonly Sprite[] frames;
+        public readonly float fps;
+        public readonly bool loops;
+        public readonly int contactFrame; //-1 for none
+        public readonly string next; //Clip that plays when a one-shot ends, null for loops
+
+        public CompanionClip(string name, Sprite[] frames, float fps, bool loops, int contactFrame, string next)
+        {
+            this.name = name; this.frames = frames; this.fps = fps; this.loops = loops; this.contactFrame = contactFrame; this.next = next;
+        }
+
+        public bool HasFrames => frames != null && frames.Length > 0;
     }
 
     [Serializable]

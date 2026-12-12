@@ -69,7 +69,7 @@ namespace JLPTQuest
                 button.onClick.AddListener(() =>
                 {
                     string line = Router.Companion?.NextConversation(ref conversationIndex);
-                    if (line != null) speech.text = line;
+                    if (line != null) { speech.text = line; StartTalking(); }
                 });
             }
             continueButton.onClick.AddListener(() => Router.PreviewFloor(next));
@@ -79,11 +79,37 @@ namespace JLPTQuest
         private int conversationIndex;
         private float idleTime;
         private FrameBlend blend;
+        private bool talking;
+        private float talkTime;
+
+        //Plays the talking loop once, then Update drops back to the idle loop
+        private void StartTalking()
+        {
+            talking = true;
+            talkTime = 0f;
+        }
         void Update()
         {
             if (!IsOpen) return;
             var frames = Router?.Companion?.homeFrames;
             if (companionArt == null || frames == null || frames.Length == 0) return;
+            if (talking)
+            {
+                var talk = Router.Companion.homeTalkFrames;
+                if (talk != null && talk.Length > 0)
+                {
+                    talkTime += Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.homeTalk);
+                    if (talkTime < talk.Length)
+                    {
+                        int t = (int)talkTime;
+                        if (blend == null) blend = new FrameBlend(companionArt);
+                        blend.Show(talk[t], Router.Companion.blendIdleFrames && t + 1 < talk.Length ? talk[t + 1] : null, talkTime - t);
+                        return;
+                    }
+                }
+                talking = false;
+                idleTime = 0f;
+            }
             idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.homeIdle)) % frames.Length;
             int index = (int)idleTime;
             if (blend == null) blend = new FrameBlend(companionArt);
@@ -143,6 +169,7 @@ namespace JLPTQuest
 
             int floor = next != null ? next.floor : 1;
             string title = next != null ? next.title : string.Empty;
+            StartTalking();
             speech.text = CompanionTalk.Home(companion.lines, moment, TimeOfDayClock.Now, floor, title, companion.displayName, CompanionTalk.DaySeed(DateTime.Now));
         }
 

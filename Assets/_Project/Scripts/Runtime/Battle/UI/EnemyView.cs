@@ -27,7 +27,8 @@ namespace JLPTQuest
         private readonly Image[] flecks = new Image[7];
 
         private Vector2 damageStart;
-        private Coroutine damageRoutine;
+        private Coroutine damageRoutine, cooldownPulse;
+        private int lastCooldown = -1;
 
         void Awake()
         {
@@ -63,7 +64,9 @@ namespace JLPTQuest
         public void Show(EnemyData data, EnemyState state)
         {
             StopAllCoroutines();
-            damageRoutine = null;
+            damageRoutine = cooldownPulse = null;
+            lastCooldown = -1;
+            cooldownLabel.transform.localScale = Vector3.one;
 
             brushMark.enabled = false;
             illustration.sprite = Resources.Load<Sprite>("Enemies/" + data.id);
@@ -99,9 +102,26 @@ namespace JLPTQuest
         {
             hpBar.Value = state.HpFraction;
 
+            if (lastCooldown >= 0 && lastCooldown != state.CooldownLeft && !GameSettings.CalmMode)
+            {
+                if (cooldownPulse != null) StopCoroutine(cooldownPulse);
+                cooldownPulse = StartCoroutine(PulseCountdown());
+            }
+            lastCooldown = state.CooldownLeft;
             //Red at 1 as a warning, "Attack!" while the parry is coming
             cooldownLabel.text = state.IsReadyToAttack ? "Attack!" : "CD " + state.CooldownLeft;
             cooldownLabel.color = state.CooldownLeft <= 1 ? InkColors.Vermilion : InkColors.Ink; //Ink, the tag is washi
+        }
+
+        private IEnumerator PulseCountdown()
+        {
+            for (float t = 0; t < 0.2f; t += Time.deltaTime)
+            {
+                cooldownLabel.transform.localScale = Vector3.one * (1f + 0.12f * Mathf.Sin(Mathf.PI * t / 0.2f));
+                yield return null;
+            }
+            cooldownLabel.transform.localScale = Vector3.one;
+            cooldownPulse = null;
         }
 
         //counter is the hit back after a blocked attack
@@ -120,7 +140,7 @@ namespace JLPTQuest
         private IEnumerator FloatDamage(bool counter, bool perfect, int variant, float delay)
         {
             RectTransform rect = damageLabel.rectTransform;
-            if (delay > 0f) yield return new WaitForSeconds(Mathf.Min(delay, 0.25f));
+            if (delay > 0f) yield return new WaitForSeconds(delay);
             float diagonal = (++strikeCount % 2 == 0) ? 32f : -25f;
             brushMark.sprite = counter || variant == 1 ? ring : variant == 2 ? stamp : slash;
             brushMark.color = counter ? InkColors.Matcha : perfect ? InkColors.GoldLight : InkColors.VermilionGlow;

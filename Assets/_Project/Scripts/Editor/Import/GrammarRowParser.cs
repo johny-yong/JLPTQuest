@@ -40,7 +40,8 @@ namespace JLPTQuest.EditorTools
                 sheetRow = row.sheetRow,
                 lesson = RowHelpers.ReadInt(row, "lesson", 0, 50, Tab, report),
                 word = RowHelpers.ReadMarkup(row, "word", true, Tab, report),
-                meaning = row.Get("meaning")
+                meaning = row.Get("meaning"),
+                category = row.Get("category")
             };
             if (word.meaning.Length == 0) report.Error(Tab, row.sheetRow, "meaning", "empty, the scroll needs to say what the word means");
 

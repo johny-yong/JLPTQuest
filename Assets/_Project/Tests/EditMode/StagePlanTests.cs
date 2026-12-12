@@ -68,7 +68,7 @@ namespace JLPTQuest.Tests
             QuestionData missed = first.questions.Find(question => question.id == "L01-001");
             var now = new System.DateTime(2026, 12, 11, 0, 0, 0, System.DateTimeKind.Utc);
             Assert.IsTrue(progress.RecordGrammarAnswer(missed, false, false, now));
-            Assert.IsNull(next.CarryoverReview(content, progress, now.AddHours(3)));
+            Assert.IsNotNull(next.CarryoverReview(content, progress, now), "Box zero is available in the same session.");
             var due = now.AddHours(4);
             QuestionData review = next.CarryoverReview(content, progress, due);
             Assert.IsNotNull(review);

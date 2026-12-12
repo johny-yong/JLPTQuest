@@ -38,6 +38,8 @@ namespace JLPTQuest
         [SerializeField] private float worriedSeconds = 3f; //Companion looks worried on the last seconds of the clock
         [SerializeField, Range(0f, 1f)] private float worriedHp = 0.3f; //...or below this much HP
 
+        private BattleFeedback feedback;
+        private int lastTimerBeat;
         private BattleSession session;
         private StagePlan plan;
         private readonly List<QuestionData> missed = new List<QuestionData>();
@@ -58,6 +60,7 @@ namespace JLPTQuest
                 difficulty = pickedDifficulty;
             }
 
+            feedback = gameObject.AddComponent<BattleFeedback>();
             answerTiles.Picked += OnPicked;
             hintBar.Picked += OnHintPicked;
             pauseView.PauseRequested += Pause;
@@ -89,6 +92,12 @@ namespace JLPTQuest
         {
             if (session == null) return;
             if (!introducing) session.Tick(Time.deltaTime);
+            if (!paused && !introducing && !session.Calm && session.Phase == BattlePhase.Asking)
+            {
+                int beat = Mathf.CeilToInt(session.Round.timeLeft);
+                if (beat > 0 && beat <= 3 && beat != lastTimerBeat) feedback.Play(BattleCue.Timer);
+                lastTimerBeat = beat;
+            }
 
             bool timeRunningOut = session.Phase == BattlePhase.Asking && session.Round.timeLeft <= worriedSeconds;
             companion.SetWorried(timeRunningOut || session.Player.HpFraction <= worriedHp);
@@ -114,7 +123,7 @@ namespace JLPTQuest
             }
 
             session = new BattleSession(plan.waves, plan.questions, config.rules, Environment.TickCount, plan.parryQuestions,
-                plan.CarryoverReview(database, SaveSystem.Progress));
+                null, new LearningDeck(plan, database, SaveSystem.Progress));
             session.Calm = GameSettings.CalmMode;
             session.Difficulty = difficulty;
             questionCard.SetCalm(session.Calm);
@@ -141,6 +150,7 @@ namespace JLPTQuest
 
         private void OnPicked(int index)
         {
+            feedback.Play(BattleCue.Tap);
             if (reviewRound == null)
             {
                 session?.Answer(index);
@@ -150,6 +160,8 @@ namespace JLPTQuest
             QuestionRound round = reviewRound;
             reviewRound = null;
             var result = new RoundResult { round = round, chosenIndex = index, correct = index == round.correctIndex };
+            SaveSystem.Progress.RecordTurn(stageId, result);
+            SaveSystem.Save();
             answerTiles.ShowResult(result);
             teachCard.Show(result, config.teachMinSeconds, 0f, ShowReviewQuestion, result.correct ? "Correct" : "Review the rule");
         }
@@ -186,8 +198,9 @@ namespace JLPTQuest
 
         private void ShowRound(QuestionRound round)
         {
+            lastTimerBeat = -1;
             questionCard.Show(round);
-            answerTiles.Show(round.options, round.isParry);
+            answerTiles.Show(round.options, round.isParry || round.question.format == QuestionFormat.Parry);
             hintBar.Refresh(session);
         }
 
@@ -214,8 +227,9 @@ namespace JLPTQuest
 
         private void OnRoundResolved(RoundResult result)
         {
-            if (SaveSystem.Progress.RecordGrammarAnswer(result.round.question, result.correct, result.round.hintsUsed.Count > 0))
-                SaveSystem.Save();
+            feedback.Answer(result);
+            SaveSystem.Progress.RecordTurn(stageId, result);
+            SaveSystem.Save();
             answerTiles.ShowResult(result);
             if (!result.correct)
             {
@@ -226,14 +240,16 @@ namespace JLPTQuest
                     missed.Add(question);
             }
             questionCard.Reveal(result.round.CorrectOption);
-            enemyView.Refresh(session.Enemy);
+            if (!result.correct || result.round.isParry) enemyView.Refresh(session.Enemy);
             playerHud.Refresh(session.Player);
             combo.Show(result.streak);
             hintBar.Refresh(session);
             if (result.hintRefilled) hintBar.ShowRefill();
 
             float wait = config.revealSeconds;
-            if (TryCutIn(result)) wait = Mathf.Max(wait, config.cutInSeconds);
+            float transition = result.enemyDefeated ? config.defeatSeconds : session.ParryPending ? Mathf.Min(config.parryIntroSeconds, 0.65f) : 0f;
+            float cutDuration = BattleFeedback.RevealBudget(config.cutInSeconds, transition);
+            if (TryCutIn(result, cutDuration)) wait = Mathf.Max(wait, cutDuration);
 
             if (result.round.isParry)
             {
@@ -251,9 +267,19 @@ namespace JLPTQuest
             else if (result.correct)
             {
                 int variant = companion.Attack();
-                enemyView.ShowHit(result.damage, false, variant, companion.ContactDelay);
+                float contact = companion.ContactDelay;
+                enemyView.ShowHit(result.damage, false, variant, contact);
+                StartCoroutine(AfterDelay(contact, () => enemyView.Refresh(session.Enemy)));
             }
 
+            if (result.round.isHeart && result.correct)
+            {
+                companion.ShowHeart(result.healed);
+                playerHud.ShowHeal(session.Player, result.healed);
+            }
+            if (!result.round.isParry && !result.enemyDefeated && session.Enemy.CooldownLeft == 1)
+                feedback.Play(BattleCue.Countdown);
+            if (result.correct) wait = BattleFeedback.RevealBudget(wait, transition);
             if (result.enemyDefeated)
                 StartCoroutine(DefeatThen(wait, result.stageCleared ? (Action)ShowStageCleared : session.NextWave));
             else if (result.correct)
@@ -263,7 +289,7 @@ namespace JLPTQuest
         }
 
         //Counters always get the cut-in, Perfects only on every few combos so it stays special
-        private bool TryCutIn(RoundResult result)
+        private bool TryCutIn(RoundResult result, float duration)
         {
             string title = null;
             if (result.blocked && config.cutInOnCounter) title = "Counter!";
@@ -271,7 +297,7 @@ namespace JLPTQuest
             if (title == null) return false;
 
             //The band covers the floating damage number, so the damage rides along in the subtitle
-            cutIn.Play(companion.Art, companion.Glyph, title, result.damage.total + " damage  ·  " + result.streak + " combo", config.cutInSeconds);
+            cutIn.Play(companion.Art, companion.Glyph, title, result.damage.total + " damage  ·  " + result.streak + " combo", duration);
             return true;
         }
 
@@ -286,8 +312,10 @@ namespace JLPTQuest
         {
             questionCard.Clear();
             answerTiles.Clear();
-            waveBanner.Play("Enemy attack!", "Pick the reply that blocks it", config.parryIntroSeconds);
-            yield return new WaitForSeconds(config.parryIntroSeconds);
+            feedback.Play(BattleCue.Parry);
+            float duration = Mathf.Clamp(config.parryIntroSeconds, 0f, 0.65f);
+            waveBanner.Play("Enemy attack!", "Pick the reply that blocks it", duration);
+            yield return new WaitForSeconds(duration);
             session.NextRound();
         }
 
@@ -362,6 +390,7 @@ namespace JLPTQuest
             QuestionData original = missed[reviewIndex++];
             QuestionData practice = ScrollPlan.ExampleFor(database, original.grammar, original.id) ?? original;
             reviewRound = ChoiceBuilder.Build(practice, reviewRandom, config.rules.normal.choices, 0f, reviewIndex);
+            reviewRound.source = "post-battle review";
             waveLabel.text = "Review " + reviewIndex + "/" + missed.Count;
             questionCard.Show(reviewRound);
             answerTiles.Show(reviewRound.options, practice.format == QuestionFormat.Parry);
@@ -414,9 +443,11 @@ namespace JLPTQuest
         private IEnumerator DefeatThen(float wait, Action then)
         {
             yield return new WaitForSeconds(wait);
-            enemyView.ShowDefeated(config.defeatSeconds);
+            float duration = Mathf.Clamp(config.defeatSeconds, 0f, 0.8f);
+            feedback.Play(BattleCue.DefeatEnemy);
+            enemyView.ShowDefeated(duration);
             companion.Cheer();
-            yield return new WaitForSeconds(config.defeatSeconds);
+            yield return new WaitForSeconds(duration);
             then();
         }
 

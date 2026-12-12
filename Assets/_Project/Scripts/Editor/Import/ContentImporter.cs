@@ -61,6 +61,7 @@ namespace JLPTQuest.EditorTools
             ReadRows(stageTable, StageRowParser.Tab, report, row => StageRowParser.Parse(row, report), bundle.stages);
             if (grammarTable != null) ReadRows(grammarTable, GrammarRowParser.Tab, report, row => GrammarRowParser.Parse(row, report), bundle.grammar);
             if (wordTable != null) ReadRows(wordTable, WordRowParser.Tab, report, row => WordRowParser.Parse(row, report), bundle.words);
+            ExpandTemplates(bundle, report);
             CheckStages(bundle, report);
             if (grammarTable != null) CheckGrammar(bundle, report);
 
@@ -70,6 +71,49 @@ namespace JLPTQuest.EditorTools
             report.grammarImported = bundle.grammar.Count;
             report.wordsImported = bundle.words.Count;
             return bundle;
+        }
+
+        // @job in the Japanese prompt and English gloss refers to the same Words row.
+        private static void ExpandTemplates(ContentBundle bundle, ImportReport report)
+        {
+            var tokens = new System.Text.RegularExpressions.Regex(@"@[a-z][a-z0-9_]*");
+            var ids = new HashSet<string>(bundle.questions.Select(q => q.id));
+            foreach (var template in bundle.questions.ToArray())
+            {
+                var slots = tokens.Matches(template.prompt).Cast<System.Text.RegularExpressions.Match>()
+                    .Select(m => m.Value).Distinct().ToArray();
+                if (slots.Length == 0) continue;
+                bundle.questions.Remove(template);
+                var variants = new List<QuestionData> { template };
+                foreach (string token in slots)
+                {
+                    var words = bundle.words.Where(w => w.lesson <= template.lesson && w.category == token.Substring(1))
+                        .OrderBy(w => w.id, StringComparer.Ordinal).ToList();
+                    if (words.Count < 2 || variants.Count * (long)words.Count > 256)
+                    {
+                        report.Error("Questions", template.sheetRow, "prompt", token + " needs at least two eligible words and at most 256 combinations per row");
+                        variants.Clear();
+                        break;
+                    }
+                    var next = new List<QuestionData>();
+                    foreach (var variant in variants)
+                    foreach (var word in words)
+                    {
+                        var copy = JsonUtility.FromJson<QuestionData>(JsonUtility.ToJson(variant));
+                        copy.id += "-" + word.id;
+                        copy.prompt = tokens.Replace(copy.prompt, m => m.Value == token ? word.word : m.Value);
+                        copy.english = tokens.Replace(copy.english, m => m.Value == token ? word.meaning : m.Value);
+                        next.Add(copy);
+                    }
+                    variants = next;
+                }
+                foreach (var variant in variants)
+                {
+                    if (!ids.Add(variant.id) || tokens.IsMatch(variant.english))
+                        report.Error("Questions", template.sheetRow, "prompt", "Duplicate generated ID or unmatched English slot: " + variant.id);
+                    else bundle.questions.Add(variant);
+                }
+            }
         }
 
         public static void WriteAssets(ContentBundle bundle, ContentSyncSettings settings, ImportReport report)

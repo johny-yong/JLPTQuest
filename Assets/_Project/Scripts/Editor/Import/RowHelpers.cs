@@ -89,6 +89,8 @@ namespace JLPTQuest.EditorTools
                 return text;
             }
 
+            if (tab == QuestionRowParser.Tab && column == "prompt")
+                text = System.Text.RegularExpressions.Regex.Replace(text, @"\{([a-z][a-z0-9_]*)\}", "@$1");
             if (!RubyMarkup.TryValidate(text, out string problem)) report.Error(tab, row.sheetRow, column, problem);
             return text;
         }
