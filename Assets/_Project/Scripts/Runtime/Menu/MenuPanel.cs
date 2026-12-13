@@ -24,8 +24,19 @@ namespace JLPTQuest
         //Screens refresh what they show in here, so it's always up to date when it appears
         public virtual void Open()
         {
+            bool wasOpen = IsOpen;
             SetVisible(true);
+            PressSquash.AddTo(transform);
+            //Sheets slide up over the screen with a blur, full screens get theirs from the router's swap
+            if (!wasOpen && Entrance != Vector2.zero && Application.isPlaying)
+            {
+                PanelStreak.In((RectTransform)transform, Entrance);
+                Motion.Stagger(transform, 0.16f);
+            }
         }
+
+        //Where a sheet comes in from, zero for full screens
+        protected virtual Vector2 Entrance => Vector2.zero;
 
         public void Close()
         {

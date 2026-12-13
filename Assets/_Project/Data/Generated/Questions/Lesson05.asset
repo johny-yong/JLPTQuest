@@ -36,6 +36,9 @@ MonoBehaviour:
     tags:
     - he-direction
     sheetRow: 122
+    wordIds:
+    - W04-10
+    - W05-01
   - id: L05-002
     lesson: 5
     wordClass: 0
@@ -58,6 +61,9 @@ MonoBehaviour:
     tags:
     - de-means
     sheetRow: 123
+    wordIds:
+    - W05-01
+    - W05-04
   - id: L05-003
     lesson: 5
     wordClass: 0
@@ -80,6 +86,8 @@ MonoBehaviour:
     tags:
     - to-with
     sheetRow: 124
+    wordIds:
+    - W05-07
   - id: L05-004
     lesson: 5
     wordClass: 0
@@ -104,6 +112,7 @@ MonoBehaviour:
     - mo
     - negative
     sheetRow: 125
+    wordIds: []
   - id: L05-005
     lesson: 5
     wordClass: 0
@@ -126,6 +135,9 @@ MonoBehaviour:
     tags:
     - he-direction
     sheetRow: 126
+    wordIds:
+    - W05-03
+    - W05-10
   - id: L05-006
     lesson: 5
     wordClass: 1
@@ -149,6 +161,7 @@ MonoBehaviour:
     - question-word
     - time
     sheetRow: 127
+    wordIds: []
   - id: L05-007
     lesson: 5
     wordClass: 1
@@ -173,6 +186,8 @@ MonoBehaviour:
     - vocab
     - counter
     sheetRow: 128
+    wordIds:
+    - W05-01
   - id: L05-008
     lesson: 5
     wordClass: 1
@@ -196,6 +211,7 @@ MonoBehaviour:
     - vocab
     - time
     sheetRow: 129
+    wordIds: []
   - id: L05-009
     lesson: 5
     wordClass: 1
@@ -219,6 +235,9 @@ MonoBehaviour:
     - date
     - number
     sheetRow: 130
+    wordIds:
+    - W01-10
+    - W05-03
   - id: L05-010
     lesson: 5
     wordClass: 1
@@ -241,6 +260,7 @@ MonoBehaviour:
     - date
     - number
     sheetRow: 131
+    wordIds: []
   - id: L05-011
     lesson: 5
     wordClass: 1
@@ -263,6 +283,7 @@ MonoBehaviour:
     - date
     - number
     sheetRow: 132
+    wordIds: []
   - id: L05-012
     lesson: 5
     wordClass: 0
@@ -285,6 +306,11 @@ MonoBehaviour:
     tags:
     - yo
     sheetRow: 133
+    wordIds:
+    - W03-12
+    - W05-01
+    - W05-06
+    - W00-03
   - id: L05-013
     lesson: 5
     wordClass: 2
@@ -307,6 +333,8 @@ MonoBehaviour:
     - verb-form
     - negative
     sheetRow: 134
+    wordIds:
+    - W04-09
   - id: L05-014
     lesson: 5
     wordClass: 0
@@ -336,6 +364,9 @@ MonoBehaviour:
     - to-with
     - he-direction
     sheetRow: 135
+    wordIds:
+    - W05-07
+    - W00-01
   - id: L05-015
     lesson: 5
     wordClass: 0
@@ -364,6 +395,9 @@ MonoBehaviour:
     - de-means
     - he-direction
     sheetRow: 136
+    wordIds:
+    - W05-01
+    - W05-06
   - id: L05-016
     lesson: 5
     wordClass: 0
@@ -392,6 +426,9 @@ MonoBehaviour:
     - ni-time
     - he-direction
     sheetRow: 137
+    wordIds:
+    - W01-10
+    - W05-03
   - id: L05-017
     lesson: 5
     wordClass: 2
@@ -411,6 +448,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 138
+    wordIds:
+    - W05-01
   - id: L05-018
     lesson: 5
     wordClass: 2
@@ -430,6 +469,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 139
+    wordIds:
+    - W05-02
   - id: L05-019
     lesson: 5
     wordClass: 2
@@ -449,6 +490,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 140
+    wordIds:
+    - W05-03
   - id: L05-020
     lesson: 5
     wordClass: 1
@@ -466,6 +509,8 @@ MonoBehaviour:
     - vocab
     - place
     sheetRow: 141
+    wordIds:
+    - W05-01
   - id: L05-021
     lesson: 5
     wordClass: 1
@@ -483,6 +528,8 @@ MonoBehaviour:
     - vocab
     - katakana
     sheetRow: 142
+    wordIds:
+    - W05-01
   - id: L05-022
     lesson: 5
     wordClass: 1
@@ -499,6 +546,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 143
+    wordIds:
+    - W05-01
   - id: L05-023
     lesson: 5
     wordClass: 1
@@ -516,6 +565,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 144
+    wordIds:
+    - W05-01
   - id: L05-024
     lesson: 5
     wordClass: 1
@@ -533,6 +584,8 @@ MonoBehaviour:
     - vocab
     - place
     sheetRow: 145
+    wordIds:
+    - W05-03
   - id: L05-025
     lesson: 5
     wordClass: 4
@@ -552,6 +605,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 146
+    wordIds: []
   - id: L05-026
     lesson: 5
     wordClass: 4
@@ -571,6 +625,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 147
+    wordIds: []
   - id: L05-027
     lesson: 5
     wordClass: 4
@@ -593,6 +648,8 @@ MonoBehaviour:
     tags:
     - he-direction
     sheetRow: 148
+    wordIds:
+    - W05-01
   - id: L05-028
     lesson: 5
     wordClass: 4
@@ -614,6 +671,7 @@ MonoBehaviour:
     tags:
     - de-means
     sheetRow: 149
+    wordIds: []
   - id: L05-029
     lesson: 5
     wordClass: 4
@@ -635,6 +693,8 @@ MonoBehaviour:
     tags:
     - to-with
     sheetRow: 150
+    wordIds:
+    - W05-01
   - id: L05-030
     lesson: 5
     wordClass: 4
@@ -657,3 +717,6 @@ MonoBehaviour:
     - date
     - question-word
     sheetRow: 151
+    wordIds:
+    - W05-12
+    - W00-03

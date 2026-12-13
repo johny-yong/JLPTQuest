@@ -35,6 +35,8 @@ namespace JLPTQuest
         //Older or hand edited saves can be missing bits, fill them in so nothing downstream sees a null
         private static void Repair(SaveData data)
         {
+            if (data.study == null) data.study = new List<StudyItem>();
+            data.study.RemoveAll(item => item == null || string.IsNullOrEmpty(item.id));
             if (data.stages == null) data.stages = new List<StageRecord>();
             if (data.seals == null) data.seals = new List<string>();
             if (data.scrollsRead == null) data.scrollsRead = new List<string>();

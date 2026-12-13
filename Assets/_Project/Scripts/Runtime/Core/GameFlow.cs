@@ -28,13 +28,13 @@ namespace JLPTQuest
         {
             stageToPlay = stageId;
             difficultyToPlay = difficulty;
-            SceneManager.LoadScene(BattleScene);
+            ScreenTransition.LoadScene(BattleScene, Vector2.up); //The menu streaks up and away into the fight
         }
 
         public static void OpenMenu(MenuScreen screen)
         {
             ReturnScreen = screen;
-            SceneManager.LoadScene(MenuScene);
+            ScreenTransition.LoadScene(MenuScene, Vector2.down);
         }
 
         //Back to the menu with a floor's scroll open, on the card for grammarId if there is one

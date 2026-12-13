@@ -23,6 +23,8 @@ namespace JLPTQuest
         public string word; //{学生|がくせい}
         public string meaning;
         public string category;
+        public string reading, romaji, audioKey, example, exampleEnglish;
+        public int dojoOrder;
         public int sheetRow;
     }
 }

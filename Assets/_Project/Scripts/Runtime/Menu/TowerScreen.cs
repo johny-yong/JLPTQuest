@@ -12,23 +12,54 @@ namespace JLPTQuest
         [SerializeField] private RectTransform floorList;
         [SerializeField] private ScrollRect scroll;
         [SerializeField] private TMP_Text realmLabel;
+        [SerializeField] private RectTransform realmChips; //Realm 0, Realm 1, Realm 2 in that order. Empty finds "Realm Chips"
 
         private readonly List<FloorTile> tiles = new List<FloorTile>();
+        private readonly List<Image> chipFaces = new List<Image>();
+        private readonly List<TMP_Text> chipLabels = new List<TMP_Text>();
 
         public override void Init(MenuRouter router)
         {
             base.Init(router);
             tileTemplate.gameObject.SetActive(false);
+            if (realmChips == null) realmChips = transform.Find("Realm Chips") as RectTransform;
+            if (realmChips == null) return;
+
+            //The chips switch realms. Realm 2 isn't built yet, so it stays a dim promise
+            for (int i = 0; i < realmChips.childCount; i++)
+            {
+                Transform chip = realmChips.GetChild(i);
+                int realm = i;
+                chipFaces.Add(chip.GetComponent<Image>());
+                chipLabels.Add(chip.GetComponentInChildren<TMP_Text>());
+                if (realm > 1) continue;
+                Button button = chip.GetComponent<Button>();
+                if (button == null) button = chip.gameObject.AddComponent<Button>();
+                button.transition = Selectable.Transition.ColorTint;
+                button.onClick.AddListener(() => Router.SetRealm(realm));
+            }
         }
 
         public override void Open()
         {
             base.Open();
             Rebuild();
+            PaintChips();
 
             //Start at the bottom, you climb up
             Canvas.ForceUpdateCanvases();
             scroll.verticalNormalizedPosition = 0f;
+        }
+
+        private void PaintChips()
+        {
+            for (int i = 0; i < chipFaces.Count; i++)
+            {
+                bool on = i == Router.Realm;
+                bool locked = i > 1;
+                if (chipFaces[i] != null) chipFaces[i].color = on ? InkColors.GoldChip : InkColors.LacquerLow;
+                if (chipLabels[i] != null) chipLabels[i].color = on ? InkColors.GoldLight : locked ? InkColors.MoonDim : InkColors.MoonFaint;
+            }
         }
 
         private void Rebuild()
@@ -47,8 +78,10 @@ namespace JLPTQuest
                 tile.Show(stage, Router.IsBoss(stage), state, progress.Stars(stage.id), progress.HardestCleared(stage.id), () => Router.PreviewFloor(stage));
                 tiles.Add(tile);
             }
+            PressSquash.AddTo(floorList);
 
-            realmLabel.text = "Realm " + Router.Realm + "  ·  ★ " + progress.TotalStars(floors) + " / " + floors.Count * 3;
+            string what = Router.Realm == KanaCourse.Realm ? "Hiragana from zero to your first sentence" : "Minna no Nihongo lessons 1–6";
+            realmLabel.text = what + "   ·   ★ " + progress.TotalStars(floors) + " / " + floors.Count * 3;
         }
     }
 }

@@ -5,7 +5,7 @@ using System.Linq;
 namespace JLPTQuest
 {
     // Only previously encountered points can introduce material from earlier floors.
-    public sealed class LearningDeck
+    public sealed class LearningDeck : IQuestionSource
     {
         private readonly List<QuestionData> floor;
         private readonly List<QuestionData> eligible;
@@ -15,8 +15,11 @@ namespace JLPTQuest
         private readonly List<int> mix = new List<int>();
         private readonly bool boss;
 
-        public LearningDeck(StagePlan plan, ContentDatabase database, Progress progress)
+        readonly bool guided;
+        public bool AlsoParries => false;
+        public LearningDeck(StagePlan plan, ContentDatabase database, Progress progress, bool guided = false)
         {
+            this.guided = guided;
             this.progress = progress;
             boss = plan.waves.Exists(w => w.kind == EnemyKind.Boss);
             floor = plan.questions;
@@ -78,6 +81,14 @@ namespace JLPTQuest
                 if (index == oldest) choices.Add(q);
             }
             lastWasHeart = mistakeId != null;
+            if (guided && source == "floor")
+            {
+                foreach (string id in new[] { "L01-001", "L01-003" })
+                {
+                    var intro = choices.Find(q => q.id == id && !log.Exists(entry => entry.prompt == q.prompt));
+                    if (intro != null) return intro;
+                }
+            }
             return choices[random.Next(choices.Count)];
         }
     }

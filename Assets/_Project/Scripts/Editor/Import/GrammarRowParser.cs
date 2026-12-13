@@ -41,7 +41,13 @@ namespace JLPTQuest.EditorTools
                 lesson = RowHelpers.ReadInt(row, "lesson", 0, 50, Tab, report),
                 word = RowHelpers.ReadMarkup(row, "word", true, Tab, report),
                 meaning = row.Get("meaning"),
-                category = row.Get("category")
+                category = row.Get("category"),
+                reading = row.Get("reading"),
+                romaji = row.Get("romaji"),
+                audioKey = row.Get("audioKey"),
+                example = row.Get("example"),
+                exampleEnglish = row.Get("exampleEnglish"),
+                dojoOrder = row.Get("dojoOrder").Length == 0 ? 0 : RowHelpers.ReadInt(row, "dojoOrder", 0, 999, Tab, report)
             };
             if (word.meaning.Length == 0) report.Error(Tab, row.sheetRow, "meaning", "empty, the scroll needs to say what the word means");
 

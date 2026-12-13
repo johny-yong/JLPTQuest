@@ -22,6 +22,13 @@ namespace JLPTQuest
         public WordClass wordClass;
         public QuestionFormat format;
         public string prompt; //Keeps the {漢字|かんじ} markup and ＿ blanks
+        [NonSerialized] public string practiceCue;
+        //Realm 0 builds its questions on the fly, these never come from the sheet
+        [NonSerialized] public string subject; //Study id this question trains, kana-か or word-いぬ
+        [NonSerialized] public bool teaches; //First time: the discovery card comes up before it's asked
+        [NonSerialized] public string audioKey; //Pronunciation clip to play, if there is one
+        [NonSerialized] public bool playOnShow; //Hear-and-tap questions play the sound as they appear
+        [NonSerialized] public int choiceCount; //0 = whatever the difficulty says
         public string instruction;
         public List<AnswerSlot> slots = new List<AnswerSlot>();
         public string rule;
@@ -29,6 +36,8 @@ namespace JLPTQuest
         public string grammar; //Id from the Grammar tab, empty for rows that only practise a word
         public List<string> tags = new List<string>();
         public int sheetRow; //So a weird question can be traced back to its row in the sheet
+
+        public List<string> wordIds = new List<string>();
 
         public int BlankCount => ContentText.CountBlanks(prompt);
     }

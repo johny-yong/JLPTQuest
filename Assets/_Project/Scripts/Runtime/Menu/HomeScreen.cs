@@ -64,7 +64,8 @@ namespace JLPTQuest
             if (companionArt != null)
             {
                 companionArt.raycastTarget = true;
-                var button = companionArt.GetComponent<Button>() ?? companionArt.gameObject.AddComponent<Button>();
+                var button = companionArt.GetComponent<Button>();
+                if (button == null) button = companionArt.gameObject.AddComponent<Button>();
                 button.transition = Selectable.Transition.None;
                 button.onClick.AddListener(() =>
                 {
@@ -132,7 +133,7 @@ namespace JLPTQuest
             else if (allCleared) continueDetail.text = "Realm " + Router.Realm + " cleared  ·  chase the missing stars";
             else continueDetail.text = (Router.IsBoss(next) ? "Boss floor" : "Floor " + next.floor) + "  ·  " + next.title;
 
-            kicker.text = "REALM " + Router.Realm + Lessons(floors);
+            kicker.text = Router.Realm == KanaCourse.Realm ? "REALM 0  ·  THE AWAKENING  ·  HIRAGANA" : "REALM " + Router.Realm + Lessons(floors);
             starsCount.text = "<color=" + InkColors.ToTag(InkColors.GoldLight) + ">★</color> " + progress.TotalStars(floors) + " / " + floors.Count * 3;
 
             int found = 0;

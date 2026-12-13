@@ -35,6 +35,9 @@ MonoBehaviour:
     tags:
     - ni-time
     sheetRow: 92
+    wordIds:
+    - W04-01
+    - W00-01
   - id: L04-002
     lesson: 4
     wordClass: 0
@@ -58,6 +61,9 @@ MonoBehaviour:
     - kara
     - made
     sheetRow: 93
+    wordIds:
+    - W04-12
+    - W00-03
   - id: L04-003
     lesson: 4
     wordClass: 0
@@ -80,6 +86,8 @@ MonoBehaviour:
     tags:
     - made
     sheetRow: 94
+    wordIds:
+    - W00-03
   - id: L04-004
     lesson: 4
     wordClass: 0
@@ -102,6 +110,9 @@ MonoBehaviour:
     tags:
     - to-and
     sheetRow: 95
+    wordIds:
+    - W04-05
+    - W00-03
   - id: L04-005
     lesson: 4
     wordClass: 1
@@ -124,6 +135,9 @@ MonoBehaviour:
     - time
     - number
     sheetRow: 96
+    wordIds:
+    - W04-06
+    - W00-03
   - id: L04-006
     lesson: 4
     wordClass: 1
@@ -146,6 +160,8 @@ MonoBehaviour:
     - time
     - number
     sheetRow: 97
+    wordIds:
+    - W00-03
   - id: L04-007
     lesson: 4
     wordClass: 1
@@ -169,6 +185,9 @@ MonoBehaviour:
     - time
     - number
     sheetRow: 98
+    wordIds:
+    - W04-01
+    - W04-07
   - id: L04-008
     lesson: 4
     wordClass: 1
@@ -193,6 +212,9 @@ MonoBehaviour:
     - time
     - number
     sheetRow: 99
+    wordIds:
+    - W04-06
+    - W00-03
   - id: L04-009
     lesson: 4
     wordClass: 1
@@ -215,6 +237,9 @@ MonoBehaviour:
     - time
     - number
     sheetRow: 100
+    wordIds:
+    - W04-06
+    - W00-03
   - id: L04-010
     lesson: 4
     wordClass: 2
@@ -237,6 +262,8 @@ MonoBehaviour:
     - vocab
     - verb
     sheetRow: 101
+    wordIds:
+    - W04-08
   - id: L04-011
     lesson: 4
     wordClass: 2
@@ -258,6 +285,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 102
+    wordIds:
+    - W04-09
   - id: L04-012
     lesson: 4
     wordClass: 0
@@ -280,6 +309,10 @@ MonoBehaviour:
     tags:
     - ne
     sheetRow: 103
+    wordIds:
+    - W04-04
+    - W04-08
+    - W00-03
   - id: L04-013
     lesson: 4
     wordClass: 1
@@ -303,6 +336,9 @@ MonoBehaviour:
     tags:
     - time
     sheetRow: 104
+    wordIds:
+    - W04-06
+    - W00-03
   - id: L04-014
     lesson: 4
     wordClass: 0
@@ -330,6 +366,9 @@ MonoBehaviour:
     - kara
     - made
     sheetRow: 105
+    wordIds:
+    - W04-03
+    - W00-01
   - id: L04-015
     lesson: 4
     wordClass: 0
@@ -357,6 +396,8 @@ MonoBehaviour:
     - kara
     - made
     sheetRow: 106
+    wordIds:
+    - W00-03
   - id: L04-016
     lesson: 4
     wordClass: 2
@@ -385,6 +426,11 @@ MonoBehaviour:
     - ni-time
     - verb-form
     sheetRow: 107
+    wordIds:
+    - W04-01
+    - W04-07
+    - W04-09
+    - W00-01
   - id: L04-017
     lesson: 4
     wordClass: 2
@@ -405,6 +451,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 108
+    wordIds:
+    - W04-01
   - id: L04-018
     lesson: 4
     wordClass: 2
@@ -424,6 +472,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 109
+    wordIds:
+    - W04-03
   - id: L04-019
     lesson: 4
     wordClass: 2
@@ -443,6 +493,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 110
+    wordIds:
+    - W04-04
   - id: L04-020
     lesson: 4
     wordClass: 2
@@ -463,6 +515,7 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 111
+    wordIds: []
   - id: L04-021
     lesson: 4
     wordClass: 2
@@ -482,6 +535,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 112
+    wordIds:
+    - W04-05
   - id: L04-022
     lesson: 4
     wordClass: 1
@@ -499,6 +554,8 @@ MonoBehaviour:
     - vocab
     - place
     sheetRow: 113
+    wordIds:
+    - W00-03
   - id: L04-023
     lesson: 4
     wordClass: 1
@@ -516,6 +573,8 @@ MonoBehaviour:
     - vocab
     - place
     sheetRow: 114
+    wordIds:
+    - W00-03
   - id: L04-024
     lesson: 4
     wordClass: 1
@@ -533,6 +592,8 @@ MonoBehaviour:
     - vocab
     - time
     sheetRow: 115
+    wordIds:
+    - W04-03
   - id: L04-025
     lesson: 4
     wordClass: 1
@@ -550,6 +611,7 @@ MonoBehaviour:
     - vocab
     - time
     sheetRow: 116
+    wordIds: []
   - id: L04-026
     lesson: 4
     wordClass: 4
@@ -570,6 +632,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 117
+    wordIds: []
   - id: L04-027
     lesson: 4
     wordClass: 4
@@ -587,6 +650,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 118
+    wordIds: []
   - id: L04-028
     lesson: 4
     wordClass: 4
@@ -608,6 +672,9 @@ MonoBehaviour:
     tags:
     - time
     sheetRow: 119
+    wordIds:
+    - W04-06
+    - W00-03
   - id: L04-029
     lesson: 4
     wordClass: 4
@@ -630,6 +697,9 @@ MonoBehaviour:
     tags:
     - ni-time
     sheetRow: 120
+    wordIds:
+    - W04-02
+    - W04-08
   - id: L04-030
     lesson: 4
     wordClass: 4
@@ -652,3 +722,5 @@ MonoBehaviour:
     - verb-form
     - yes-no
     sheetRow: 121
+    wordIds:
+    - W04-09

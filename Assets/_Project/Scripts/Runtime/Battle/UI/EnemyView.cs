@@ -69,7 +69,7 @@ namespace JLPTQuest
             cooldownLabel.transform.localScale = Vector3.one;
 
             brushMark.enabled = false;
-            illustration.sprite = Resources.Load<Sprite>("Enemies/" + data.id);
+            illustration.sprite = Resources.Load<Sprite>("Enemies/" + (string.IsNullOrEmpty(data.spriteKey) ? data.id : data.spriteKey));
             illustration.enabled = illustration.sprite != null;
             eyes.enabled = nose.enabled = mouth.enabled = !illustration.enabled;
             illustration.rectTransform.localRotation = Quaternion.identity;

@@ -42,6 +42,7 @@ namespace JLPTQuest
         public bool ParryPending { get; private set; }
         public int HintCharges { get; private set; }
         public StageStats Stats { get; } = new StageStats();
+        public bool Guided { get; set; }
         public bool Calm { get; set; }
         public Difficulty Difficulty { get; set; } //Set before Start
 
@@ -50,12 +51,12 @@ namespace JLPTQuest
         private readonly QuestionDeck deck;
         private readonly QuestionDeck parryDeck; //Null when the stage has no parry questions, the offense deck stands in
         private readonly Random random;
-        private readonly LearningDeck learning;
+        private readonly IQuestionSource learning;
         private int roundCount;
         private int offenseCount;
         private QuestionData carryoverReview;
 
-        public BattleSession(IList<EnemyData> waves, IList<QuestionData> questions, BattleRules rules, int seed, IList<QuestionData> parryQuestions = null, QuestionData carryoverReview = null, LearningDeck learning = null)
+        public BattleSession(IList<EnemyData> waves, IList<QuestionData> questions, BattleRules rules, int seed, IList<QuestionData> parryQuestions = null, QuestionData carryoverReview = null, IQuestionSource learning = null)
         {
             if (waves == null || waves.Count == 0) throw new ArgumentException("A stage needs at least one wave.");
             this.waves = new List<EnemyData>(waves);
@@ -169,12 +170,13 @@ namespace JLPTQuest
                 question = carryoverReview;
                 carryoverReview = null;
             }
-            else if (!parry && learning != null) question = learning.Draw(random, out source, out mistakeId);
+            else if (learning != null && (!parry || (parryDeck == null && learning.AlsoParries))) question = learning.Draw(random, out source, out mistakeId);
             else question = parry && parryDeck != null ? parryDeck.Draw() : deck.Draw();
 
             roundCount++;
             DifficultyRules level = rules.For(Difficulty);
-            Round = ChoiceBuilder.Build(question, random, level.choices, 0f, roundCount);
+            int choices = question.choiceCount > 0 ? question.choiceCount : Guided && roundCount <= 3 ? 2 : level.choices;
+            Round = ChoiceBuilder.Build(question, random, choices, 0f, roundCount);
             Round.isParry = parry;
             Round.source = source;
             Round.mistakeId = mistakeId;

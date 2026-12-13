@@ -62,6 +62,10 @@ namespace JLPTQuest.EditorTools
             if (grammarTable != null) ReadRows(grammarTable, GrammarRowParser.Tab, report, row => GrammarRowParser.Parse(row, report), bundle.grammar);
             if (wordTable != null) ReadRows(wordTable, WordRowParser.Tab, report, row => WordRowParser.Parse(row, report), bundle.words);
             ExpandTemplates(bundle, report);
+            var wordIds = new HashSet<string>(bundle.words.Select(w => w.id));
+            foreach (var question in bundle.questions)
+                foreach (string id in question.wordIds)
+                    if (!wordIds.Contains(id)) report.Error("Questions", question.sheetRow, "wordIds", "Unknown word " + id);
             CheckStages(bundle, report);
             if (grammarTable != null) CheckGrammar(bundle, report);
 
@@ -103,6 +107,7 @@ namespace JLPTQuest.EditorTools
                         copy.id += "-" + word.id;
                         copy.prompt = tokens.Replace(copy.prompt, m => m.Value == token ? word.word : m.Value);
                         copy.english = tokens.Replace(copy.english, m => m.Value == token ? word.meaning : m.Value);
+                        if (!copy.wordIds.Contains(word.id)) copy.wordIds.Add(word.id);
                         next.Add(copy);
                     }
                     variants = next;

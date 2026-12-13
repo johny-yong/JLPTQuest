@@ -51,6 +51,8 @@ namespace JLPTQuest
             }
         }
 
+        protected override Vector2 Entrance => Vector2.down;
+
         public void Show(StageData stage)
         {
             this.stage = stage;

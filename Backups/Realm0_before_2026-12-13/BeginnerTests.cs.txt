@@ -1,0 +1,83 @@
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEditor;
+
+namespace JLPTQuest.Tests
+{
+    public class BeginnerTests
+    {
+        [Test]
+        public void BeginnerTowerUnlocksOneFloorAtATimeAndLeavesTheMainRealmUntouched()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<ContentDatabase>("Assets/_Project/Data/Generated/ContentDatabase.asset");
+            var progress = new Progress(new SaveData());
+            var floors = BeginnerTower.Floors();
+            Assert.AreEqual(5, floors.Count);
+            foreach (var floor in floors)
+            {
+                Assert.IsTrue(progress.IsUnlocked(floor, floors));
+                if (floor.floor < floors.Count) Assert.IsFalse(progress.IsUnlocked(floors[floor.floor], floors));
+                var plan = StagePlan.Build(db, floor.id, out var error);
+                Assert.IsNotNull(plan, error);
+                var enemy = plan.waves.Single();
+                Assert.AreNotSame(db.GetEnemy(enemy.id), enemy);
+                Assert.IsNotNull(Resources.Load<Sprite>("Enemies/" + enemy.spriteKey));
+                Assert.AreEqual(floor.floor == 5, enemy.kind == EnemyKind.Boss);
+                foreach (var q in plan.questions)
+                    Assert.IsNotNull(Resources.Load<AudioClip>("Pronunciation/" + q.id.Split('/')[1]));
+                var session = new BattleSession(plan.waves, plan.questions, new BattleRules(), 7)
+                    { Calm = true, Guided = true };
+                session.Start();
+                for (int turn = 0; turn < 20 && session.Phase != BattlePhase.StageCleared; turn++)
+                {
+                    session.NextRound();
+                    Assert.AreEqual(2, session.Round.options.Distinct().Count());
+                    session.Answer(session.Round.correctIndex);
+                }
+                Assert.AreEqual(BattlePhase.StageCleared, session.Phase);
+                progress.RecordClear(floor.id, new[] {true,true,true}, new string[0]);
+            }
+            Assert.AreEqual(15, progress.TotalStars(floors));
+            Assert.IsFalse(progress.IsCleared("R1-F1"));
+        }
+
+        [Test]
+        public void FirstGuidedDrawUsesTheSentenceFromTheDojo()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<ContentDatabase>("Assets/_Project/Data/Generated/ContentDatabase.asset");
+            var plan = StagePlan.Build(db, "R1-F1", out var problem);
+            Assert.IsNotNull(plan, problem);
+            var deck = new LearningDeck(plan, db, new Progress(new SaveData()), true);
+            var first = deck.Draw(new System.Random(7), out _, out _);
+            Assert.AreEqual("L01-001", first.id);
+            CollectionAssert.AreEquivalent(new[] {"W01-01", "W00-01", "W00-03"}, first.wordIds);
+        }
+
+        [Test]
+        public void CourseAndPronunciationAreAvailableOffline()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<ContentDatabase>("Assets/_Project/Data/Generated/ContentDatabase.asset");
+            CollectionAssert.AreEqual(new[] {1,2,3,4,5}, db.words.Where(w => w.dojoOrder > 0).Select(w => w.dojoOrder).OrderBy(x => x));
+            var keys = db.words.Select(w => w.audioKey).Concat(new[] {"first", "second"})
+                .Concat(KanaChart.Sections.Take(3).SelectMany(s => s.entries).Where(e => !e.IsBlank).Select(e => "kana-" + e.kana));
+            foreach (var key in keys)
+                Assert.IsNotNull(Resources.Load<AudioClip>("Pronunciation/" + key), key);
+        }
+
+        [Test]
+        public void StudyProgressSurvivesReloadAndOlderSavesStartEmpty()
+        {
+            var data = SaveJson.Read("{}");
+            Assert.IsEmpty(data.study);
+            data.guided = true;
+            data.dojoStep = 4;
+            data.study.Add(new StudyItem { id = "kana-あ", level = 2, saved = true });
+            var copy = SaveJson.Read(SaveJson.Write(data));
+            Assert.IsTrue(copy.guided);
+            Assert.AreEqual(4, copy.dojoStep);
+            Assert.IsTrue(copy.study.Single().saved);
+            Assert.AreEqual(2, copy.study.Single().level);
+        }
+    }
+}

@@ -68,6 +68,8 @@ namespace JLPTQuest
                 return null;
             }
 
+            CourseFloor course = KanaCourse.Find(stageId);
+            if (course != null) return KanaCourse.BuildPlan(course); //Realm 0 comes from the kana course, not the sheet
             StageData stage = database.GetStage(stageId);
             if (stage == null)
             {

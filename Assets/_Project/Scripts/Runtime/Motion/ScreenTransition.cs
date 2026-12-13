@@ -1,0 +1,166 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace JLPTQuest
+{
+    /*
+        Screen changes with motion blur. The frame on screen right now gets captured, laid over everything,
+        then the new screen is swapped in underneath while the old one streaks off in a blur and fades.
+        Scene loads do the same with the capture held over the load, so there's never a hard cut.
+        Lives on its own overlay canvas that survives scene loads, and swallows taps while it plays.
+    */
+    public class ScreenTransition : MonoBehaviour
+    {
+        public const float SwapSeconds = 0.38f;
+        public const float LoadSeconds = 0.5f;
+
+        private static ScreenTransition instance;
+        private RawImage overlay;
+        private RectTransform canvasRect;
+        private Material material;
+        private RenderTexture capture;
+        private bool busy;
+        private float busySince;
+        private float busyLimit;
+
+        public static bool Busy => instance != null && instance.busy;
+        public static Material BlurMaterial() => MotionShader != null ? new Material(MotionShader) : null;
+
+        private static Shader shader;
+        private static Shader MotionShader => shader != null ? shader : shader = Resources.Load<Shader>("Shaders/UIMotionBlur");
+
+        private static ScreenTransition Get()
+        {
+            if (instance != null) return instance;
+            var go = new GameObject("Screen Transition", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            DontDestroyOnLoad(go);
+            var canvas = go.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 32000;
+            instance = go.AddComponent<ScreenTransition>();
+            instance.canvasRect = (RectTransform)go.transform;
+
+            var image = new GameObject("Snapshot", typeof(RectTransform), typeof(RawImage));
+            var rect = (RectTransform)image.transform;
+            rect.SetParent(go.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            instance.overlay = image.GetComponent<RawImage>();
+            instance.overlay.raycastTarget = true;
+            instance.overlay.enabled = false;
+            instance.material = BlurMaterial();
+            if (instance.material != null)
+            {
+                instance.material.SetFloat("_Opaque", 1f);
+                instance.overlay.material = instance.material;
+            }
+            return instance;
+        }
+
+        //Swap runs while the old frame covers the screen, then the old frame streaks off toward direction
+        public static void Swap(Action swap, Vector2 direction, float seconds = SwapSeconds)
+        {
+            if (!Application.isPlaying) { swap?.Invoke(); return; }
+            ScreenTransition t = Get();
+            if (t.busy) { swap?.Invoke(); return; }
+            t.StartCoroutine(t.SwapRoutine(swap, direction, seconds));
+        }
+
+        public static void LoadScene(string scene, Vector2 direction)
+        {
+            ScreenTransition t = Get();
+            if (t.busy) { SceneManager.LoadScene(scene); return; }
+            t.StartCoroutine(t.LoadRoutine(scene, direction));
+        }
+
+        private void Begin(float limit)
+        {
+            busy = true;
+            busySince = Time.realtimeSinceStartup;
+            busyLimit = limit;
+        }
+
+        //Never let a transition trap the screen: if one ever stalls (the app lost focus mid streak, an error), clear it
+        void Update()
+        {
+            if (!busy || Time.realtimeSinceStartup - busySince < busyLimit) return;
+            StopAllCoroutines();
+            overlay.enabled = false;
+            busy = false;
+        }
+
+        private IEnumerator SwapRoutine(Action swap, Vector2 direction, float seconds)
+        {
+            Begin(seconds + 2.5f);
+            yield return Capture();
+            try { swap?.Invoke(); }
+            catch (Exception e) { Debug.LogException(e); } //Whatever the new screen does, the old frame still has to get out of the way
+            yield return null;
+            yield return StreakOut(direction, seconds);
+            busy = false;
+        }
+
+        private IEnumerator LoadRoutine(string scene, Vector2 direction)
+        {
+            Begin(20f); //A cold scene load can take a while on a phone
+            yield return Capture();
+            AsyncOperation load = SceneManager.LoadSceneAsync(scene);
+            while (load != null && !load.isDone) yield return null;
+            yield return null;
+            yield return null; //Let the new scene lay itself out before it's revealed
+            yield return StreakOut(direction, LoadSeconds);
+            busy = false;
+        }
+
+        private IEnumerator Capture()
+        {
+            yield return new WaitForEndOfFrame();
+            if (capture == null || capture.width != Screen.width || capture.height != Screen.height)
+            {
+                if (capture != null) capture.Release();
+                capture = new RenderTexture(Screen.width, Screen.height, 0, RenderTextureFormat.ARGB32);
+            }
+            ScreenCapture.CaptureScreenshotIntoRenderTexture(capture);
+            overlay.texture = capture;
+            //The capture comes out upside down where texture coordinates start at the top
+            overlay.uvRect = SystemInfo.graphicsUVStartsAtTop ? new Rect(0f, 1f, 1f, -1f) : new Rect(0f, 0f, 1f, 1f);
+            overlay.rectTransform.anchoredPosition = Vector2.zero;
+            overlay.color = Color.white;
+            SetBlur(Vector2.zero);
+            overlay.enabled = true;
+        }
+
+        //Speeds up as it leaves, the blur grows with the speed, and it's gone just before the end
+        private IEnumerator StreakOut(Vector2 direction, float seconds)
+        {
+            direction = direction.sqrMagnitude > 0f ? direction.normalized : Vector2.up;
+            Vector2 size = canvasRect.rect.size;
+            float t = 0f;
+            while (t < 1f)
+            {
+                t = Mathf.Min(1f, t + Time.unscaledDeltaTime / seconds);
+                float travel = Motion.InCubic(t);
+                overlay.rectTransform.anchoredPosition = Vector2.Scale(direction, size) * 0.32f * travel;
+                SetBlur(direction * 0.16f * Mathf.Sin(Mathf.Min(1f, t * 1.4f) * Mathf.PI * 0.5f));
+                overlay.color = new Color(1f, 1f, 1f, 1f - Motion.InCubic(Mathf.Min(1f, t * 1.1f)));
+                yield return null;
+            }
+            overlay.enabled = false;
+        }
+
+        private void SetBlur(Vector2 uv)
+        {
+            if (material != null) material.SetVector("_Blur", new Vector4(uv.x, uv.y, 0f, 0f));
+        }
+
+        void OnDestroy()
+        {
+            if (capture != null) capture.Release();
+            if (instance == this) instance = null;
+        }
+    }
+}

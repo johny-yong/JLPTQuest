@@ -26,6 +26,24 @@ namespace JLPTQuest.Tests
             return session;
         }
 
+        [Test]
+        public void GuidedOpeningUsesTwoChoicesThenRestoresNormalGrid()
+        {
+            var enemy = new EnemyData { hits = 20, attackCd = 10 };
+            var session = new BattleSession(new List<EnemyData> { enemy },
+                new List<QuestionData> { Strike("a", "は") }, new BattleRules(), 1)
+                { Guided = true, Calm = true };
+            session.Start();
+            for (int i = 1; i <= 4; i++)
+            {
+                session.NextRound();
+                session.Tick(100f);
+                Assert.AreEqual(BattlePhase.Asking, session.Phase);
+                Assert.AreEqual(i <= 3 ? 2 : 4, session.Round.options.Count);
+                session.Answer(session.Round.correctIndex);
+            }
+        }
+
         private static int WrongIndex(BattleSession session)
         {
             return (session.Round.correctIndex + 1) % session.Round.options.Count;

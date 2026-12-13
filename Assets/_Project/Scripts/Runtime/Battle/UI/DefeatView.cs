@@ -44,6 +44,9 @@ namespace JLPTQuest
             title.text = heading;
             subtitle.text = detail;
             SetVisible(true);
+            PressSquash.AddTo(transform);
+            PanelStreak.In((RectTransform)transform, Vector2.down);
+            Motion.Stagger(transform, 0.2f, 0.06f);
         }
 
         public void Hide()

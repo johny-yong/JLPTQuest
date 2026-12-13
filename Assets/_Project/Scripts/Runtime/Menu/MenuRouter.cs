@@ -29,9 +29,10 @@ namespace JLPTQuest
 
         private MenuScreen current = MenuScreen.Home;
         private MenuScreen beforeSettings = MenuScreen.Home;
+        private bool started; //The first screen arrives under the scene-load streak, every later one gets a swap
 
         public ContentDatabase Database => database;
-        public int Realm => realm;
+        public int Realm => SaveSystem.Data.beginnerTower ? 0 : realm;
         public Progress Progress => SaveSystem.Progress;
         public CompanionData Companion => roster != null ? roster.Equipped : null;
 
@@ -49,6 +50,8 @@ namespace JLPTQuest
         {
             if (database == null) Debug.LogError("[Menu] There's no ContentDatabase on the MenuRouter.");
             Show(GameFlow.ReturnScreen);
+            started = true;
+            Motion.Stagger(Get(current).transform, 0.3f);
 
             //Read the scroll after a defeat lands here with that floor's scroll open
             if (GameFlow.TakeScroll(out string stageId, out string grammarId) && database != null)
@@ -63,7 +66,52 @@ namespace JLPTQuest
             tabBar.Picked -= Show;
         }
 
+        /*
+            Screens swap with motion blur: the old one streaks off one way, the new one streaks in from the other,
+            then its buttons pop in one after another. Tabs move sideways in tab order, everything else rises.
+        */
         public void Show(MenuScreen screen)
+        {
+            MenuPanel target = Get(screen);
+            if (!started || ScreenTransition.Busy || (screen == current && target.IsOpen))
+            {
+                ShowNow(screen);
+                return;
+            }
+            Vector2 away = Direction(current, screen);
+            ScreenTransition.Swap(() =>
+            {
+                ShowNow(screen);
+                PanelStreak.In((RectTransform)target.transform, -away);
+                Motion.Stagger(target.transform, 0.16f);
+            }, away);
+        }
+
+        private static Vector2 Direction(MenuScreen from, MenuScreen to)
+        {
+            bool tabs = from <= MenuScreen.Settings && to <= MenuScreen.Settings;
+            if (tabs && from != to) return to > from ? Vector2.left : Vector2.right;
+            return Vector2.up;
+        }
+
+        //Switching realms on the tower or from the intro. Realm 0 is the kana course
+        public void SetRealm(int value)
+        {
+            bool beginner = value == KanaCourse.Realm;
+            if (SaveSystem.Data.beginnerTower == beginner) return;
+            SaveSystem.Data.beginnerTower = beginner;
+            SaveSystem.Save();
+            MenuPanel open = Get(current);
+            Vector2 away = beginner ? Vector2.right : Vector2.left;
+            ScreenTransition.Swap(() =>
+            {
+                open.Open();
+                PanelStreak.In((RectTransform)open.transform, -away);
+                Motion.Stagger(open.transform, 0.16f);
+            }, away);
+        }
+
+        private void ShowNow(MenuScreen screen)
         {
             if (screen == MenuScreen.Settings && current != MenuScreen.Settings) beforeSettings = current;
 
@@ -115,7 +163,7 @@ namespace JLPTQuest
         public void OpenScrollAt(GrammarData point)
         {
             if (point == null) return;
-            foreach (StageData floor in Floors())
+            foreach (StageData floor in database.stages)
             {
                 if (floor.lessons.Count != 1 || floor.lessons[0] != point.lesson) continue;
                 scroll.Show(floor, false, point.id);
@@ -125,12 +173,19 @@ namespace JLPTQuest
 
         public void PreviewFloor(StageData stage)
         {
-            if (stage != null) floorPreview.Show(stage);
+            if (stage == null) return;
+            if (stage.realm == KanaCourse.Realm)
+            {
+                if (Progress.IsUnlocked(stage, Floors())) GameFlow.PlayStage(stage.id); //Realm 0 has no scroll or difficulty to pick
+                return;
+            }
+            floorPreview.Show(stage);
         }
 
         //This realm's floors, floor 1 first
         public List<StageData> Floors()
         {
+            if (Realm == KanaCourse.Realm) return KanaCourse.Floors();
             var floors = new List<StageData>();
             if (database == null) return floors;
             foreach (StageData stage in database.stages)
@@ -142,6 +197,7 @@ namespace JLPTQuest
         //A boss floor is one whose last wave is a boss
         public bool IsBoss(StageData stage)
         {
+            if (stage != null && stage.realm == KanaCourse.Realm) return KanaCourse.IsBoss(stage);
             if (stage == null || stage.waves.Count == 0 || database == null) return false;
             EnemyData last = database.GetEnemy(stage.waves[stage.waves.Count - 1]);
             return last != null && last.kind == EnemyKind.Boss;
@@ -151,6 +207,7 @@ namespace JLPTQuest
         public List<string> Seals()
         {
             var seals = new List<string>();
+            if (Realm == 0) return seals;
             foreach (StageData stage in Floors())
             {
                 foreach (string id in stage.waves)

@@ -17,6 +17,7 @@ namespace JLPTQuest.EditorTools
             {
                 id = row.Get("id"),
                 sheetRow = line,
+                spriteKey = row.Get("spriteKey"),
                 displayName = row.Get("name"),
                 nameJp = row.Get("nameJp"),
                 kind = RowHelpers.ReadEnum(row, "kind", Tab, report, EnemyKind.Grunt, false),

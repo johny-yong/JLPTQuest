@@ -35,6 +35,7 @@ namespace JLPTQuest
         [SerializeField] private DefeatView defeat;
         [SerializeField] private PauseView pauseView;
         [SerializeField] private NewGrammarView newGrammar;
+        [SerializeField] private DiscoveryCardView discovery; //Realm 0's first-sight card for each kana and word
         [SerializeField] private float worriedSeconds = 3f; //Companion looks worried on the last seconds of the clock
         [SerializeField, Range(0f, 1f)] private float worriedHp = 0.3f; //...or below this much HP
 
@@ -49,6 +50,9 @@ namespace JLPTQuest
         private bool paused;
         private bool introducing; //A new-grammar card is up, the clock waits for it
         private string lastMissedGrammar; //Read the scroll after a defeat opens on this one
+        private KanaCourseDeck course; //Set on Realm 0 floors, it picks every question there
+        private readonly List<KeyValuePair<string, bool>> trialAnswers = new List<KeyValuePair<string, bool>>();
+        private AudioSource voice;
 
         void Start()
         {
@@ -91,8 +95,8 @@ namespace JLPTQuest
         void Update()
         {
             if (session == null) return;
-            if (!introducing) session.Tick(Time.deltaTime);
-            if (!paused && !introducing && !session.Calm && session.Phase == BattlePhase.Asking)
+            if (!introducing && !StudyPanel.Visible) session.Tick(Time.deltaTime);
+            if (!paused && !introducing && !StudyPanel.Visible && !session.Calm && session.Phase == BattlePhase.Asking)
             {
                 int beat = Mathf.CeilToInt(session.Round.timeLeft);
                 if (beat > 0 && beat <= 3 && beat != lastTimerBeat) feedback.Play(BattleCue.Timer);
@@ -122,9 +126,13 @@ namespace JLPTQuest
                 return;
             }
 
-            session = new BattleSession(plan.waves, plan.questions, config.rules, Environment.TickCount, plan.parryQuestions,
-                null, new LearningDeck(plan, database, SaveSystem.Progress));
-            session.Calm = GameSettings.CalmMode;
+            CourseFloor courseFloor = KanaCourse.Find(plan.stage.id);
+            course = courseFloor != null ? new KanaCourseDeck(courseFloor, SaveSystem.Data) : null;
+            trialAnswers.Clear();
+            IQuestionSource source = course != null ? (IQuestionSource)course : new LearningDeck(plan, database, SaveSystem.Progress, Guided);
+            session = new BattleSession(plan.waves, plan.questions, config.rules, Environment.TickCount, plan.parryQuestions, null, source);
+            session.Guided = Guided;
+            session.Calm = GameSettings.CalmMode || Guided;
             session.Difficulty = difficulty;
             questionCard.SetCalm(session.Calm);
             session.WaveStarted += OnWaveStarted;
@@ -139,6 +147,7 @@ namespace JLPTQuest
             defeat.Hide();
             waveBanner.Hide();
             newGrammar.Hide();
+            if (discovery != null) discovery.Hide();
             introducing = false;
             cutIn.Hide();
             companion.ResetPose();
@@ -150,6 +159,7 @@ namespace JLPTQuest
 
         private void OnPicked(int index)
         {
+            if (StudyPanel.Visible) return;
             feedback.Play(BattleCue.Tap);
             if (reviewRound == null)
             {
@@ -160,7 +170,8 @@ namespace JLPTQuest
             QuestionRound round = reviewRound;
             reviewRound = null;
             var result = new RoundResult { round = round, chosenIndex = index, correct = index == round.correctIndex };
-            SaveSystem.Progress.RecordTurn(stageId, result);
+            if (course != null) course.Record(result.round.question, result.correct);
+            else SaveSystem.Progress.RecordTurn(stageId, result);
             SaveSystem.Save();
             answerTiles.ShowResult(result);
             teachCard.Show(result, config.teachMinSeconds, 0f, ShowReviewQuestion, result.correct ? "Correct" : "Review the rule");
@@ -168,6 +179,7 @@ namespace JLPTQuest
 
         private void OnHintPicked(HintKind kind)
         {
+            if (StudyPanel.Visible) return;
             if (session == null || !session.UseHint(kind)) return;
 
             if (kind == HintKind.Translate) questionCard.ShowTranslation();
@@ -186,22 +198,88 @@ namespace JLPTQuest
             hintBar.Refresh(session);
 
             string title = count > 1 && session.IsLastWave ? "Final wave" : "Wave " + (index + 1) + "/" + count;
+            if (course != null)
+            {
+                course.SetWave(index);
+                if (course.IsTrial) title = "Kana check";
+                else if (session.CurrentEnemy.kind == EnemyKind.Boss) title = "Break the final seal";
+                else title = index == 0 ? "Win back the stolen sounds" : "The keeper of the floor";
+            }
             waveBanner.Play(title, EnemyView.NameLine(session.CurrentEnemy), config.waveIntroSeconds);
             StartCoroutine(AfterDelay(config.waveIntroSeconds, session.NextRound));
         }
 
+        private bool Beginner => plan != null && plan.stage.realm == KanaCourse.Realm;
+        private bool Guided => Beginner || SaveSystem.Data.guided && difficulty == Difficulty.Normal && stageId == "R1-F1" &&
+            !SaveSystem.Progress.IsCleared(stageId);
+
         private void OnRoundStarted(QuestionRound round)
         {
+            if (TryDiscover(round)) return;
             if (TryIntroduce(round)) return;
             ShowRound(round);
+        }
+
+        static string ParticleLabel(string option)
+        {
+            switch (option)
+            {
+                case "は": return "は  wa";
+                case "へ": return "へ  e";
+                case "を": return "を  o";
+                case "に": return "に  ni";
+                case "で": return "で  de";
+                case "も": return "も  mo";
+                case "の": return "の  no";
+                case "か": return "か  ka";
+                case "から": return "から  kara";
+                case "と": return "と  to";
+                default: return option;
+            }
         }
 
         private void ShowRound(QuestionRound round)
         {
             lastTimerBeat = -1;
+            if (course != null && round.question.playOnShow) Speak(round.question.audioKey);
             questionCard.Show(round);
-            answerTiles.Show(round.options, round.isParry || round.question.format == QuestionFormat.Parry);
+            questionCard.EnableGlossary(database);
+            var labels = session.Guided && !SaveSystem.Data.hideRomaji && round.question.wordClass == WordClass.Particle
+                ? round.options.ConvertAll(ParticleLabel) : round.options;
+            answerTiles.Show(labels, round.isParry || round.question.format == QuestionFormat.Parry);
+            Motion.Stagger(answerTiles.transform, 0.02f, 0.045f, 8);
             hintBar.Refresh(session);
+        }
+
+        //Realm 0: the first time a kana or word turns up, Ryū shows it before it's asked. The clock and enemy wait
+        private bool TryDiscover(QuestionRound round)
+        {
+            if (course == null || discovery == null || !round.question.teaches) return false;
+            Discovery card = KanaCourseDeck.DiscoveryFor(round.question);
+            if (card == null) return false;
+
+            introducing = true;
+            questionCard.Clear();
+            answerTiles.Clear();
+            Speak(card.audioKey);
+            discovery.Show(card, () => Speak(card.audioKey), () =>
+            {
+                KanaCourse.Study(SaveSystem.Data, round.question.subject).met = true;
+                SaveSystem.Save();
+                introducing = false;
+                ShowRound(round);
+            });
+            return true;
+        }
+
+        private void Speak(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            AudioClip clip = Resources.Load<AudioClip>("Pronunciation/" + key);
+            if (clip == null) return;
+            if (voice == null) voice = gameObject.AddComponent<AudioSource>();
+            voice.Stop();
+            voice.PlayOneShot(clip, GameSettings.EffectsVolume);
         }
 
         //The first time a grammar point turns up, it gets taught with a worked example before it gets asked
@@ -228,9 +306,23 @@ namespace JLPTQuest
         private void OnRoundResolved(RoundResult result)
         {
             feedback.Answer(result);
-            SaveSystem.Progress.RecordTurn(stageId, result);
+            if (course != null) course.Record(result.round.question, result.correct);
+            else SaveSystem.Progress.RecordTurn(stageId, result);
             SaveSystem.Save();
             answerTiles.ShowResult(result);
+            if (course != null && !result.round.question.playOnShow) Speak(result.round.question.audioKey); //Hear it again with the answer showing
+
+            //The kana check never ends in a win or a loss, it just counts up and then says where to start
+            if (course != null && course.IsTrial)
+            {
+                string subject = result.round.question.subject ?? string.Empty;
+                trialAnswers.Add(new KeyValuePair<string, bool>(subject.StartsWith("kana-") ? subject.Substring(5) : subject, result.correct));
+                questionCard.Reveal(result.round.CorrectOption);
+                if (result.correct) companion.Attack();
+                bool done = trialAnswers.Count >= course.TrialLength;
+                StartCoroutine(AfterDelay(config.revealSeconds, done ? (Action)ShowPlacement : session.NextRound));
+                return;
+            }
             if (!result.correct)
             {
                 QuestionData question = result.round.question;
@@ -326,14 +418,50 @@ namespace JLPTQuest
             SaveSystem.Save();
             string next = StagePlan.NextStageId(database, plan.stage);
             Action onNext = null;
-            if (next != null) onNext = () => PlayStage(next);
+            if (course != null)
+            {
+                //Up the tower, and after Rakugaki straight on into Realm 1
+                string nextFloor = KanaCourse.NextId(plan.stage.id);
+                if (nextFloor != null) onNext = () => GameFlow.PlayStage(nextFloor);
+                else onNext = () =>
+                {
+                    SaveSystem.Data.beginnerTower = false;
+                    SaveSystem.Save();
+                    GameFlow.OpenMenu(MenuScreen.Tower);
+                };
+            }
+            else if (next != null) onNext = () => PlayStage(next);
             string heading = plan.stage.title + (difficulty == Difficulty.Normal ? " cleared!" : " cleared on " + DifficultyText.Name(difficulty) + "!");
+            ClearBoard();
             victory.Show(heading, stars, StatsLine(), WordSeals(), StartStage, onNext, BackToTower, ReviewAction());
+        }
+
+        //After the kana check: everything below the first missed row counts as done, and the next fight starts there
+        private void ShowPlacement()
+        {
+            int start = KanaCourse.PlacementFloor(trialAnswers);
+            KanaCourse.ApplyPlacement(SaveSystem.Data, SaveSystem.Progress, start);
+            SaveSystem.Data.beginnerTower = true;
+            SaveSystem.Save();
+            int right = trialAnswers.FindAll(a => a.Value).Count;
+            CourseFloor first = KanaCourse.Course[Mathf.Clamp(start - 1, 0, KanaCourse.Course.Length - 1)];
+            string heading = start > 12 ? "You can read hiragana!" : start == 1 ? "Let's start from the first sounds" : "Start on Floor " + start;
+            string detail = right + "/" + trialAnswers.Count + " read right  ·  next up: " + first.title;
+            ClearBoard();
+            victory.Show(heading, new bool[0], detail, new List<string>(), StartStage, () => GameFlow.PlayStage(first.Id), BackToTower, null, "Start Floor " + first.floor);
+        }
+
+        //The last question stays readable through the result dim otherwise, so wipe the board first
+        private void ClearBoard()
+        {
+            answerTiles.Clear();
+            questionCard.Clear();
         }
 
         private void ShowDefeat()
         {
             string detail = "Wave " + (session.WaveIndex + 1) + "/" + session.WaveCount + "  ·  " + session.CurrentEnemy.displayName + " won this time\n" + StatsLine();
+            ClearBoard();
             defeat.Show("Out of HP", detail, StartStage, BackToTower, ReadScroll, ReviewAction());
         }
 
@@ -358,7 +486,7 @@ namespace JLPTQuest
         private void OnSettingsChanged()
         {
             if (session == null) return;
-            session.Calm = GameSettings.CalmMode;
+            session.Calm = GameSettings.CalmMode || Guided;
             questionCard.SetCalm(session.Calm);
             hintBar.Refresh(session);
         }
@@ -399,7 +527,8 @@ namespace JLPTQuest
         private void ReadScroll()
         {
             Time.timeScale = 1f;
-            GameFlow.OpenScroll(plan.stage.id, lastMissedGrammar);
+            if (Beginner) BackToTower();
+            else GameFlow.OpenScroll(plan.stage.id, lastMissedGrammar);
         }
 
         private void BackToTower()

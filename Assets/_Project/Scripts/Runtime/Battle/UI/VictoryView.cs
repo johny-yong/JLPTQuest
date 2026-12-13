@@ -40,12 +40,18 @@ namespace JLPTQuest
                 onNext?.Invoke();
             });
             reviewButton = TeachCardView.CreateReviewButton(towerButton);
+            nextLabel = nextButton.GetComponentInChildren<TMP_Text>();
+            if (nextLabel != null) nextText = nextLabel.text;
             towerButton.onClick.AddListener(() => onTower?.Invoke());
         }
 
-        //onNext null hides the Next button, there's no floor after this one
-        public void Show(string heading, bool[] earned, string stats, IList<string> wordSeals, Action onAgain, Action onNext, Action onTower, Action onReview = null)
+        private TMP_Text nextLabel;
+        private string nextText;
+
+        //onNext null hides the Next button, there's no floor after this one. nextCaption swaps its words for one screen (the kana check's "Start Floor 5")
+        public void Show(string heading, bool[] earned, string stats, IList<string> wordSeals, Action onAgain, Action onNext, Action onTower, Action onReview = null, string nextCaption = null)
         {
+            if (nextLabel != null) nextLabel.text = nextCaption ?? nextText;
             this.onAgain = onAgain;
             this.onNext = onNext;
             this.onTower = onTower;
@@ -71,6 +77,9 @@ namespace JLPTQuest
             seals.Markup = wordSeals.Count == 0 ? string.Empty : "Word Seals:  " + string.Join("  ", wordSeals);
             nextButton.gameObject.SetActive(onNext != null);
             SetVisible(true);
+            PressSquash.AddTo(transform);
+            PanelStreak.In((RectTransform)transform, Vector2.down);
+            Motion.Stagger(transform, 0.2f, 0.06f);
         }
 
         public void Hide()

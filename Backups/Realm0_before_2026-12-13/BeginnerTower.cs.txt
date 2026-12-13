@@ -1,0 +1,81 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace JLPTQuest
+{
+    public static class BeginnerTower
+    {
+        static readonly string[] Names = { "Stolen sounds", "Echo gate", "Lost names", "Broken sentence", "Keeper of words" };
+        static readonly string[] Enemies = { "nora-kana", "sumi-dama", "kuchi-he", "dokodemo", "jikan-dorobo" };
+        public static List<StageData> Floors()
+        {
+            var floors = new List<StageData>();
+            for (int i = 0; i < Names.Length; i++)
+                floors.Add(new StageData { id = "R0-F" + (i + 1), floor = i + 1, realm = 0,
+                    title = Names[i], lessons = { 0 }, waves = { Enemies[i] } });
+            return floors;
+        }
+
+        public static StagePlan Build(ContentDatabase db, StageData stage, out string problem)
+        {
+            problem = null;
+            var original = db.GetEnemy(stage.waves[0]);
+            var words = db.words.Where(w => w.dojoOrder > 0).OrderBy(w => w.dojoOrder).ToList();
+            if (original == null || words.Count < 5)
+            {
+                problem = "Missing beginner enemy or foundation words.";
+                return null;
+            }
+            var plan = new StagePlan { stage = stage };
+            var enemy = JsonUtility.FromJson<EnemyData>(JsonUtility.ToJson(original));
+            enemy.hits = stage.floor == 5 ? 7 : 5;
+            enemy.attackCd = stage.floor < 3 ? 4 : 3;
+            enemy.attack = 10;
+            enemy.skill = EnemySkill.None;
+            enemy.wordSeal = null;
+            plan.waves.Add(enemy);
+
+            void Add(string key, string prompt, string cue, string answer, string wrong, string rule)
+            {
+                var q = new QuestionData { id = stage.id + "/" + key, prompt = prompt, instruction = cue,
+                    rule = rule, english = rule, format = QuestionFormat.Strike, wordClass = WordClass.Expression };
+                q.practiceCue = cue;
+                q.slots.Add(new AnswerSlot { accepted = { answer }, wrong = { wrong } });
+                plan.questions.Add(q);
+            }
+
+            if (stage.floor <= 2)
+            {
+                var vowels = KanaChart.Sections[0].entries.Take(5).ToArray();
+                int start = stage.floor == 1 ? 0 : 3;
+                for (int i = start; i < (start == 0 ? 3 : 5); i++)
+                {
+                    var v = vowels[i];
+                    Add("kana-" + v.kana, v.kana, "Strike with the matching sound", v.romaji,
+                        vowels[(i + 1) % 5].romaji, v.kana + " sounds like " + v.romaji + ".");
+                }
+            }
+            else if (stage.floor == 3)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    var w = words[i];
+                    Add(w.audioKey, w.word, "Recover the meaning", w.meaning, words[(i + 1) % 3].meaning,
+                        w.romaji + " means “" + w.meaning + "”.");
+                }
+            }
+            else
+            {
+                Add(words[3].audioKey, "わたし ＿ 学生 です。", "Mark the topic", "は", "です", "は (wa) marks the topic, わたし.");
+                Add(words[4].audioKey, "わたし は 先生 ＿。", "Finish politely", "です", "は", "です (desu) ends this sentence politely.");
+                if (stage.floor == 5)
+                {
+                    Add("first", "わたし は ＿ です。", "I am a student", words[1].word, words[2].word, "学生 (gakusei) means student.");
+                    Add("second", "わたし は ＿ です。", "I am a teacher", words[2].word, words[1].word, "先生 (sensei) means teacher.");
+                }
+            }
+            return plan;
+        }
+    }
+}

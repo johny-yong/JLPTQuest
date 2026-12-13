@@ -36,6 +36,9 @@ MonoBehaviour:
     tags:
     - kosoado
     sheetRow: 32
+    wordIds:
+    - W02-02
+    - W00-03
   - id: L02-002
     lesson: 2
     wordClass: 1
@@ -57,6 +60,8 @@ MonoBehaviour:
     tags:
     - kosoado
     sheetRow: 33
+    wordIds:
+    - W00-03
   - id: L02-003
     lesson: 2
     wordClass: 1
@@ -78,6 +83,10 @@ MonoBehaviour:
     tags:
     - kosoado
     sheetRow: 34
+    wordIds:
+    - W02-01
+    - W00-01
+    - W00-03
   - id: L02-004
     lesson: 2
     wordClass: 0
@@ -99,6 +108,10 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 35
+    wordIds:
+    - W02-01
+    - W00-01
+    - W00-03
   - id: L02-005
     lesson: 2
     wordClass: 0
@@ -121,6 +134,10 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 36
+    wordIds:
+    - W02-01
+    - W02-11
+    - W00-03
   - id: L02-006
     lesson: 2
     wordClass: 0
@@ -143,6 +160,9 @@ MonoBehaviour:
     - no
     - question-word
     sheetRow: 37
+    wordIds:
+    - W02-06
+    - W00-03
   - id: L02-007
     lesson: 2
     wordClass: 1
@@ -165,6 +185,9 @@ MonoBehaviour:
     tags:
     - question-word
     sheetRow: 38
+    wordIds:
+    - W02-07
+    - W00-03
   - id: L02-008
     lesson: 2
     wordClass: 1
@@ -190,6 +213,10 @@ MonoBehaviour:
     - question-word
     - no
     sheetRow: 39
+    wordIds:
+    - W02-03
+    - W02-09
+    - W00-03
   - id: L02-009
     lesson: 2
     wordClass: 4
@@ -211,6 +238,9 @@ MonoBehaviour:
     tags:
     - sou
     sheetRow: 40
+    wordIds:
+    - W02-10
+    - W00-03
   - id: L02-010
     lesson: 2
     wordClass: 4
@@ -232,6 +262,9 @@ MonoBehaviour:
     tags:
     - choice-question
     sheetRow: 41
+    wordIds:
+    - W02-10
+    - W00-03
   - id: L02-011
     lesson: 2
     wordClass: 0
@@ -254,6 +287,8 @@ MonoBehaviour:
     - ka
     - choice-question
     sheetRow: 42
+    wordIds:
+    - W00-03
   - id: L02-012
     lesson: 2
     wordClass: 1
@@ -275,6 +310,9 @@ MonoBehaviour:
     tags:
     - kosoado
     sheetRow: 43
+    wordIds:
+    - W01-08
+    - W00-03
   - id: L02-013
     lesson: 2
     wordClass: 0
@@ -297,6 +335,9 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 44
+    wordIds:
+    - W02-01
+    - W00-03
   - id: L02-014
     lesson: 2
     wordClass: 1
@@ -323,6 +364,10 @@ MonoBehaviour:
     - kosoado
     - no
     sheetRow: 45
+    wordIds:
+    - W02-01
+    - W00-01
+    - W00-03
   - id: L02-015
     lesson: 2
     wordClass: 0
@@ -350,6 +395,10 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 46
+    wordIds:
+    - W02-01
+    - W02-08
+    - W00-03
   - id: L02-016
     lesson: 2
     wordClass: 4
@@ -372,6 +421,8 @@ MonoBehaviour:
     - sou
     - copula
     sheetRow: 47
+    wordIds:
+    - W00-03
   - id: L02-017
     lesson: 2
     wordClass: 4
@@ -391,6 +442,9 @@ MonoBehaviour:
     tags:
     - ka
     sheetRow: 48
+    wordIds:
+    - W02-01
+    - W00-03
   - id: L02-018
     lesson: 2
     wordClass: 1
@@ -407,6 +461,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 49
+    wordIds:
+    - W00-03
   - id: L02-019
     lesson: 2
     wordClass: 1
@@ -423,6 +479,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 50
+    wordIds:
+    - W00-03
   - id: L02-020
     lesson: 2
     wordClass: 1
@@ -439,6 +497,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 51
+    wordIds:
+    - W00-03
   - id: L02-021
     lesson: 2
     wordClass: 1
@@ -455,6 +515,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 52
+    wordIds:
+    - W00-03
   - id: L02-022
     lesson: 2
     wordClass: 1
@@ -471,6 +533,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 53
+    wordIds:
+    - W00-03
   - id: L02-023
     lesson: 2
     wordClass: 4
@@ -488,6 +552,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 54
+    wordIds: []
   - id: L02-024
     lesson: 2
     wordClass: 4
@@ -504,6 +569,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 55
+    wordIds: []
   - id: L02-025
     lesson: 2
     wordClass: 4
@@ -522,6 +588,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 56
+    wordIds: []
   - id: L02-026
     lesson: 2
     wordClass: 4
@@ -544,6 +611,8 @@ MonoBehaviour:
     tags:
     - kosoado
     sheetRow: 57
+    wordIds:
+    - W00-03
   - id: L02-027
     lesson: 2
     wordClass: 4
@@ -567,6 +636,8 @@ MonoBehaviour:
     - sou
     - yes-no
     sheetRow: 58
+    wordIds:
+    - W00-03
   - id: L02-028
     lesson: 2
     wordClass: 4
@@ -590,6 +661,9 @@ MonoBehaviour:
     - no
     - question-word
     sheetRow: 59
+    wordIds:
+    - W02-08
+    - W00-03
   - id: L02-029
     lesson: 2
     wordClass: 4
@@ -611,6 +685,8 @@ MonoBehaviour:
     tags:
     - choice-question
     sheetRow: 60
+    wordIds:
+    - W00-03
   - id: L02-030
     lesson: 2
     wordClass: 4
@@ -633,3 +709,6 @@ MonoBehaviour:
     - no
     - question-word
     sheetRow: 61
+    wordIds:
+    - W02-03
+    - W00-03

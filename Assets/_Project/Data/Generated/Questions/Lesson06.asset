@@ -35,6 +35,9 @@ MonoBehaviour:
     tags:
     - wo
     sheetRow: 152
+    wordIds:
+    - W06-01
+    - W06-08
   - id: L06-002
     lesson: 6
     wordClass: 0
@@ -57,6 +60,10 @@ MonoBehaviour:
     tags:
     - wo
     sheetRow: 153
+    wordIds:
+    - W02-04
+    - W04-07
+    - W06-03
   - id: L06-003
     lesson: 6
     wordClass: 0
@@ -79,6 +86,10 @@ MonoBehaviour:
     tags:
     - de-place
     sheetRow: 154
+    wordIds:
+    - W02-04
+    - W03-12
+    - W06-04
   - id: L06-004
     lesson: 6
     wordClass: 0
@@ -100,6 +111,9 @@ MonoBehaviour:
     tags:
     - de-place
     sheetRow: 155
+    wordIds:
+    - W04-04
+    - W06-11
   - id: L06-005
     lesson: 6
     wordClass: 0
@@ -122,6 +136,7 @@ MonoBehaviour:
     tags:
     - wo
     sheetRow: 156
+    wordIds: []
   - id: L06-006
     lesson: 6
     wordClass: 0
@@ -144,6 +159,9 @@ MonoBehaviour:
     tags:
     - ni-person
     sheetRow: 157
+    wordIds:
+    - W05-07
+    - W06-07
   - id: L06-007
     lesson: 6
     wordClass: 1
@@ -167,6 +185,9 @@ MonoBehaviour:
     tags:
     - question-word
     sheetRow: 158
+    wordIds:
+    - W04-10
+    - W05-01
   - id: L06-008
     lesson: 6
     wordClass: 2
@@ -189,6 +210,8 @@ MonoBehaviour:
     tags:
     - invite
     sheetRow: 159
+    wordIds:
+    - W06-12
   - id: L06-009
     lesson: 6
     wordClass: 2
@@ -210,6 +233,8 @@ MonoBehaviour:
     tags:
     - invite
     sheetRow: 160
+    wordIds:
+    - W00-03
   - id: L06-010
     lesson: 6
     wordClass: 1
@@ -231,6 +256,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 161
+    wordIds:
+    - W06-06
   - id: L06-011
     lesson: 6
     wordClass: 1
@@ -252,6 +279,9 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 162
+    wordIds:
+    - W04-08
+    - W06-02
   - id: L06-012
     lesson: 6
     wordClass: 2
@@ -274,6 +304,7 @@ MonoBehaviour:
     - vocab
     - verb
     sheetRow: 163
+    wordIds: []
   - id: L06-013
     lesson: 6
     wordClass: 4
@@ -296,6 +327,10 @@ MonoBehaviour:
     tags:
     - ka
     sheetRow: 164
+    wordIds:
+    - W01-10
+    - W05-03
+    - W00-03
   - id: L06-014
     lesson: 6
     wordClass: 0
@@ -322,6 +357,8 @@ MonoBehaviour:
     - de-place
     - wo
     sheetRow: 165
+    wordIds:
+    - W03-12
   - id: L06-015
     lesson: 6
     wordClass: 0
@@ -349,6 +386,9 @@ MonoBehaviour:
     - de-place
     - wo
     sheetRow: 166
+    wordIds:
+    - W06-01
+    - W00-01
   - id: L06-016
     lesson: 6
     wordClass: 2
@@ -376,6 +416,9 @@ MonoBehaviour:
     - wo
     - invite
     sheetRow: 167
+    wordIds:
+    - W04-10
+    - W06-12
   - id: L06-017
     lesson: 6
     wordClass: 2
@@ -396,6 +439,8 @@ MonoBehaviour:
     - invite
     - verb-form
     sheetRow: 168
+    wordIds:
+    - W06-02
   - id: L06-018
     lesson: 6
     wordClass: 2
@@ -416,6 +461,8 @@ MonoBehaviour:
     - invite
     - verb-form
     sheetRow: 169
+    wordIds:
+    - W06-03
   - id: L06-019
     lesson: 6
     wordClass: 2
@@ -436,6 +483,7 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 170
+    wordIds: []
   - id: L06-020
     lesson: 6
     wordClass: 2
@@ -455,6 +503,8 @@ MonoBehaviour:
     tags:
     - verb-form
     sheetRow: 171
+    wordIds:
+    - W06-04
   - id: L06-021
     lesson: 6
     wordClass: 1
@@ -472,6 +522,8 @@ MonoBehaviour:
     - vocab
     - food
     sheetRow: 172
+    wordIds:
+    - W06-01
   - id: L06-022
     lesson: 6
     wordClass: 1
@@ -489,6 +541,8 @@ MonoBehaviour:
     - vocab
     - food
     sheetRow: 173
+    wordIds:
+    - W06-02
   - id: L06-023
     lesson: 6
     wordClass: 1
@@ -506,6 +560,8 @@ MonoBehaviour:
     - vocab
     - food
     sheetRow: 174
+    wordIds:
+    - W06-01
   - id: L06-024
     lesson: 6
     wordClass: 1
@@ -523,6 +579,8 @@ MonoBehaviour:
     - vocab
     - katakana
     sheetRow: 175
+    wordIds:
+    - W06-02
   - id: L06-025
     lesson: 6
     wordClass: 1
@@ -539,6 +597,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 176
+    wordIds:
+    - W06-05
   - id: L06-026
     lesson: 6
     wordClass: 4
@@ -558,6 +618,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 177
+    wordIds: []
   - id: L06-027
     lesson: 6
     wordClass: 4
@@ -578,6 +639,7 @@ MonoBehaviour:
     - word-order
     - invite
     sheetRow: 178
+    wordIds: []
   - id: L06-028
     lesson: 6
     wordClass: 4
@@ -599,6 +661,8 @@ MonoBehaviour:
     tags:
     - wo
     sheetRow: 179
+    wordIds:
+    - W06-01
   - id: L06-029
     lesson: 6
     wordClass: 4
@@ -621,6 +685,8 @@ MonoBehaviour:
     tags:
     - de-place
     sheetRow: 180
+    wordIds:
+    - W06-10
   - id: L06-030
     lesson: 6
     wordClass: 4
@@ -645,3 +711,5 @@ MonoBehaviour:
     tags:
     - invite
     sheetRow: 181
+    wordIds:
+    - W06-12

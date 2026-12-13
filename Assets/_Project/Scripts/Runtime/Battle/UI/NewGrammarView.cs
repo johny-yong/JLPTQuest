@@ -41,6 +41,9 @@ namespace JLPTQuest
                 example.Markup = PromptDisplay.WithAnswer(exampleQuestion.prompt, exampleQuestion.slots[0].MainAnswer) + "\n" + english;
             }
             SetVisible(true);
+            Transform card = transform.childCount > 0 ? transform.GetChild(0) : transform;
+            PanelStreak.In((RectTransform)card, Vector2.down);
+            Motion.PopIn(gotItButton.transform, 0.4f);
         }
 
         public void Hide()

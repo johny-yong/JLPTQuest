@@ -28,6 +28,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: kuchi-he
     faceEyes: "\u4EE4\u4EE4"
     faceNose: "\u3082"
     faceMouth: "\u3078"
@@ -41,6 +42,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: nora-kana
     faceEyes: "\u306C\u3081"
     faceNose: "\u308D"
     faceMouth: "\u30FC"
@@ -54,6 +56,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: sumi-dama
     faceEyes: "\u25CB\u25CB"
     faceNose: "\u30CB"
     faceMouth: "\u30EF"
@@ -67,6 +70,7 @@ MonoBehaviour:
     attack: 25
     attackCd: 3
     skill: 3
+    spriteKey: dokodemo
     faceEyes: "\u3069\u3069"
     faceNose: "\u3053"
     faceMouth: "\u3067"
@@ -80,6 +84,7 @@ MonoBehaviour:
     attack: 25
     attackCd: 3
     skill: 1
+    spriteKey: kara-made
     faceEyes: "\u304B\u3089"
     faceNose: "\u307E"
     faceMouth: "\u3067"
@@ -93,6 +98,7 @@ MonoBehaviour:
     attack: 30
     attackCd: 3
     skill: 2
+    spriteKey: jikan-dorobo
     faceEyes: "\u6642\u6642"
     faceNose: "\u5206"
     faceMouth: "\u79D2"
@@ -106,6 +112,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: kore-kore
     faceEyes: "\u3053\u3053"
     faceNose: "\u308C"
     faceMouth: "\u30FC"
@@ -119,6 +126,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: are-sore
     faceEyes: "\u305D\u305D"
     faceNose: "\u3042"
     faceMouth: "\u308C"
@@ -132,6 +140,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: ikura-gani
     faceEyes: "\u3044\u3044"
     faceNose: "\u304F"
     faceMouth: "\u3089"
@@ -145,6 +154,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: nanji-mushi
     faceEyes: "\u306A\u306A"
     faceNose: "\u3093"
     faceMouth: "\u3058"
@@ -158,6 +168,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 4
     skill: 0
+    spriteKey: nemu-nemu
     faceEyes: "\u30FC\u30FC"
     faceNose: "\u3080"
     faceMouth: "\u306D"
@@ -171,6 +182,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: ikanai-bo
     faceEyes: "\u884C\u884C"
     faceNose: "\u304B"
     faceMouth: "\u3093"
@@ -184,6 +196,7 @@ MonoBehaviour:
     attack: 20
     attackCd: 3
     skill: 0
+    spriteKey: paku-paku
     faceEyes: "\u3071\u3071"
     faceNose: "\u304F"
     faceMouth: "\u53E3"
@@ -197,6 +210,7 @@ MonoBehaviour:
     attack: 25
     attackCd: 3
     skill: 4
+    spriteKey: dare-kamen
     faceEyes: "\uFF1F\uFF1F"
     faceNose: "\u3060"
     faceMouth: "\u308C"
@@ -210,6 +224,7 @@ MonoBehaviour:
     attack: 25
     attackCd: 4
     skill: 5
+    spriteKey: nijuu-kuchi
     faceEyes: "\u4E8C\u4E8C"
     faceNose: "\u53E3"
     faceMouth: "\u53E3\u53E3"
@@ -567,431 +582,899 @@ MonoBehaviour:
     word: "{\u5B66\u751F|\u304C\u304F\u305B\u3044}"
     meaning: student
     category: occupation
+    reading: "\u304C\u304F\u305B\u3044"
+    romaji: gakusei
+    audioKey: W01-01
+    example: "\u308F\u305F\u3057\u306F\u5B66\u751F\u3067\u3059\u3002"
+    exampleEnglish: I am a student.
+    dojoOrder: 2
     sheetRow: 2
   - id: W01-02
     lesson: 1
     word: "{\u5148\u751F|\u305B\u3093\u305B\u3044}"
     meaning: teacher
     category: occupation
+    reading: "\u305B\u3093\u305B\u3044"
+    romaji: sensei
+    audioKey: W01-02
+    example: "\u308F\u305F\u3057\u306F\u5148\u751F\u3067\u3059\u3002"
+    exampleEnglish: I am a teacher.
+    dojoOrder: 3
     sheetRow: 3
   - id: W01-03
     lesson: 1
     word: "{\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}"
     meaning: company employee
     category: occupation
+    reading: "\u304B\u3044\u3057\u3083\u3044\u3093"
+    romaji: kaishain
+    audioKey: W01-03
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 4
   - id: W01-04
     lesson: 1
     word: "{\u533B\u8005|\u3044\u3057\u3083}"
     meaning: doctor
     category: occupation
+    reading: "\u3044\u3057\u3083"
+    romaji: isha
+    audioKey: W01-04
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 5
   - id: W01-05
     lesson: 1
     word: "{\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}"
     meaning: bank employee
     category: occupation
+    reading: "\u304E\u3093\u3053\u3046\u3044\u3093"
+    romaji: ginkouin
+    audioKey: W01-05
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 6
   - id: W01-06
     lesson: 1
     word: "\u30A8\u30F3\u30B8\u30CB\u30A2"
     meaning: engineer
     category: occupation
+    reading: "\u30A8\u30F3\u30B8\u30CB\u30A2"
+    romaji: enjinia
+    audioKey: W01-06
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 7
   - id: W01-07
     lesson: 1
     word: "{\u5927\u5B66|\u3060\u3044\u304C\u304F}"
     meaning: university
     category: 
+    reading: "\u3060\u3044\u304C\u304F"
+    romaji: daigaku
+    audioKey: W01-07
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 8
   - id: W01-08
     lesson: 1
     word: "{\u4EBA|\u3072\u3068}"
     meaning: person
     category: 
+    reading: "\u3072\u3068"
+    romaji: hito
+    audioKey: W01-08
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 9
   - id: W01-09
     lesson: 1
     word: "{\u540D\u524D|\u306A\u307E\u3048}"
     meaning: name
     category: 
+    reading: "\u306A\u307E\u3048"
+    romaji: namae
+    audioKey: W01-09
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 10
   - id: W01-10
     lesson: 1
     word: "{\u56FD|\u304F\u306B}"
     meaning: country
     category: 
+    reading: "\u304F\u306B"
+    romaji: kuni
+    audioKey: W01-10
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 11
   - id: W01-11
     lesson: 1
     word: "\u301C{\u6B73|\u3055\u3044}"
     meaning: ... years old
     category: 
+    reading: "\u3055\u3044"
+    romaji: sai
+    audioKey: W01-11
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 12
   - id: W01-12
     lesson: 1
     word: "\u306F\u3044 / \u3044\u3044\u3048"
     meaning: yes / no
     category: 
+    reading: "\u306F\u3044 / \u3044\u3044\u3048"
+    romaji: hai / iie
+    audioKey: W01-12
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 13
   - id: W02-01
     lesson: 2
     word: "{\u672C|\u307B\u3093}"
     meaning: book
     category: 
+    reading: "\u307B\u3093"
+    romaji: hon
+    audioKey: W02-01
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 14
   - id: W02-02
     lesson: 2
     word: "{\u8F9E\u66F8|\u3058\u3057\u3087}"
     meaning: dictionary
     category: 
+    reading: "\u3058\u3057\u3087"
+    romaji: jisho
+    audioKey: W02-02
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 15
   - id: W02-03
     lesson: 2
     word: "{\u96D1\u8A8C|\u3056\u3063\u3057}"
     meaning: magazine
     category: 
+    reading: "\u3056\u3063\u3057"
+    romaji: zasshi
+    audioKey: W02-03
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 16
   - id: W02-04
     lesson: 2
     word: "{\u65B0\u805E|\u3057\u3093\u3076\u3093}"
     meaning: newspaper
     category: 
+    reading: "\u3057\u3093\u3076\u3093"
+    romaji: shinbun
+    audioKey: W02-04
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 17
   - id: W02-05
     lesson: 2
     word: "{\u5098|\u304B\u3055}"
     meaning: umbrella
     category: 
+    reading: "\u304B\u3055"
+    romaji: kasa
+    audioKey: W02-05
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 18
   - id: W02-06
     lesson: 2
     word: "\u304B\u304E"
     meaning: key
     category: 
+    reading: "\u304B\u304E"
+    romaji: kagi
+    audioKey: W02-06
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 19
   - id: W02-07
     lesson: 2
     word: "{\u6642\u8A08|\u3068\u3051\u3044}"
     meaning: watch, clock
     category: 
+    reading: "\u3068\u3051\u3044"
+    romaji: tokei
+    audioKey: W02-07
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 20
   - id: W02-08
     lesson: 2
     word: "\u304F\u308B\u307E"
     meaning: car
     category: 
+    reading: "\u304F\u308B\u307E"
+    romaji: kuruma
+    audioKey: W02-08
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 21
   - id: W02-09
     lesson: 2
     word: "\u30AB\u30E1\u30E9"
     meaning: camera
     category: 
+    reading: "\u30AB\u30E1\u30E9"
+    romaji: kamera
+    audioKey: W02-09
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 22
   - id: W02-10
     lesson: 2
     word: "\u30DC\u30FC\u30EB\u30DA\u30F3"
     meaning: ballpoint pen
     category: 
+    reading: "\u30DC\u30FC\u30EB\u30DA\u30F3"
+    romaji: boorupen
+    audioKey: W02-10
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 23
   - id: W02-11
     lesson: 2
     word: "\u30B3\u30F3\u30D4\u30E5\u30FC\u30BF\u30FC"
     meaning: computer
     category: 
+    reading: "\u30B3\u30F3\u30D4\u30E5\u30FC\u30BF\u30FC"
+    romaji: konpyuutaa
+    audioKey: W02-11
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 24
   - id: W02-12
     lesson: 2
     word: "\u3061\u304C\u3044\u307E\u3059"
     meaning: that's wrong
     category: 
+    reading: "\u3061\u304C\u3044\u307E\u3059"
+    romaji: chigaimasu
+    audioKey: W02-12
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 25
   - id: W03-01
     lesson: 3
     word: "{\u98DF\u5802|\u3057\u3087\u304F\u3069\u3046}"
     meaning: cafeteria
     category: 
+    reading: "\u3057\u3087\u304F\u3069\u3046"
+    romaji: shokudou
+    audioKey: W03-01
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 26
   - id: W03-02
     lesson: 3
     word: "{\u6559\u5BA4|\u304D\u3087\u3046\u3057\u3064}"
     meaning: classroom
     category: 
+    reading: "\u304D\u3087\u3046\u3057\u3064"
+    romaji: kyoushitsu
+    audioKey: W03-02
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 27
   - id: W03-03
     lesson: 3
     word: "\u30C8\u30A4\u30EC"
     meaning: toilet
     category: 
+    reading: "\u30C8\u30A4\u30EC"
+    romaji: toire
+    audioKey: W03-03
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 28
   - id: W03-04
     lesson: 3
     word: "{\u4E8B\u52D9\u6240|\u3058\u3080\u3057\u3087}"
     meaning: office
     category: 
+    reading: "\u3058\u3080\u3057\u3087"
+    romaji: jimusho
+    audioKey: W03-04
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 29
   - id: W03-05
     lesson: 3
     word: "{\u4F1A\u8B70\u5BA4|\u304B\u3044\u304E\u3057\u3064}"
     meaning: meeting room
     category: 
+    reading: "\u304B\u3044\u304E\u3057\u3064"
+    romaji: kaigishitsu
+    audioKey: W03-05
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 30
   - id: W03-06
     lesson: 3
     word: "\u3046\u3051\u3064\u3051"
     meaning: reception desk
     category: 
+    reading: "\u3046\u3051\u3064\u3051"
+    romaji: uketsuke
+    audioKey: W03-06
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 31
   - id: W03-07
     lesson: 3
     word: "{\u58F2|\u3046}\u308A{\u5834|\u3070}"
     meaning: department (in a shop)
     category: 
+    reading: "\u3046\u308A\u3070"
+    romaji: uriba
+    audioKey: W03-07
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 32
   - id: W03-08
     lesson: 3
     word: "\u301C{\u968E|\u304B\u3044}"
     meaning: ... floor
     category: 
+    reading: "\u304B\u3044"
+    romaji: kai
+    audioKey: W03-08
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 33
   - id: W03-09
     lesson: 3
     word: "{\u5186|\u3048\u3093}"
     meaning: yen
     category: 
+    reading: "\u3048\u3093"
+    romaji: en
+    audioKey: W03-09
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 34
   - id: W03-10
     lesson: 3
     word: "{\u9774|\u304F\u3064}"
     meaning: shoes
     category: 
+    reading: "\u304F\u3064"
+    romaji: kutsu
+    audioKey: W03-10
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 35
   - id: W03-11
     lesson: 3
     word: "\u30EF\u30A4\u30F3"
     meaning: wine
     category: 
+    reading: "\u30EF\u30A4\u30F3"
+    romaji: wain
+    audioKey: W03-11
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 36
   - id: W03-12
     lesson: 3
     word: "{\u99C5|\u3048\u304D}"
     meaning: station
     category: 
+    reading: "\u3048\u304D"
+    romaji: eki
+    audioKey: W03-12
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 37
   - id: W04-01
     lesson: 4
     word: "{\u8D77|\u304A}\u304D\u307E\u3059"
     meaning: get up
     category: 
+    reading: "\u304A\u304D\u307E\u3059"
+    romaji: okimasu
+    audioKey: W04-01
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 38
   - id: W04-02
     lesson: 4
     word: "{\u5BDD|\u306D}\u307E\u3059"
     meaning: go to bed
     category: 
+    reading: "\u306D\u307E\u3059"
+    romaji: nemasu
+    audioKey: W04-02
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 39
   - id: W04-03
     lesson: 4
     word: "{\u50CD|\u306F\u305F\u3089}\u304D\u307E\u3059"
     meaning: work
     category: 
+    reading: "\u306F\u305F\u3089\u304D\u307E\u3059"
+    romaji: hatarakimasu
+    audioKey: W04-03
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 40
   - id: W04-04
     lesson: 4
     word: "{\u52C9\u5F37|\u3079\u3093\u304D\u3087\u3046}\u3057\u307E\u3059"
     meaning: study
     category: 
+    reading: "\u3079\u3093\u304D\u3087\u3046\u3057\u307E\u3059"
+    romaji: benkyou shimasu
+    audioKey: W04-04
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 41
   - id: W04-05
     lesson: 4
     word: "{\u4F11|\u3084\u3059}\u307F"
     meaning: day off, break
     category: 
+    reading: "\u3084\u3059\u307F"
+    romaji: yasumi
+    audioKey: W04-05
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 42
   - id: W04-06
     lesson: 4
     word: "{\u4ECA|\u3044\u307E}"
     meaning: now
     category: 
+    reading: "\u3044\u307E"
+    romaji: ima
+    audioKey: W04-06
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 43
   - id: W04-07
     lesson: 4
     word: "{\u6BCE\u671D|\u307E\u3044\u3042\u3055}"
     meaning: every morning
     category: 
+    reading: "\u307E\u3044\u3042\u3055"
+    romaji: maiasa
+    audioKey: W04-07
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 44
   - id: W04-08
     lesson: 4
     word: "{\u6BCE\u6669|\u307E\u3044\u3070\u3093}"
     meaning: every night
     category: 
+    reading: "\u307E\u3044\u3070\u3093"
+    romaji: maiban
+    audioKey: W04-08
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 45
   - id: W04-09
     lesson: 4
     word: "\u304D\u306E\u3046"
     meaning: yesterday
     category: 
+    reading: "\u304D\u306E\u3046"
+    romaji: kinou
+    audioKey: W04-09
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 46
   - id: W04-10
     lesson: 4
     word: "\u3042\u3057\u305F"
     meaning: tomorrow
     category: 
+    reading: "\u3042\u3057\u305F"
+    romaji: ashita
+    audioKey: W04-10
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 47
   - id: W04-11
     lesson: 4
     word: "{\u5348\u524D|\u3054\u305C\u3093} / {\u5348\u5F8C|\u3054\u3054}"
     meaning: a.m. / p.m.
     category: 
+    reading: "\u3054\u305C\u3093 / \u3054\u3054"
+    romaji: gozen / gogo
+    audioKey: W04-11
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 48
   - id: W04-12
     lesson: 4
     word: "{\u9280\u884C|\u304E\u3093\u3053\u3046}"
     meaning: bank
     category: 
+    reading: "\u304E\u3093\u3053\u3046"
+    romaji: ginkou
+    audioKey: W04-12
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 49
   - id: W05-01
     lesson: 5
     word: "{\u884C|\u3044}\u304D\u307E\u3059"
     meaning: go
     category: 
+    reading: "\u3044\u304D\u307E\u3059"
+    romaji: ikimasu
+    audioKey: W05-01
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 50
   - id: W05-02
     lesson: 5
     word: "{\u6765|\u304D}\u307E\u3059"
     meaning: come
     category: 
+    reading: "\u304D\u307E\u3059"
+    romaji: kimasu
+    audioKey: W05-02
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 51
   - id: W05-03
     lesson: 5
     word: "{\u5E30|\u304B\u3048}\u308A\u307E\u3059"
     meaning: go home, go back
     category: 
+    reading: "\u304B\u3048\u308A\u307E\u3059"
+    romaji: kaerimasu
+    audioKey: W05-03
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 52
   - id: W05-04
     lesson: 5
     word: "{\u96FB\u8ECA|\u3067\u3093\u3057\u3083}"
     meaning: train
     category: 
+    reading: "\u3067\u3093\u3057\u3083"
+    romaji: densha
+    audioKey: W05-04
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 53
   - id: W05-05
     lesson: 5
     word: "{\u81EA\u8EE2\u8ECA|\u3058\u3066\u3093\u3057\u3083}"
     meaning: bicycle
     category: 
+    reading: "\u3058\u3066\u3093\u3057\u3083"
+    romaji: jitensha
+    audioKey: W05-05
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 54
   - id: W05-06
     lesson: 5
     word: "\u30D0\u30B9"
     meaning: bus
     category: 
+    reading: "\u30D0\u30B9"
+    romaji: basu
+    audioKey: W05-06
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 55
   - id: W05-07
     lesson: 5
     word: "{\u53CB\u9054|\u3068\u3082\u3060\u3061}"
     meaning: friend
     category: 
+    reading: "\u3068\u3082\u3060\u3061"
+    romaji: tomodachi
+    audioKey: W05-07
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 56
   - id: W05-08
     lesson: 5
     word: "{\u5BB6\u65CF|\u304B\u305E\u304F}"
     meaning: family
     category: 
+    reading: "\u304B\u305E\u304F"
+    romaji: kazoku
+    audioKey: W05-08
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 57
   - id: W05-09
     lesson: 5
     word: "{\u4E00\u4EBA|\u3072\u3068\u308A}\u3067"
     meaning: alone
     category: 
+    reading: "\u3072\u3068\u308A\u3067"
+    romaji: hitori de
+    audioKey: W05-09
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 58
   - id: W05-10
     lesson: 5
     word: "{\u6B69|\u3042\u308B}\u3044\u3066"
     meaning: on foot
     category: 
+    reading: "\u3042\u308B\u3044\u3066"
+    romaji: aruite
+    audioKey: W05-10
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 59
   - id: W05-11
     lesson: 5
     word: "{\u53BB\u5E74|\u304D\u3087\u306D\u3093}"
     meaning: last year
     category: 
+    reading: "\u304D\u3087\u306D\u3093"
+    romaji: kyonen
+    audioKey: W05-11
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 60
   - id: W05-12
     lesson: 5
     word: "{\u8A95\u751F\u65E5|\u305F\u3093\u3058\u3087\u3046\u3073}"
     meaning: birthday
     category: 
+    reading: "\u305F\u3093\u3058\u3087\u3046\u3073"
+    romaji: tanjoubi
+    audioKey: W05-12
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 61
   - id: W06-01
     lesson: 6
     word: "{\u98DF|\u305F}\u3079\u307E\u3059"
     meaning: eat
     category: 
+    reading: "\u305F\u3079\u307E\u3059"
+    romaji: tabemasu
+    audioKey: W06-01
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 62
   - id: W06-02
     lesson: 6
     word: "{\u98F2|\u306E}\u307F\u307E\u3059"
     meaning: drink
     category: 
+    reading: "\u306E\u307F\u307E\u3059"
+    romaji: nomimasu
+    audioKey: W06-02
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 63
   - id: W06-03
     lesson: 6
     word: "{\u8AAD|\u3088}\u307F\u307E\u3059"
     meaning: read
     category: 
+    reading: "\u3088\u307F\u307E\u3059"
+    romaji: yomimasu
+    audioKey: W06-03
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 64
   - id: W06-04
     lesson: 6
     word: "{\u8CB7|\u304B}\u3044\u307E\u3059"
     meaning: buy
     category: 
+    reading: "\u304B\u3044\u307E\u3059"
+    romaji: kaimasu
+    audioKey: W06-04
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 65
   - id: W06-05
     lesson: 6
     word: "{\u66F8|\u304B}\u304D\u307E\u3059"
     meaning: write
     category: 
+    reading: "\u304B\u304D\u307E\u3059"
+    romaji: kakimasu
+    audioKey: W06-05
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 66
   - id: W06-06
     lesson: 6
     word: "{\u64AE|\u3068}\u308A\u307E\u3059"
     meaning: take (a photo)
     category: 
+    reading: "\u3068\u308A\u307E\u3059"
+    romaji: torimasu
+    audioKey: W06-06
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 67
   - id: W06-07
     lesson: 6
     word: "{\u4F1A|\u3042}\u3044\u307E\u3059"
     meaning: meet
     category: 
+    reading: "\u3042\u3044\u307E\u3059"
+    romaji: aimasu
+    audioKey: W06-07
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 68
   - id: W06-08
     lesson: 6
     word: "\u30D1\u30F3"
     meaning: bread
     category: 
+    reading: "\u30D1\u30F3"
+    romaji: pan
+    audioKey: W06-08
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 69
   - id: W06-09
     lesson: 6
     word: "\u304A{\u8336|\u3061\u3083}"
     meaning: tea
     category: 
+    reading: "\u304A\u3061\u3083"
+    romaji: ocha
+    audioKey: W06-09
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 70
   - id: W06-10
     lesson: 6
     word: "{\u5199\u771F|\u3057\u3083\u3057\u3093}"
     meaning: photo
     category: 
+    reading: "\u3057\u3083\u3057\u3093"
+    romaji: shashin
+    audioKey: W06-10
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 71
   - id: W06-11
     lesson: 6
     word: "{\u56F3\u66F8\u9928|\u3068\u3057\u3087\u304B\u3093}"
     meaning: library
     category: 
+    reading: "\u3068\u3057\u3087\u304B\u3093"
+    romaji: toshokan
+    audioKey: W06-11
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 72
   - id: W06-12
     lesson: 6
     word: "\u3044\u3063\u3057\u3087\u306B"
     meaning: together
     category: 
+    reading: "\u3044\u3063\u3057\u3087\u306B"
+    romaji: issho ni
+    audioKey: W06-12
+    example: 
+    exampleEnglish: 
+    dojoOrder: 0
     sheetRow: 73
-  lastImport: 2026-12-12 18:53
+  - id: W00-01
+    lesson: 0
+    word: "\u308F\u305F\u3057"
+    meaning: I
+    category: foundation
+    reading: "\u308F\u305F\u3057"
+    romaji: watashi
+    audioKey: W00-01
+    example: "\u308F\u305F\u3057\u306F\u5B66\u751F\u3067\u3059\u3002"
+    exampleEnglish: I am a student.
+    dojoOrder: 1
+    sheetRow: 74
+  - id: W00-02
+    lesson: 0
+    word: "\u306F"
+    meaning: topic marker
+    category: foundation
+    reading: "\u308F"
+    romaji: wa
+    audioKey: W00-02
+    example: "\u308F\u305F\u3057\u306F\u5B66\u751F\u3067\u3059\u3002"
+    exampleEnglish: I am a student.
+    dojoOrder: 4
+    sheetRow: 75
+  - id: W00-03
+    lesson: 0
+    word: "\u3067\u3059"
+    meaning: polite ending
+    category: foundation
+    reading: "\u3067\u3059"
+    romaji: desu
+    audioKey: W00-03
+    example: "\u308F\u305F\u3057\u306F\u5B66\u751F\u3067\u3059\u3002"
+    exampleEnglish: I am a student.
+    dojoOrder: 5
+    sheetRow: 76
+  lastImport: 2026-12-13 10:34

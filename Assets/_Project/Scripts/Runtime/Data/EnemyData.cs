@@ -14,6 +14,7 @@ namespace JLPTQuest
         public int attack; //HP the player loses on a failed parry
         public int attackCd; //Turns between attacks
         public EnemySkill skill;
+        public string spriteKey;
         public string faceEyes;
         public string faceNose;
         public string faceMouth;

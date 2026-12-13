@@ -14,6 +14,12 @@ namespace JLPTQuest
         public const int CurrentVersion = 4;
 
         public int version = CurrentVersion;
+        public bool beginnerTower; //The tower and Home show Realm 0
+        public bool guided;
+        public string path; //What the player picked on first launch: beginner, some or reader
+        public bool hideRomaji;
+        public int dojoStep;
+        public List<StudyItem> study = new List<StudyItem>();
         public bool introSeen; //Meet Ryū and How battles work only show on the very first launch
         public List<StageRecord> stages = new List<StageRecord>();
         public List<string> seals = new List<string>(); //Word Seals found, in the order they were found
@@ -34,6 +40,15 @@ namespace JLPTQuest
         public bool needsReview;
         public long dueUtcTicks;
         public string lastQuestionId;
+    }
+
+    [Serializable]
+    public class StudyItem
+    {
+        public string id;
+        public int level, lookups;
+        public bool saved;
+        public bool met; //Its discovery card has been shown
     }
 
     [Serializable]

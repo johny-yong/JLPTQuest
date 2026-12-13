@@ -83,6 +83,17 @@ namespace JLPTQuest.EditorTools
                     return;
                 }
 
+                for (int i = 0; i < settings.tabs.Count; i++)
+                {
+                    var tab = settings.tabs[i];
+                    string required = tab.kind == ContentKind.Words ? "dojoOrder" :
+                        tab.kind == ContentKind.Questions ? "wordIds" : tab.kind == ContentKind.Enemies ? "spriteKey" : null;
+                    if (required != null && !results[i].Split('\n')[0].Contains(required))
+                    {
+                        Finish(false, tab.name + " is missing " + required + ". Update the online columns before syncing.");
+                        return;
+                    }
+                }
                 WriteRawFiles();
                 Finish(true, null);
             }

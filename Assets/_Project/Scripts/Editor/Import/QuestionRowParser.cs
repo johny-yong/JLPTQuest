@@ -29,6 +29,7 @@ namespace JLPTQuest.EditorTools
                 rule = row.Get("rule"),
                 english = System.Text.RegularExpressions.Regex.Replace(row.Get("english"), @"\{([a-z][a-z0-9_]*)\}", "@$1"),
                 grammar = row.Get("grammar"),
+                wordIds = ContentText.SplitOutsideBraces(row.Get("wordIds"), ContentText.OrSeparator),
                 tags = ContentText.SplitOutsideBraces(row.Get("tags"), ContentText.OrSeparator)
             };
 

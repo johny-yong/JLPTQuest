@@ -46,6 +46,8 @@ namespace JLPTQuest
             });
         }
 
+        protected override Vector2 Entrance => Vector2.down;
+
         //grammarId opens it on that point's card, for Read the scroll after a defeat
         public void Show(StageData stage, bool startAfter, string grammarId = null)
         {

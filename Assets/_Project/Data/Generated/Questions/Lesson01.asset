@@ -35,6 +35,10 @@ MonoBehaviour:
     tags:
     - wa
     sheetRow: 2
+    wordIds:
+    - W01-01
+    - W00-01
+    - W00-03
   - id: L01-002
     lesson: 1
     wordClass: 0
@@ -56,6 +60,9 @@ MonoBehaviour:
     tags:
     - wa
     sheetRow: 3
+    wordIds:
+    - W01-03
+    - W00-03
   - id: L01-003
     lesson: 1
     wordClass: 0
@@ -78,6 +85,10 @@ MonoBehaviour:
     tags:
     - mo
     sheetRow: 4
+    wordIds:
+    - W01-01
+    - W00-01
+    - W00-03
   - id: L01-004
     lesson: 1
     wordClass: 0
@@ -100,6 +111,11 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 5
+    wordIds:
+    - W01-01
+    - W01-07
+    - W00-01
+    - W00-03
   - id: L01-005
     lesson: 1
     wordClass: 0
@@ -121,6 +137,8 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 6
+    wordIds:
+    - W00-03
   - id: L01-006
     lesson: 1
     wordClass: 0
@@ -142,6 +160,9 @@ MonoBehaviour:
     tags:
     - ka
     sheetRow: 7
+    wordIds:
+    - W01-01
+    - W00-03
   - id: L01-007
     lesson: 1
     wordClass: 4
@@ -164,6 +185,9 @@ MonoBehaviour:
     tags:
     - copula
     sheetRow: 8
+    wordIds:
+    - W01-04
+    - W00-01
   - id: L01-008
     lesson: 1
     wordClass: 0
@@ -185,6 +209,9 @@ MonoBehaviour:
     tags:
     - wa
     sheetRow: 9
+    wordIds:
+    - W01-08
+    - W00-03
   - id: L01-009
     lesson: 1
     wordClass: 1
@@ -207,6 +234,9 @@ MonoBehaviour:
     tags:
     - question-word
     sheetRow: 10
+    wordIds:
+    - W01-08
+    - W00-03
   - id: L01-010
     lesson: 1
     wordClass: 1
@@ -231,6 +261,8 @@ MonoBehaviour:
     - question-word
     - age
     sheetRow: 11
+    wordIds:
+    - W00-03
   - id: L01-011
     lesson: 1
     wordClass: 0
@@ -252,6 +284,8 @@ MonoBehaviour:
     tags:
     - kara
     sheetRow: 12
+    wordIds:
+    - W00-01
   - id: L01-012
     lesson: 1
     wordClass: 0
@@ -274,6 +308,9 @@ MonoBehaviour:
     tags:
     - mo
     sheetRow: 13
+    wordIds:
+    - W01-06
+    - W00-03
   - id: L01-013
     lesson: 1
     wordClass: 0
@@ -296,6 +333,9 @@ MonoBehaviour:
     tags:
     - no
     sheetRow: 14
+    wordIds:
+    - W01-05
+    - W00-03
   - id: L01-014
     lesson: 1
     wordClass: 0
@@ -324,6 +364,11 @@ MonoBehaviour:
     - wa
     - no
     sheetRow: 15
+    wordIds:
+    - W01-01
+    - W01-07
+    - W00-01
+    - W00-03
   - id: L01-015
     lesson: 1
     wordClass: 0
@@ -350,6 +395,9 @@ MonoBehaviour:
     - wa
     - ka
     sheetRow: 16
+    wordIds:
+    - W01-02
+    - W00-03
   - id: L01-016
     lesson: 1
     wordClass: 4
@@ -371,6 +419,9 @@ MonoBehaviour:
     tags:
     - copula
     sheetRow: 17
+    wordIds:
+    - W01-01
+    - W00-03
   - id: L01-017
     lesson: 1
     wordClass: 4
@@ -391,6 +442,9 @@ MonoBehaviour:
     - copula
     - ka
     sheetRow: 18
+    wordIds:
+    - W01-02
+    - W00-03
   - id: L01-018
     lesson: 1
     wordClass: 1
@@ -407,6 +461,9 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 19
+    wordIds:
+    - W00-01
+    - W00-03
   - id: L01-019
     lesson: 1
     wordClass: 1
@@ -423,6 +480,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 20
+    wordIds:
+    - W00-03
   - id: L01-020
     lesson: 1
     wordClass: 1
@@ -440,6 +499,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 21
+    wordIds:
+    - W00-03
   - id: L01-021
     lesson: 1
     wordClass: 1
@@ -457,6 +518,9 @@ MonoBehaviour:
     - vocab
     - country
     sheetRow: 22
+    wordIds:
+    - W00-01
+    - W00-03
   - id: L01-022
     lesson: 1
     wordClass: 1
@@ -473,6 +537,8 @@ MonoBehaviour:
     tags:
     - vocab
     sheetRow: 23
+    wordIds:
+    - W00-03
   - id: L01-023
     lesson: 1
     wordClass: 4
@@ -490,6 +556,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 24
+    wordIds: []
   - id: L01-024
     lesson: 1
     wordClass: 4
@@ -506,6 +573,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 25
+    wordIds: []
   - id: L01-025
     lesson: 1
     wordClass: 4
@@ -524,6 +592,7 @@ MonoBehaviour:
     tags:
     - word-order
     sheetRow: 26
+    wordIds: []
   - id: L01-026
     lesson: 1
     wordClass: 4
@@ -546,6 +615,7 @@ MonoBehaviour:
     tags:
     - self-intro
     sheetRow: 27
+    wordIds: []
   - id: L01-027
     lesson: 1
     wordClass: 4
@@ -567,6 +637,9 @@ MonoBehaviour:
     tags:
     - yes-no
     sheetRow: 28
+    wordIds:
+    - W01-01
+    - W00-03
   - id: L01-028
     lesson: 1
     wordClass: 4
@@ -588,6 +661,8 @@ MonoBehaviour:
     tags:
     - age
     sheetRow: 29
+    wordIds:
+    - W00-03
   - id: L01-029
     lesson: 1
     wordClass: 4
@@ -603,12 +678,15 @@ MonoBehaviour:
       - "26{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
       - "\u30EA\u30FC\u3055\u3093\u3067\u3059\u3002"
       - "\u30B1\u30F3\u3055\u3093\u3067\u3059\u3002"
-    rule: "\u3060\u308C asks who the person is. Give their name."
+    rule: "\u3060\u308C asks who, so answer with a name. Don't start with \u306F\u3044."
     english: Who is that person? ...It's Mr Tanaka.
     grammar: G01-who
     tags:
     - question-word
     sheetRow: 30
+    wordIds:
+    - W01-08
+    - W00-03
   - id: L01-030
     lesson: 1
     wordClass: 4
@@ -632,6 +710,9 @@ MonoBehaviour:
     - mo
     - yes-no
     sheetRow: 31
+    wordIds:
+    - W01-06
+    - W00-03
   - id: L01-B01
     lesson: 1
     wordClass: 0
@@ -654,6 +735,9 @@ MonoBehaviour:
     tags:
     - boss-only
     sheetRow: 183
+    wordIds:
+    - W01-04
+    - W00-03
   - id: L01-T01-W01-01
     lesson: 1
     wordClass: 0
@@ -676,6 +760,10 @@ MonoBehaviour:
     tags:
     - template
     sheetRow: 182
+    wordIds:
+    - W00-01
+    - W00-03
+    - W01-01
   - id: L01-T01-W01-02
     lesson: 1
     wordClass: 0
@@ -698,6 +786,10 @@ MonoBehaviour:
     tags:
     - template
     sheetRow: 182
+    wordIds:
+    - W00-01
+    - W00-03
+    - W01-02
   - id: L01-T01-W01-03
     lesson: 1
     wordClass: 0
@@ -721,6 +813,10 @@ MonoBehaviour:
     tags:
     - template
     sheetRow: 182
+    wordIds:
+    - W00-01
+    - W00-03
+    - W01-03
   - id: L01-T01-W01-04
     lesson: 1
     wordClass: 0
@@ -743,6 +839,10 @@ MonoBehaviour:
     tags:
     - template
     sheetRow: 182
+    wordIds:
+    - W00-01
+    - W00-03
+    - W01-04
   - id: L01-T01-W01-05
     lesson: 1
     wordClass: 0
@@ -766,6 +866,10 @@ MonoBehaviour:
     tags:
     - template
     sheetRow: 182
+    wordIds:
+    - W00-01
+    - W00-03
+    - W01-05
   - id: L01-T01-W01-06
     lesson: 1
     wordClass: 0
@@ -788,3 +892,7 @@ MonoBehaviour:
     tags:
     - template
     sheetRow: 182
+    wordIds:
+    - W00-01
+    - W00-03
+    - W01-06
