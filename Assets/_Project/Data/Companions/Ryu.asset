@@ -277,15 +277,15 @@ MonoBehaviour:
   - {fileID: -1315404272, guid: 05470301c90e15a4d95aefe3468703e1, type: 3}
   attackContactFrames: {x: 15, y: 7, z: 9}
   animationSpeeds:
-    homeIdle: 18
-    homeTalk: 12
-    companionPageIdle: 12
-    battleIdle: 16
-    attack: 36
-    block: 24
-    hurt: 24
-    cheer: 24
-  blendIdleFrames: 0
+    homeIdle: 20
+    homeTalk: 20
+    companionPageIdle: 24
+    battleIdle: 24
+    attack: 60
+    block: 48
+    hurt: 48
+    cheer: 48
+  blendIdleFrames: 1
   everydayConversation:
   - I washed my brush this morning. Somehow the ink still found my sleeve.
   - See that bridge? The planks sound different when it rains.
