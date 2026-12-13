@@ -9,13 +9,15 @@ namespace JLPTQuest
     /*
         Screen changes with motion blur. The frame on screen right now gets captured, laid over everything,
         then the new screen is swapped in underneath while the old one streaks off in a blur and fades.
-        Scene loads do the same with the capture held over the load, so there's never a hard cut.
+        Scene loads instead pass under a brush of ink, with no full-screen snapshot or blur.
         Lives on its own overlay canvas that survives scene loads, and swallows taps while it plays.
     */
     public class ScreenTransition : MonoBehaviour
     {
         public const float SwapSeconds = 0.38f;
-        public const float LoadSeconds = 0.5f;
+        public const float LoadSeconds = 1.38f;
+        private const float LoadHold = 0.46f;
+        private SceneInk ink;
 
         private static ScreenTransition instance;
         private RawImage overlay;
@@ -73,8 +75,13 @@ namespace JLPTQuest
         public static void LoadScene(string scene, Vector2 direction)
         {
             ScreenTransition t = Get();
-            if (t.busy) { SceneManager.LoadScene(scene); return; }
-            t.StartCoroutine(t.LoadRoutine(scene, direction));
+            if (t.busy)
+            {
+                if (t.ink != null && t.ink.enabled) return;
+                t.StopAllCoroutines();
+                t.overlay.enabled = false;
+            }
+            t.StartCoroutine(t.InkRoutine(scene, direction, LoadSeconds));
         }
 
         private void Begin(float limit)
@@ -89,6 +96,7 @@ namespace JLPTQuest
         {
             if (!busy || Time.realtimeSinceStartup - busySince < busyLimit) return;
             StopAllCoroutines();
+            if (ink != null) ink.enabled = false;
             overlay.enabled = false;
             busy = false;
         }
@@ -104,16 +112,51 @@ namespace JLPTQuest
             busy = false;
         }
 
-        private IEnumerator LoadRoutine(string scene, Vector2 direction)
+        private IEnumerator InkRoutine(string scene, Vector2 direction, float seconds)
         {
-            Begin(20f); //A cold scene load can take a while on a phone
-            yield return Capture();
-            AsyncOperation load = SceneManager.LoadSceneAsync(scene);
-            while (load != null && !load.isDone) yield return null;
-            yield return null;
-            yield return null; //Let the new scene lay itself out before it's revealed
-            yield return StreakOut(direction, LoadSeconds);
-            busy = false;
+            Begin(20f);
+            if (ink == null)
+            {
+                var go = new GameObject("Scene ink", typeof(RectTransform), typeof(CanvasRenderer), typeof(SceneInk));
+                ink = go.GetComponent<SceneInk>();
+                var rect = ink.rectTransform;
+                rect.SetParent(canvasRect, false);
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
+            ink.enabled = true;
+            try
+            {
+                const float hold = LoadHold;
+                float travel = seconds - hold;
+                yield return Sweep(true, direction, travel * .45f);
+                // Scene loading counts toward the time the painting is fully visible.
+                float revealAt = Time.realtimeSinceStartup + hold;
+                var load = SceneManager.LoadSceneAsync(scene);
+                if (load != null) yield return load;
+                yield return null;
+                while (Time.realtimeSinceStartup < revealAt) yield return null;
+                yield return Sweep(false, -direction, travel * .55f);
+            }
+            finally
+            {
+                if (ink != null) ink.enabled = false;
+                busy = false;
+            }
+        }
+
+        private IEnumerator Sweep(bool cover, Vector2 direction, float seconds)
+        {
+            float t = 0f;
+            while (t < 1f)
+            {
+                // Ignore the loading hitch and keep running when leaving a paused battle.
+                t = Mathf.Min(1f, t + Mathf.Min(Time.unscaledDeltaTime, .04f) / seconds);
+                float amount = Mathf.Lerp(t, Mathf.SmoothStep(0f, 1f, t), .55f);
+                ink.Paint(cover ? amount : 1f - amount, direction);
+                yield return null;
+            }
         }
 
         private IEnumerator Capture()

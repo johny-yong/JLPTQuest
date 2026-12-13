@@ -76,13 +76,13 @@ namespace JLPTQuest
         private void SetCue(bool withTranslation)
         {
             string cue = PromptDisplay.Cue(round.question.instruction);
-            if (round.isHeart) cue = "Heart turn · Answer correctly to recover HP" + (cue.Length > 0 ? "\n" + cue : "");
+            if (round.isHeart) cue = "Heart turn · Get it right to heal" + (cue.Length > 0 ? "\n" + cue : "");
             string english = withTranslation ? round.question.english : string.Empty;
             if (!string.IsNullOrWhiteSpace(english))
                 cue = "<i><color=" + InkColors.ToTag(InkColors.Ink) + ">" + english + "</color></i>" + (cue.Length > 0 ? "\n" + cue : string.Empty);
 
             if (dictionary != null && dictionary.enabled && !withTranslation && !round.isHeart)
-                cue += (cue.Length > 0 ? "   ·   " : "") + "Tap sentence for words";
+                cue += (cue.Length > 0 ? "   ·   " : "") + "Tap the sentence for meanings";
             instruction.text = cue;
             instruction.gameObject.SetActive(cue.Length > 0);
         }

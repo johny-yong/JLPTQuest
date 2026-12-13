@@ -406,7 +406,7 @@ namespace JLPTQuest
             answerTiles.Clear();
             feedback.Play(BattleCue.Parry);
             float duration = Mathf.Clamp(config.parryIntroSeconds, 0f, 0.65f);
-            waveBanner.Play("Enemy attack!", "Pick the reply that blocks it", duration);
+            waveBanner.Play("Enemy attack!", "Answer correctly to counter", duration);
             yield return new WaitForSeconds(duration);
             session.NextRound();
         }
@@ -445,8 +445,8 @@ namespace JLPTQuest
             SaveSystem.Save();
             int right = trialAnswers.FindAll(a => a.Value).Count;
             CourseFloor first = KanaCourse.Course[Mathf.Clamp(start - 1, 0, KanaCourse.Course.Length - 1)];
-            string heading = start > 12 ? "You can read hiragana!" : start == 1 ? "Let's start from the first sounds" : "Start on Floor " + start;
-            string detail = right + "/" + trialAnswers.Count + " read right  ·  next up: " + first.title;
+            string heading = start > 12 ? "You can read hiragana!" : start == 1 ? "Let’s start with the vowels" : "Start on Floor " + start;
+            string detail = right + "/" + trialAnswers.Count + " correct  ·  Next up, " + first.title;
             ClearBoard();
             victory.Show(heading, new bool[0], detail, new List<string>(), StartStage, () => GameFlow.PlayStage(first.Id), BackToTower, null, "Start Floor " + first.floor);
         }
@@ -460,7 +460,7 @@ namespace JLPTQuest
 
         private void ShowDefeat()
         {
-            string detail = "Wave " + (session.WaveIndex + 1) + "/" + session.WaveCount + "  ·  " + session.CurrentEnemy.displayName + " won this time\n" + StatsLine();
+            string detail = "Wave " + (session.WaveIndex + 1) + "/" + session.WaveCount + "  ·  " + session.CurrentEnemy.displayName + " won\n" + StatsLine();
             ClearBoard();
             defeat.Show("Out of HP", detail, StartStage, BackToTower, ReadScroll, ReviewAction());
         }

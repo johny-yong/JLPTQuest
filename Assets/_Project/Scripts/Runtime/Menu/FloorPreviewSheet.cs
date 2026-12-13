@@ -108,7 +108,7 @@ namespace JLPTQuest
             DifficultyRules level = config.rules.For(picked);
             string note = level.choices + " choices per blank";
             if (level.extraSeconds > 0f) note += "  ·  +" + level.extraSeconds + " s on the clock";
-            if (!Router.Progress.IsCleared(stage.id)) note += "  ·  clear it once to open Hard";
+            if (!Router.Progress.IsCleared(stage.id)) note += "  ·  clear to unlock Hard";
             difficultyNote.text = note;
 
             StageRecord record = Router.Progress.Record(stage.id, picked);

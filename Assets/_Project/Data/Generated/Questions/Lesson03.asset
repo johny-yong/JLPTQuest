@@ -20,7 +20,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u308F\u305F\u3057\u306E {\u5148\u751F|\u305B\u3093\u305B\u3044}\uFF3F
       \u3069\u3053\u3067\u3059\u304B\u3002"
-    instruction: Ask where your teacher is. Mark the teacher as the topic.
+    instruction: Ask where your teacher is.
     slots:
     - accepted:
       - "\u306F"
@@ -81,8 +81,8 @@ MonoBehaviour:
       - "\u3069\u308C"
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
-    rule: "\u3069\u3053 asks where, or what place."
-    english: Where is this? ...It's the cafeteria.
+    rule: "\u3069\u3053 means \u201Cwhere\u201D."
+    english: "\u201CWhere are we?\u201D \u201CIn the cafeteria.\u201D"
     grammar: G03-doko
     tags:
     - question-word
@@ -108,7 +108,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u3078"
     rule: "\u3069\u3053\u306E asks where something is from."
-    english: Where is this wine from? ...It's Italian wine.
+    english: "\u201CWhere\u2019s this wine from?\u201D \u201CItaly.\u201D"
     grammar: G03-no
     tags:
     - no
@@ -158,7 +158,7 @@ MonoBehaviour:
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u3044\u304F\u3089 asks how much something costs."
-    english: How much is this tie? ...3,500 yen.
+    english: "\u201CHow much is this tie?\u201D \u201C3,500 yen.\u201D"
     grammar: G03-ikura
     tags:
     - question-word
@@ -184,7 +184,7 @@ MonoBehaviour:
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u3069\u3053 asks where. \u3069\u3061\u3089 is the polite version."
-    english: Where is the shoe section? ...In the basement.
+    english: "\u201CWhere is the shoe section?\u201D \u201CIn the basement.\u201D"
     grammar: G03-doko
     tags:
     - question-word
@@ -237,7 +237,7 @@ MonoBehaviour:
       - "\u306A\u3093\u3055\u3044"
     rule: "\u304A\u56FD\u306F\u3069\u3061\u3089\u3067\u3059\u304B is the polite way
       to ask where someone is from."
-    english: Where are you from? ...Thailand.
+    english: "\u201CWhere are you from?\u201D \u201CThailand.\u201D"
     grammar: G03-doko
     tags:
     - question-word
@@ -263,8 +263,8 @@ MonoBehaviour:
       - "\u306A\u3093"
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
-    rule: "\u306A\u3093\u304C\u3044 asks which floor. Note the reading: \u306A\u3093\u304C\u3044."
-    english: Which floor is the bag section on? ...The 5th floor.
+    rule: "\u306A\u3093\u304C\u3044 means \u201Cwhich floor?\u201D"
+    english: "\u201CWhich floor sells bags?\u201D \u201CThe fifth floor.\u201D"
     grammar: G03-count
     tags:
     - question-word
@@ -368,8 +368,7 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
       - "\u3067"
-    rule: "Both sentences use \u306F: this place is the cafeteria, the classroom
-      is over there."
+    rule: "Use \u306F to mark each topic, \u3053\u3053 and \u6559\u5BA4."
     english: This is the cafeteria. The classroom is over there.
     grammar: G03-koko
     tags:
@@ -401,7 +400,7 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
     rule: "\u3069\u3053\u306E asks where it's from, and the answer uses \u306E too."
-    english: Where is this computer from? ...It's a Japanese computer.
+    english: "\u201CWhere\u2019s this computer from?\u201D \u201CJapan.\u201D"
     grammar: G03-no
     tags:
     - no
@@ -433,7 +432,7 @@ MonoBehaviour:
       - "\u3069\u308C"
     rule: "\u3069\u3053 asks where. \u3042\u305D\u3053 is over there, far from both
       of you."
-    english: Where is the elevator? ...Over there.
+    english: "\u201CWhere is the elevator?\u201D \u201COver there.\u201D"
     grammar: G03-doko
     tags:
     - kosoado
@@ -648,9 +647,8 @@ MonoBehaviour:
       - "\u3042\u308C\u306F \u30C8\u30A4\u30EC\u3067\u3059\u304B\u3002"
       - "\u3053\u3053\u3067\u3059\u3002"
       - "\u305D\u3053\u3067\u3059\u3002"
-    rule: "\u3069\u3053 asks where, so answer with a place word. Don't start with
-      \u306F\u3044."
-    english: Where is the toilet? ...Over there.
+    rule: "\u3069\u3053 asks \u201Cwhere?\u201D Give a place."
+    english: "\u201CWhere is the toilet?\u201D \u201COver there.\u201D"
     grammar: G03-doko
     tags:
     - place
@@ -674,7 +672,7 @@ MonoBehaviour:
       - "500{\u5186|\u3048\u3093}\u3067\u3059\u3002"
       - "50,000{\u5186|\u3048\u3093}\u3067\u3059\u3002"
     rule: "\u3044\u304F\u3089 asks the price, so answer with an amount of yen."
-    english: How much is this bag? ...5,000 yen.
+    english: "\u201CHow much is this bag?\u201D \u201C5,000 yen.\u201D"
     grammar: G03-ikura
     tags:
     - price
@@ -697,7 +695,7 @@ MonoBehaviour:
       - "{\u65E5\u672C|\u306B\u307B\u3093}\u3067\u3059\u3002"
       - "\u30A2\u30E1\u30EA\u30AB\u3067\u3059\u3002"
     rule: Answer with the name of your country.
-    english: Where are you from? ...Thailand.
+    english: "\u201CWhere are you from?\u201D \u201CThailand.\u201D"
     grammar: G03-doko
     tags:
     - polite
@@ -720,9 +718,8 @@ MonoBehaviour:
       - "{\u98DF\u5802|\u3057\u3087\u304F\u3069\u3046}\u306F \u3069\u3053\u3067\u3059\u304B\u3002"
       - "\u3044\u3044\u3048\u3001\u3053\u3053\u306F {\u6559\u5BA4|\u304D\u3087\u3046\u3057\u3064}\u3067\u3059\u3002"
       - "\u3044\u3044\u3048\u3001\u3053\u3053\u306F \u30C8\u30A4\u30EC\u3067\u3059\u3002"
-    rule: "\u306F\u3044 agrees. \u3044\u3044\u3048 disagrees and then says what it
-      really is."
-    english: Is this the cafeteria? ...Yes, it is.
+    rule: "Agree with \u306F\u3044 or give a correction after \u3044\u3044\u3048."
+    english: "\u201CIs this the cafeteria?\u201D \u201CYes, it is.\u201D"
     grammar: G03-koko
     tags:
     - yes-no

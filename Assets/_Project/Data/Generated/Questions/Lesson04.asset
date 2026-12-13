@@ -19,7 +19,7 @@ MonoBehaviour:
     wordClass: 0
     format: 0
     prompt: "\u308F\u305F\u3057\u306F 6{\u6642|\u3058}\uFF3F {\u8D77|\u304A}\u304D\u307E\u3059\u3002"
-    instruction: Give the exact waking time.
+    instruction: Say when you wake up.
     slots:
     - accepted:
       - "\u306B"
@@ -105,7 +105,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u3078"
     rule: "\u3068 joins nouns: Saturday and Sunday."
-    english: The days off are Saturday and Sunday.
+    english: "We\u2019re off on Saturdays and Sundays."
     grammar: G04-to
     tags:
     - to-and
@@ -154,7 +154,7 @@ MonoBehaviour:
       - "\u306F\u3061\u3058"
       - "\u3058\u3085\u3046\u3058"
     rule: "9\u6642 is read \u304F\u3058."
-    english: The meeting is from 9 o'clock.
+    english: The meeting starts at nine.
     grammar: G04-time
     tags:
     - time
@@ -293,7 +293,7 @@ MonoBehaviour:
     format: 0
     prompt: "{\u6BCE\u6669|\u307E\u3044\u3070\u3093} 12{\u6642|\u3058}\u307E\u3067
       {\u52C9\u5F37|\u3079\u3093\u304D\u3087\u3046}\u3057\u307E\u3059\u3002\u2026\u305F\u3044\u3078\u3093\u3067\u3059\uFF3F\u3002"
-    instruction: Show that you agree it sounds hard.
+    instruction: Agree that it sounds hard.
     slots:
     - accepted:
       - "\u306D"
@@ -304,7 +304,8 @@ MonoBehaviour:
       - "\u3078"
       - "\u3067"
     rule: "\u306D at the end shares a feeling and invites agreement."
-    english: I study until 12 every night. ...That's tough, isn't it.
+    english: "\u201CI study until midnight every night.\u201D \u201CThat\u2019s tough,
+      isn\u2019t it?\u201D"
     grammar: G04-ne
     tags:
     - ne
@@ -667,7 +668,7 @@ MonoBehaviour:
       - "2{\u6642|\u3058}20{\u5206|\u3077\u3093}\u3067\u3059\u3002"
       - "3{\u6642|\u3058}10{\u5206|\u3077\u3093}\u3067\u3059\u3002"
     rule: "\u306A\u3093\u3058 asks the time, so answer with \u301C\u6642\u301C\u5206\u3067\u3059."
-    english: What time is it now? ...It's 2:10.
+    english: "\u201CWhat time is it now?\u201D \u201CIt\u2019s 2:10.\u201D"
     grammar: G04-time
     tags:
     - time
@@ -692,7 +693,7 @@ MonoBehaviour:
       - "9{\u6642|\u3058}\u306B {\u5BDD|\u306D}\u307E\u3059\u3002"
       - "10{\u6642|\u3058}\u306B {\u5BDD|\u306D}\u307E\u3059\u3002"
     rule: "Use \u306B with the time, and keep the same verb form as the question."
-    english: What time do you go to bed every night? ...At 11.
+    english: "\u201CWhat time do you go to bed every night?\u201D \u201CAt 11.\u201D"
     grammar: G04-ni
     tags:
     - ni-time
@@ -716,7 +717,7 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001\u304D\u306E\u3046\u306F {\u4F11|\u3084\u3059}\u307F\u307E\u3057\u305F\u3002"
       - "\u304D\u3087\u3046 {\u52C9\u5F37|\u3079\u3093\u304D\u3087\u3046}\u3057\u307E\u3059\u3002"
     rule: "A past question needs a past answer: \u3057\u307E\u3057\u305F or \u3057\u307E\u305B\u3093\u3067\u3057\u305F."
-    english: Did you study yesterday? ...Yes, I did.
+    english: "\u201CDid you study yesterday?\u201D \u201CYes, I did.\u201D"
     grammar: G04-masu
     tags:
     - verb-form

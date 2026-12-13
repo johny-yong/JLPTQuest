@@ -27,7 +27,7 @@ namespace JLPTQuest
             this.onPicked = onPicked;
             button.interactable = met;
             background.color = met ? InkColors.Lacquer : InkColors.LacquerLow;
-            title.Markup = met ? point.name : "？  Not met yet";
+            title.Markup = met ? point.name : "？  Not seen yet";
             title.GetComponent<TMPro.TMP_Text>().color = met ? InkColors.Moon : InkColors.MoonFaint;
             pattern.gameObject.SetActive(met);
             if (met) pattern.Markup = point.pattern;

@@ -21,6 +21,7 @@ namespace JLPTQuest
         public string line; //Ryū's line
         public string audioKey;
         public bool word;
+        public bool grammar;
     }
 
     /*
@@ -226,7 +227,7 @@ namespace JLPTQuest
                 if (card.kind == Kind.WordBack)
                 {
                     q.prompt = w.meaning;
-                    q.instruction = "Which word means this?";
+                    q.instruction = "Which word matches?";
                     Slot(q, w.written, others.Select(o => o.written));
                 }
                 else
@@ -259,12 +260,12 @@ namespace JLPTQuest
                     break;
                 case Kind.Duel:
                     q.prompt = Big(sound);
-                    q.instruction = "Which one says " + sound + "?";
+                    q.instruction = "Which kana sounds like " + sound + "?";
                     Slot(q, kana, ShapeDecoys(kana, random));
                     break;
                 default:
                     q.prompt = Big(kana);
-                    q.instruction = floor.trial ? "Which sound?" : "Which sound is this?";
+                    q.instruction = floor.trial ? "Which sound?" : "What sound does this make?";
                     Slot(q, sound, SoundDecoys(kana, random).Select(KanaCourse.Romaji));
                     break;
             }
@@ -336,12 +337,12 @@ namespace JLPTQuest
 
         private static readonly (string prompt, string answer, string[] wrong, string rule, string english, string cue)[] Sentences =
         {
-            ("わたし ＿ {学生|がくせい} です。", "は", new[] { "です", "の", "か" }, "は (said wa) marks the topic: as for me…", "I am a student.", "Mark the topic"),
-            ("わたし は {先生|せんせい} ＿。", "です", new[] { "は", "の", "を" }, "です ends the sentence politely: …am a teacher.", "I am a teacher.", "Finish politely"),
-            ("わたし は ＿ です。", "{学生|がくせい}", new[] { "{先生|せんせい}", "{日本|にほん}", "{名前|なまえ}" }, "{学生|がくせい} (gakusei) is student.", "I am a student.", "I am a student."),
-            ("わたし は ＿ です。", "{先生|せんせい}", new[] { "{学生|がくせい}", "ねこ", "いぬ" }, "{先生|せんせい} (sensei) is teacher.", "I am a teacher.", "I am a teacher."),
-            ("＿ は {先生|せんせい} です。", "わたし", new[] { "ねこ", "さくら", "やま" }, "わたし (watashi) is I, me.", "I am a teacher.", "I am a teacher."),
-            ("ねこ ＿ いぬ です か？", "は", new[] { "です", "を", "の" }, "は marks what the question is about.", "Is the cat a dog?", "Mark the topic"),
+            ("わたし ＿ {学生|がくせい} です。", "は", new[] { "です", "の", "か" }, "は (wa) marks わたし as the topic.", "I am a student.", "Mark the topic"),
+            ("わたし は {先生|せんせい} ＿。", "です", new[] { "は", "の", "を" }, "です makes this sentence polite.", "I am a teacher.", "Finish politely"),
+            ("わたし は ＿ です。", "{学生|がくせい}", new[] { "{先生|せんせい}", "{日本|にほん}", "{名前|なまえ}" }, "{学生|がくせい} (gakusei) means “student”.", "I am a student.", "I am a student."),
+            ("わたし は ＿ です。", "{先生|せんせい}", new[] { "{学生|がくせい}", "ねこ", "いぬ" }, "{先生|せんせい} (sensei) means “teacher”.", "I am a teacher.", "I am a teacher."),
+            ("＿ は {先生|せんせい} です。", "わたし", new[] { "ねこ", "さくら", "やま" }, "わたし (watashi) means “I”.", "I am a teacher.", "I am a teacher."),
+            ("あれ ＿ ねこ です か？", "は", new[] { "です", "を", "の" }, "は marks what the question is about.", "Is that a cat?", "Mark the topic"),
         };
 
         private int sentenceIndex;
@@ -359,28 +360,103 @@ namespace JLPTQuest
             return q;
         }
 
+        private static string WordLine(string kana)
+        {
+            switch (kana)
+            {
+                case "あい": return "Two sounds. One big feeling.";
+                case "いえ": return "Mine has a roof just like the tower’s.";
+                case "あお": return "The sky’s that color after the rain.";
+                case "かお": return "I keep getting ink on mine.";
+                case "いけ": return "I spotted a frog by the water.";
+                case "こえ": return "I know that voice!";
+                case "あき": return "My favorite season. Look at those leaves!";
+                case "すし": return "Now I’m hungry.";
+                case "いす": return "Save me a seat?";
+                case "あさ": return "I’m up with the sparrows.";
+                case "かさ": return "Room for two under there?";
+                case "くち": return "Try saying it with a big grin.";
+                case "つくえ": return "Mine’s covered in ink.";
+                case "そと": return "Let’s get some air.";
+                case "たこ": return "Eight arms. Imagine the brushwork!";
+                case "いぬ": return "I hear barking!";
+                case "ねこ": return "That purr gave you away.";
+                case "なつ": return "Too hot for a dragon.";
+                case "おかね": return "I think I dropped a coin.";
+                case "はな": return "I’ll sketch one for you.";
+                case "ひと": return "Just one person? Where’s everyone else?";
+                case "ふね": return "Think we can row across?";
+                case "ほし": return "Make a wish!";
+                case "みみ": return "Hear the same sound twice?";
+                case "あめ": return "There goes my dry sleeve.";
+                case "くも": return "That one looks like a dragon.";
+                case "むし": return "Hey, get off my brush!";
+                case "やま": return "See the peak through the mist?";
+                case "ゆき": return "Catch a flake on your tongue.";
+                case "ほん": return "What are you reading?";
+                case "わたし": return "That’s how I talk about myself.";
+                case "はる": return "Here come the blossoms.";
+                case "さくら": return "My favorite shade of pink.";
+                case "よる": return "Time to light the lanterns.";
+                case "くるま": return "Faster than climbing all those stairs!";
+                case "かぎ": return "Now we just need the lock.";
+                case "かぜ": return "Hold on to your scroll!";
+                case "でんわ": return "Who’s calling?";
+                case "ごはん": return "Did someone say dinner?";
+                case "ぶた": return "That little snout’s hard to draw.";
+                case "えんぴつ": return "I’ll stick with my brush.";
+                case "さんぽ": return "Let’s take the long way.";
+                case "かばん": return "Is there room for my ink?";
+                case "おちゃ": return "I’ll pour you a cup.";
+                case "しゃしん": return "Should I smile?";
+                case "きって": return "This one goes on a letter.";
+                case "がっこう": return "Hear that little pause in the middle?";
+                case "がくせい": return "That’s you today.";
+                case "せんせい": return "I guess that makes me the teacher.";
+                case "にほん": return "Spot the 日? It means sun.";
+                case "なまえ": return "Mine’s Ryū. What’s yours?";
+                default: return "Try reading it aloud.";
+            }
+        }
+
+        private static string SoundLine(string kana)
+        {
+            switch (kana)
+            {
+                case "あ": return "Let’s get that sound back!";
+                case "い": return "See the two strokes?";
+                case "う": return "Look for the little stroke on top.";
+                case "え": return "Follow that long tail.";
+                case "お": return "That’s our last vowel!";
+                case "ん": return "Hum this one with me.";
+                case "を": return "You’ll see this one between words.";
+            }
+            if (kana == "きゃ") return "Two characters, one sound. Try it with me.";
+            return "";
+        }
+
         //What the card says the first time something shows up
         public static Discovery DiscoveryFor(QuestionData q)
         {
             if (q == null || string.IsNullOrEmpty(q.subject)) return null;
             if (q.subject == "grammar-wa")
-                return new Discovery { glyph = "は", sound = "wa", tip = "Written は, said wa. It marks what you're talking about.", line = "This little one holds sentences together.", audioKey = "W00-02" };
+                return new Discovery { grammar = true, glyph = "は", sound = "wa", tip = "Here, は sounds like wa. It marks the topic.", line = "Talking about yourself? Start with わたしは.", audioKey = "W00-02" };
             if (q.subject == "grammar-desu")
-                return new Discovery { glyph = "です", sound = "desu", tip = "Goes at the end. It makes the sentence polite: A は B です is A is B.", line = "Finish with this and you've made a sentence.", audioKey = "W00-03" };
+                return new Discovery { grammar = true, glyph = "です", sound = "desu", tip = "Use です to end this sentence politely.", line = "Try it with 学生. 学生です means “I’m a student.”", audioKey = "W00-03" };
             if (q.subject.StartsWith("word-"))
             {
                 CourseWord w = KanaCourse.Course.SelectMany(f => f.words).FirstOrDefault(x => x.Id == q.subject);
                 if (w == null) return null;
                 bool kanji = w.written.Contains("{");
                 return new Discovery { word = true, glyph = w.written, sound = w.kana + "   ·   " + w.romaji, meaning = w.meaning, audioKey = AudioFor(w),
-                    tip = kanji ? "Kanji carry the meaning, the small kana above tell you how to say it." : "Spelled with kana you already know.",
-                    line = kanji ? "Your first kanji. You can already read the kana above it!" : "Look, you can read a real word now!" };
+                    tip = kanji ? "The small kana above the kanji show how to read them." : "Read it one sound at a time.",
+                    line = WordLine(w.kana) };
             }
             if (q.subject.StartsWith("kana-"))
             {
                 string kana = q.subject.Substring(5);
                 return new Discovery { glyph = kana, sound = KanaCourse.Romaji(kana), tip = KanaCourse.Tip(kana), audioKey = q.subject,
-                    line = "The enemy stole this sound. Learn it and strike back!" };
+                    line = SoundLine(kana) };
             }
             return null;
         }

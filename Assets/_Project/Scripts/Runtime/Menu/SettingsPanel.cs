@@ -73,7 +73,7 @@ namespace JLPTQuest
             if (resetArmedUntil < 0f)
             {
                 resetArmedUntil = Time.unscaledTime + resetConfirmSeconds;
-                resetLabel.text = "Sure? Tap again";
+                resetLabel.text = "Tap again to erase";
                 return;
             }
 

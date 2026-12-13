@@ -29,7 +29,7 @@ namespace JLPTQuest
 
         private MenuScreen current = MenuScreen.Home;
         private MenuScreen beforeSettings = MenuScreen.Home;
-        private bool started; //The first screen arrives under the scene-load streak, every later one gets a swap
+        private bool started; //First layout runs before navigation animations.
 
         public ContentDatabase Database => database;
         public int Realm => SaveSystem.Data.beginnerTower ? 0 : realm;
@@ -66,32 +66,33 @@ namespace JLPTQuest
             tabBar.Picked -= Show;
         }
 
-        /*
-            Screens swap with motion blur: the old one streaks off one way, the new one streaks in from the other,
-            then its buttons pop in one after another. Tabs move sideways in tab order, everything else rises.
-        */
-        public void Show(MenuScreen screen)
+        // Can also be wired directly to a Button's OnClick in the Inspector.
+        public void PlayDialogue(DialogueSequence story)
         {
-            MenuPanel target = Get(screen);
-            if (!started || ScreenTransition.Busy || (screen == current && target.IsOpen))
+            if (!story || current == MenuScreen.Intro || !(intro is IntroScreen view)) return;
+            var previous = current;
+            var settingsReturn = beforeSettings;
+            Show(MenuScreen.Intro);
+            view.Play(story, () =>
             {
-                ShowNow(screen);
-                return;
-            }
-            Vector2 away = Direction(current, screen);
-            ScreenTransition.Swap(() =>
-            {
-                ShowNow(screen);
-                PanelStreak.In((RectTransform)target.transform, -away);
-                Motion.Stagger(target.transform, 0.16f);
-            }, away);
+                Show(previous);
+                beforeSettings = settingsReturn;
+            });
         }
 
-        private static Vector2 Direction(MenuScreen from, MenuScreen to)
+        public void Show(MenuScreen screen)
         {
-            bool tabs = from <= MenuScreen.Settings && to <= MenuScreen.Settings;
-            if (tabs && from != to) return to > from ? Vector2.left : Vector2.right;
-            return Vector2.up;
+            if (started && screen == current && Get(screen).IsOpen)
+            {
+                floorPreview.Close();
+                scroll.Close();
+                return;
+            }
+            bool animate = started && !ScreenTransition.Busy;
+            float side = current < MenuScreen.Settings && screen < MenuScreen.Settings
+                ? (screen > current ? 1f : -1f) : 0f;
+            ShowNow(screen, animate, side);
+            if (animate) Get(screen).Arrive(side);
         }
 
         //Switching realms on the tower or from the intro. Realm 0 is the kana course
@@ -102,23 +103,22 @@ namespace JLPTQuest
             SaveSystem.Data.beginnerTower = beginner;
             SaveSystem.Save();
             MenuPanel open = Get(current);
-            Vector2 away = beginner ? Vector2.right : Vector2.left;
-            ScreenTransition.Swap(() =>
-            {
-                open.Open();
-                PanelStreak.In((RectTransform)open.transform, -away);
-                Motion.Stagger(open.transform, 0.16f);
-            }, away);
+            open.Open();
+            open.Arrive(beginner ? -1f : 1f);
         }
 
-        private void ShowNow(MenuScreen screen)
+        private void ShowNow(MenuScreen screen, bool animate, float side)
         {
             if (screen == MenuScreen.Settings && current != MenuScreen.Settings) beforeSettings = current;
 
             floorPreview.Close();
             scroll.Close();
             foreach (MenuPanel panel in Panels())
-                if (panel != floorPreview && panel != scroll && panel != Get(screen)) panel.Close();
+            {
+                if (panel == floorPreview || panel == scroll || panel == Get(screen)) continue;
+                if (animate && panel == Get(current)) panel.Depart(-side);
+                else panel.Close();
+            }
 
             current = screen;
             if (scenery != null) scenery.SetVeil(Veil(screen));

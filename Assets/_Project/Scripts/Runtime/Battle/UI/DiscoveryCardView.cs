@@ -41,15 +41,16 @@ namespace JLPTQuest
         {
             onListen = listen;
             onDone = done;
-            kicker.text = discovery.word ? "NEW WORD" : discovery.glyph.Length > 1 && !discovery.glyph.StartsWith("{") ? "NEW SOUND" : "NEW KANA";
+            kicker.text = discovery.grammar ? "NEW GRAMMAR" : discovery.word ? "NEW WORD" : discovery.glyph.Length > 1 && !discovery.glyph.StartsWith("{") ? "NEW SOUND" : "NEW KANA";
             glyph.Markup = discovery.glyph;
             sound.text = discovery.sound;
             meaning.gameObject.SetActive(!string.IsNullOrEmpty(discovery.meaning));
             meaning.text = string.IsNullOrEmpty(discovery.meaning) ? string.Empty : "“" + discovery.meaning + "”";
             tip.text = discovery.tip;
             line.text = discovery.line;
+            line.enabled = !string.IsNullOrWhiteSpace(discovery.line);
             if (listenButton != null) listenButton.gameObject.SetActive(!string.IsNullOrEmpty(discovery.audioKey));
-            sealLabel.text = discovery.word ? "Got it" : "Seal it";
+            sealLabel.text = discovery.word || discovery.grammar ? "Got it" : "Seal it";
             SetVisible(true);
 
             //The card streaks up into place, then the glyph lands with a brushy punch

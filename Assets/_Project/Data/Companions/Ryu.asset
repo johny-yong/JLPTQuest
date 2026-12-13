@@ -17,8 +17,7 @@ MonoBehaviour:
   kana: "\u308A\u3085\u3046"
   glyph: "\u7ADC"
   role: Dragon scribe
-  blurb: Brush-spear swordsman. Strikes when you answer right, blocks with you on
-    a parry, and cuts in on counters and every 5th Perfect.
+  blurb: "Ry\u016B strikes when you answer correctly. Parry to block and counter."
   risingFrames:
   - {fileID: -1013702107, guid: 6ae31c5f25638c745a47e39920e91068, type: 3}
   - {fileID: 1164915205, guid: 6ae31c5f25638c745a47e39920e91068, type: 3}
@@ -286,12 +285,16 @@ MonoBehaviour:
     hurt: 48
     cheer: 48
   blendIdleFrames: 1
+  firstMeeting: {fileID: 11400000, guid: 4d12f1cb91c538644a290d59022b956a, type: 2}
+  beginnerChat: {fileID: 11400000, guid: f6a4ab19d41520c438f4fe01f58cb60d, type: 2}
+  kanaCheckChat: {fileID: 11400000, guid: 873c6d27369736341a313e50a57470b3, type: 2}
+  readerChat: {fileID: 11400000, guid: 8c0b5edf839dac84a975f3de8205d430, type: 2}
   everydayConversation:
-  - I washed my brush this morning. Somehow the ink still found my sleeve.
-  - See that bridge? The planks sound different when it rains.
-  - I tried drawing a sparrow. It came out looking like a very small dragon.
-  - The tea is ready. Shall we take a minute before the next floor?
-  - My tail gives me away every time I try to sneak past the lanterns.
+  - Ink on my sleeve. Again.
+  - Rain makes that bridge sing.
+  - My sparrow looks like a dragon.
+  - "Tea\u2019s ready. Want a cup?"
+  - My tail blew my cover again.
   portrait: {fileID: 21300000, guid: 58df040316ece284bb6e29914705fe85, type: 3}
   artFacesLeft: 0
   avatar: {fileID: 0}
@@ -299,49 +302,50 @@ MonoBehaviour:
   homeScale: 1
   skillName: Dragon's Breath
   skillGlyph: "\u9F8D"
-  skillText: Your next correct answer hits twice as hard. Charges after 4 correct
-    answers.
+  skillText: After 4 correct answers, your next hit deals double damage.
   skillCharge: 4
   lines:
     dawn:
-    - Morning! Floor {floor} before school?
+    - Morning! Ready for Floor {floor}?
     - Early start! The ink's still fresh.
     day:
-    - Lunch break? One quick floor!
-    - Floor {floor} next. Let's go!
+    - "I\u2019ve got my brush. Ready?"
+    - Next up, Floor {floor}!
     dusk:
     - The lanterns are lit. Floor {floor}?
     - Evening already. One more floor?
     night:
-    - Late study? I'm with you.
+    - "Quiet tonight, isn\u2019t it?"
     - The moon's up. Floor {floor}?
     firstFloor:
-    - Ready when you are. Floor 1 first!
+    - Ready for our first climb?
     bossNext:
     - The boss is next. Stay sharp!
     realmCleared:
-    - We did it! Rematch for stars?
+    - We made it! More stars?
     noFloors:
     - Hmm, the tower's empty.
     introMeet:
-    - Yo! I'm {name}. You read the question, I swing the brush. Answer right and
-      fast, and we hit harder.
+    - "Hey, I\u2019m {name}! Heading up the tower? Mind if I tag along?"
     introHow:
-    - Floor 1 is gentle. I've got your back.
+    - "Pick the right answer and I\u2019ll strike. Let\u2019s try it."
     scrollFirst:
-    - Here's what this floor is about.
+    - "Let\u2019s try one together."
     scrollNext:
-    - Next one. You'll need it up there.
+    - Now try this one.
+    - See how the example fits the pattern?
+    - Try reading this one aloud.
+    - What do you notice this time?
     scrollWords:
-    - Words you'll run into on this floor.
+    - "You\u2019ll see these words on this floor."
     scrollReview:
-    - A quick look back before the boss.
+    - "Let\u2019s review before the boss fight."
     victory:
     - We did it!
-    - "\u898B\u4E8B! Clean work."
+    - "\u898B\u4E8B! Nicely done!"
     defeat:
-    - Read the scroll, then we go again.
+    - "Let\u2019s check the scroll and try again."
     perfect:
     - "\u898B\u4E8B!"
     hurt:
-    - Ow! Stay with me.
+    - "Ouch! I\u2019m okay."

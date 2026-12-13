@@ -48,6 +48,12 @@ namespace JLPTQuest
         [Tooltip("Fade each idle frame into the next on Home, the Companions page and in battle, so small differences between frames don't flicker. Action clips always cut.")]
         public bool blendIdleFrames = true;
 
+        [Header("Conversations")]
+        public DialogueSequence firstMeeting;
+        public DialogueSequence beginnerChat;
+        public DialogueSequence kanaCheckChat;
+        public DialogueSequence readerChat;
+
         [Header("Everyday Conversation")]
         [TextArea(1, 3)] public List<string> everydayConversation = new List<string>();
 
@@ -146,7 +152,7 @@ namespace JLPTQuest
         [TextArea(1, 3)] public List<string> noFloors = new List<string>();
 
         [Header("First launch")]
-        [TextArea(2, 4)] public List<string> introMeet = new List<string>();
+        [HideInInspector] public List<string> introMeet = new List<string>();
         [TextArea(2, 4)] public List<string> introHow = new List<string>();
 
         [Header("Floor scrolls")]

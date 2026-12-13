@@ -11505,7 +11505,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Quitting loses this floor's progress.
+  m_text: You’ll lose progress on this floor.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
   m_sharedMaterial: {fileID: 4631794645066775326, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}

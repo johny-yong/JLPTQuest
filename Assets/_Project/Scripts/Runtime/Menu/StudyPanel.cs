@@ -145,8 +145,8 @@ namespace JLPTQuest
 
         void Menu()
         {
-            Page("REALM 0   /   THE AWAKENING", "Where shall we start?", "Climb five floors with Ryū. Recover stolen sounds and defeat the Keeper of Words.");
-            Choice("Complete beginner  ·  Climb Realm 0", () =>
+            Page("REALM 0   /   THE AWAKENING", "Where shall we start?", "Learn hiragana with Ryū and face Rakugaki on Floor 15.");
+            Choice("I’m new to Japanese", () =>
             {
                 Save.beginnerTower = true;
                 Save.guided = true;
@@ -188,7 +188,7 @@ namespace JLPTQuest
             }
             cards.AddRange(database.words.Where(w => w.dojoOrder > 0).OrderBy(w => w.dojoOrder));
             if (Save.dojoStep >= cards.Count) { Sentence(); return; }
-            Page("RYŪ'S FIRST LESSON", "あ   ア   雨", "Hiragana and katakana write sounds. あ and ア both say “a”. Kanji carry meaning. 雨 means rain.");
+            Page("RYŪ'S FIRST LESSON", "あ   ア   雨", "あ and ア both sound like “a”. The kanji 雨 means “rain”.");
             Choice("Learn five vowel sounds", () => Teach(Save.dojoStep));
             Choice("Back", Menu);
         }
@@ -234,7 +234,7 @@ namespace JLPTQuest
             if (placement)
             {
                 if (i + 1 < cards.Count) { Quiz(i + 1); return; }
-                Page("VOWEL CHECK", score + " / " + cards.Count, score >= 8 ? "Try the first sentence with Ryū." : "Practise the five vowels with Ryū.");
+                Page("VOWEL CHECK", score + " / " + cards.Count, score >= 8 ? "Try the first sentence with Ryū." : "Try the five vowels with Ryū.");
                 Choice(score >= 8 ? "First sentence" : "Start learning", () => { if (score >= 8) Sentence(); else StartCourse(false); });
                 Choice("Back", Menu);
                 return;
@@ -278,7 +278,7 @@ namespace JLPTQuest
 
         void Library()
         {
-            Page("PRACTICE", "Pick a collection", "Listen, bookmark or test yourself. Your lesson progress stays where you left it.");
+            Page("PRACTICE", "Pick a collection", "Practice here without losing your place.");
             Choice("Hiragana", () => { cards = Kana(false); Definition(0); });
             Choice("Katakana", () => { cards = Kana(true); Definition(0); });
             Choice("Vocabulary", () => WordBank(0));
@@ -289,7 +289,7 @@ namespace JLPTQuest
                 if (cards.Count > 0) Definition(0);
                 else
                 {
-                    Page("BOOKMARKS", "No bookmarks yet", "Tap Bookmark on a word or sound to keep it here.");
+                    Page("BOOKMARKS", "No bookmarks yet", "Bookmark a word or sound to save it here.");
                     Choice("Back", Library);
                 }
             });

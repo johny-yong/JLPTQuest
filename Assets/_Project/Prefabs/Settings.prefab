@@ -2711,7 +2711,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: No timer, every answer counts at the same speed
+  m_text: No timer. All answers get the same speed bonus.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
   m_sharedMaterial: {fileID: 4631794645066775326, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
@@ -2985,7 +2985,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Keep the moon up whatever the time
+  m_text: Keep the night sky all day
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
   m_sharedMaterial: {fileID: 4631794645066775326, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
@@ -3871,7 +3871,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Meet Ry\u016B and how a battle works, again"
+  m_text: "Meet Ryū and revisit the battle basics"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
   m_sharedMaterial: {fileID: 4631794645066775326, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
@@ -5781,7 +5781,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Start over as a brand new player
+  m_text: Erase all progress and start over
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}
   m_sharedMaterial: {fileID: 4631794645066775326, guid: 1e3532a7c1c02c24e971448203ead4a3, type: 2}

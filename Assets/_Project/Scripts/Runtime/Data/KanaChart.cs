@@ -107,13 +107,13 @@ namespace JLPTQuest
                 "りゃ りゅ りょ ぎゃ ぎゅ ぎょ じゃ じゅ じょ びゃ びゅ びょ ぴゃ ぴゅ ぴょ",
                 "kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo " +
                 "rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo",
-                hiraganaNote: "A small っ doubles the next sound: きって is kitte.",
-                katakanaNote: "A small ッ doubles the next sound, and ー makes a vowel long: ベッド is beddo, コーヒー is koohii."),
+                hiraganaNote: "Small っ doubles the next consonant. Read きって as kitte.",
+                katakanaNote: "Small ッ doubles a consonant (ベッド, beddo). ー stretches a vowel (コーヒー, koohii)."),
 
             new KanaSection("LOANWORD SOUNDS", 3,
                 "ファ フィ フェ フォ ティ ディ シェ ジェ チェ ウィ ウェ ウォ",
                 "fa fi fe fo ti di she je che wi we wo",
-                katakanaNote: "Katakana only, for sounds Japanese borrowed: フォーク is fooku.",
+                katakanaNote: "Katakana can represent borrowed sounds, as in フォーク (fooku).",
                 katakanaOnly: true),
         };
 

@@ -104,7 +104,7 @@ namespace JLPTQuest
         private void ShowGrammar(ScrollCard card)
         {
             CompanionLines lines = Lines();
-            speech.text = index == 0 ? Say(lines?.scrollFirst, "Here's what this floor is about.") : Say(lines?.scrollNext, "Next one. You'll need it up there.");
+            speech.text = index == 0 ? Say(lines?.scrollFirst, "Let’s try one together.") : Say(lines?.scrollNext, "Now try this one.");
             title.Markup = card.grammar.name;
             SetPattern(card.grammar.pattern);
             SetBody(card.grammar.explanation);
@@ -117,7 +117,7 @@ namespace JLPTQuest
 
         private void ShowWords(ScrollCard card)
         {
-            speech.text = Say(Lines()?.scrollWords, "Words you'll run into on this floor.");
+            speech.text = Say(Lines()?.scrollWords, "You’ll see these words on this floor.");
             title.Markup = "Words for Lesson " + card.lesson;
             SetPattern(null);
             SetBody(null);
@@ -129,7 +129,7 @@ namespace JLPTQuest
 
         private void ShowReview(ScrollCard card)
         {
-            speech.text = Say(Lines()?.scrollReview, "A quick look back before the boss.");
+            speech.text = Say(Lines()?.scrollReview, "Let’s review before the boss fight.");
             title.Markup = "Lesson " + card.lesson;
             SetPattern(null);
             SetBody(null);

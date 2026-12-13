@@ -29,7 +29,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u306F marks the topic, what the sentence is about."
+    rule: "\u306F marks the topic of the sentence."
     english: I am a student.
     grammar: G01-wa
     tags:
@@ -54,7 +54,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u306B"
       - "\u304B\u3089"
-    rule: "\u306F marks who the sentence is about: \u30A2\u30F3\u30CA\u3055\u3093."
+    rule: "\u306F marks \u30A2\u30F3\u30CA\u3055\u3093 as the topic."
     english: Anna is a company employee.
     grammar: G01-wa
     tags:
@@ -79,7 +79,7 @@ MonoBehaviour:
       - "\u306B"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also, and it takes the place of \u306F."
+    rule: "\u3082 means \u201Calso\u201D and replaces \u306F."
     english: I'm a student. Lee is a student too.
     grammar: G01-mo
     tags:
@@ -105,7 +105,7 @@ MonoBehaviour:
       - "\u3078"
       - "\u3067"
       - "\u304B\u3089"
-    rule: "\u306E joins two nouns: a student of Sakura University."
+    rule: "\u306E links the student to Sakura University."
     english: I'm a student at Sakura University.
     grammar: G01-no
     tags:
@@ -131,8 +131,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u306B"
       - "\u304B\u3089"
-    rule: "\u306E joins the company to \u793E\u54E1: an IMC employee."
-    english: Mr Tanaka is an employee of IMC.
+    rule: "IMC\u306E\u793E\u54E1 means \u201Can IMC employee\u201D."
+    english: Mr Tanaka works at IMC.
     grammar: G01-no
     tags:
     - no
@@ -229,7 +229,7 @@ MonoBehaviour:
       - "\u3069\u3053"
       - "\u3069\u308C"
     rule: "\u3060\u308C asks who. \u3069\u306A\u305F is the polite version."
-    english: Who is that person? ...It's Lee.
+    english: "\u201CWho is that person?\u201D \u201CIt\u2019s Lee.\u201D"
     grammar: G01-who
     tags:
     - question-word
@@ -242,7 +242,7 @@ MonoBehaviour:
     wordClass: 1
     format: 0
     prompt: "\u30EA\u30FC\u3055\u3093\u306F \uFF3F\u3067\u3059\u304B\u3002\u202626{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
-    instruction: asking age
+    instruction: "ask someone\u2019s age"
     slots:
     - accepted:
       - "{\u4F55\u6B73|\u306A\u3093\u3055\u3044}"
@@ -255,7 +255,7 @@ MonoBehaviour:
       - "\u3069\u3053"
     rule: "\u306A\u3093\u3055\u3044 asks someone's age. \u304A\u3044\u304F\u3064
       is the polite version."
-    english: How old is Lee? ...26.
+    english: "\u201CHow old is Lee?\u201D \u201C26.\u201D"
     grammar: G01-who
     tags:
     - question-word
@@ -327,8 +327,8 @@ MonoBehaviour:
       - "\u3078"
       - "\u3067"
       - "\u304B\u3089"
-    rule: "\u306E joins the bank to \u9280\u884C\u54E1: an ABC Bank employee."
-    english: Lee is an employee of ABC Bank.
+    rule: "\u306E links the bank to its employee."
+    english: Lee works at ABC Bank.
     grammar: G01-no
     tags:
     - no
@@ -567,7 +567,7 @@ MonoBehaviour:
     - accepted:
       - "\u3042\u306E / {\u4EBA|\u3072\u3068}\u306F / \u3060\u308C\u3067\u3059\u304B"
       wrong: []
-    rule: "\u3060\u308C sits where the answer will go, and \u304B ends the question."
+    rule: "Put \u3060\u308C in place of the name. End with \u304B."
     english: Who is that person?
     grammar: G01-who
     tags:
@@ -610,7 +610,7 @@ MonoBehaviour:
       - "\u30B1\u30F3\u3067\u3059\u3002"
       - "\u30EA\u30FC\u3067\u3059\u3002"
     rule: "Never put \u3055\u3093 on your own name."
-    english: What's your name? ...I'm Anna.
+    english: "\u201CWhat\u2019s your name?\u201D \u201CI\u2019m Anna.\u201D"
     grammar: G01-san
     tags:
     - self-intro
@@ -632,7 +632,7 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001{\u5148\u751F|\u305B\u3093\u305B\u3044}\u3067\u3059\u3002"
       - "\u3044\u3044\u3048\u3001{\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}\u3067\u3059\u3002"
     rule: "\u306F\u3044 goes with \u3067\u3059, \u3044\u3044\u3048 goes with \u3058\u3083\u3042\u308A\u307E\u305B\u3093."
-    english: Are you a student? ...Yes, I am.
+    english: "\u201CAre you a student?\u201D \u201CYes, I am.\u201D"
     grammar: G01-ka
     tags:
     - yes-no
@@ -655,8 +655,8 @@ MonoBehaviour:
       - "\u30A2\u30F3\u30CA\u3067\u3059\u3002"
       - "18{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
       - "38{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
-    rule: "\u304A\u3044\u304F\u3064 asks your age, so answer with a number of years."
-    english: How old are you? ...I'm 28.
+    rule: "\u304A\u3044\u304F\u3064 asks how old you are. Give your age."
+    english: "\u201CHow old are you?\u201D \u201CI\u2019m 28.\u201D"
     grammar: G01-who
     tags:
     - age
@@ -678,8 +678,8 @@ MonoBehaviour:
       - "26{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
       - "\u30EA\u30FC\u3055\u3093\u3067\u3059\u3002"
       - "\u30B1\u30F3\u3055\u3093\u3067\u3059\u3002"
-    rule: "\u3060\u308C asks who, so answer with a name. Don't start with \u306F\u3044."
-    english: Who is that person? ...It's Mr Tanaka.
+    rule: "\u3060\u308C asks \u201Cwho?\u201D Give a name."
+    english: "\u201CWho is that person?\u201D \u201CIt\u2019s Mr Tanaka.\u201D"
     grammar: G01-who
     tags:
     - question-word
@@ -704,7 +704,7 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001\u30B1\u30F3\u3055\u3093\u306F {\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u3002"
     rule: "Answer \u306F\u3044 with \u3082...\u3067\u3059, and \u3044\u3044\u3048
       with \u306F...\u3058\u3083\u3042\u308A\u307E\u305B\u3093."
-    english: Is Ken an engineer too? ...Yes, he is.
+    english: "\u201CIs Ken an engineer too?\u201D \u201CYes, he is.\u201D"
     grammar: G01-mo
     tags:
     - mo
@@ -729,7 +729,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "Use \u3082 to show that the same description applies to Lee."
+    rule: "\u3082 tells us Lee is a doctor too."
     english: Ken is a doctor. Lee is a doctor too.
     grammar: G01-mo
     tags:
@@ -744,7 +744,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u308F\u305F\u3057\u306F {\u5B66\u751F|\u304C\u304F\u305B\u3044} \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
       {\u5B66\u751F|\u304C\u304F\u305B\u3044} \u3067\u3059\u3002"
-    instruction: Say that Anna has the same role.
+    instruction: Say Anna does too.
     slots:
     - accepted:
       - "\u3082"
@@ -754,7 +754,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also when the second person shares the same description."
+    rule: "Use \u3082 when the same thing is true of Anna."
     english: 'We have the same role: student.'
     grammar: G01-mo
     tags:
@@ -770,7 +770,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u308F\u305F\u3057\u306F {\u5148\u751F|\u305B\u3093\u305B\u3044} \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
       {\u5148\u751F|\u305B\u3093\u305B\u3044} \u3067\u3059\u3002"
-    instruction: Say that Anna has the same role.
+    instruction: Say Anna does too.
     slots:
     - accepted:
       - "\u3082"
@@ -780,7 +780,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also when the second person shares the same description."
+    rule: "Use \u3082 when the same thing is true of Anna."
     english: 'We have the same role: teacher.'
     grammar: G01-mo
     tags:
@@ -797,7 +797,7 @@ MonoBehaviour:
     prompt: "\u308F\u305F\u3057\u306F {\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}
       \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F {\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}
       \u3067\u3059\u3002"
-    instruction: Say that Anna has the same role.
+    instruction: Say Anna does too.
     slots:
     - accepted:
       - "\u3082"
@@ -807,7 +807,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also when the second person shares the same description."
+    rule: "Use \u3082 when the same thing is true of Anna."
     english: 'We have the same role: company employee.'
     grammar: G01-mo
     tags:
@@ -823,7 +823,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u308F\u305F\u3057\u306F {\u533B\u8005|\u3044\u3057\u3083} \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
       {\u533B\u8005|\u3044\u3057\u3083} \u3067\u3059\u3002"
-    instruction: Say that Anna has the same role.
+    instruction: Say Anna does too.
     slots:
     - accepted:
       - "\u3082"
@@ -833,7 +833,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also when the second person shares the same description."
+    rule: "Use \u3082 when the same thing is true of Anna."
     english: 'We have the same role: doctor.'
     grammar: G01-mo
     tags:
@@ -850,7 +850,7 @@ MonoBehaviour:
     prompt: "\u308F\u305F\u3057\u306F {\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}
       \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F {\u9280\u884C\u54E1|\u304E\u3093\u3053\u3046\u3044\u3093}
       \u3067\u3059\u3002"
-    instruction: Say that Anna has the same role.
+    instruction: Say Anna does too.
     slots:
     - accepted:
       - "\u3082"
@@ -860,7 +860,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also when the second person shares the same description."
+    rule: "Use \u3082 when the same thing is true of Anna."
     english: 'We have the same role: bank employee.'
     grammar: G01-mo
     tags:
@@ -876,7 +876,7 @@ MonoBehaviour:
     format: 0
     prompt: "\u308F\u305F\u3057\u306F \u30A8\u30F3\u30B8\u30CB\u30A2 \u3067\u3059\u3002\u30A2\u30F3\u30CA\u3055\u3093\uFF3F
       \u30A8\u30F3\u30B8\u30CB\u30A2 \u3067\u3059\u3002"
-    instruction: Say that Anna has the same role.
+    instruction: Say Anna does too.
     slots:
     - accepted:
       - "\u3082"
@@ -886,7 +886,7 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
       - "\u3078"
-    rule: "\u3082 means also when the second person shares the same description."
+    rule: "Use \u3082 when the same thing is true of Anna."
     english: 'We have the same role: engineer.'
     grammar: G01-mo
     tags:

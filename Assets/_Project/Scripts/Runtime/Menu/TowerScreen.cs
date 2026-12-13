@@ -80,7 +80,7 @@ namespace JLPTQuest
             }
             PressSquash.AddTo(floorList);
 
-            string what = Router.Realm == KanaCourse.Realm ? "Hiragana from zero to your first sentence" : "Minna no Nihongo lessons 1–6";
+            string what = Router.Realm == KanaCourse.Realm ? "From hiragana to your first sentence" : "Minna no Nihongo lessons 1–6";
             realmLabel.text = what + "   ·   ★ " + progress.TotalStars(floors) + " / " + floors.Count * 3;
         }
     }

@@ -121,7 +121,7 @@ namespace JLPTQuest
                     built.Add(row.gameObject);
                 }
             }
-            countLabel.text = met + " / " + total + " grammar points met";
+            countLabel.text = met + " / " + total + " grammar points seen";
         }
 
         //Also used by the Kana tab's script switch so the pills look the same

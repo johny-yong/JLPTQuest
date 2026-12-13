@@ -261,27 +261,31 @@ namespace JLPTQuest
         {
             switch (kana)
             {
-                case "あ": return "Like the a in father.";
-                case "い": return "Like the ee in see, but short.";
-                case "う": return "Like the oo in food, lips relaxed.";
-                case "え": return "Like the e in get.";
-                case "お": return "Like the o in old, but short.";
-                case "し": return "Said shi, not si.";
-                case "ち": return "Said chi, like cheese.";
-                case "つ": return "Said tsu, like the end of cats.";
+                case "あ": return "Like the “a” in “father”.";
+                case "い": return "A short “ee”, as in “see”.";
+                case "う": return "Say “oo” with relaxed lips.";
+                case "え": return "Like the “e” in “get”.";
+                case "お": return "Start to say “oh”. Keep it short.";
+                case "し": return "Like the start of “sheep”.";
+                case "ち": return "Like the start of “cheese”.";
+                case "つ": return "Say the “ts” in “cats”, then add a short “u”.";
                 case "ふ": return "A soft breath between f and h.";
-                case "は": return "Said ha. As the topic marker it's said wa.";
-                case "へ": return "Said he. As a direction marker it's said e.";
-                case "を": return "Said o. It only shows up as a particle.";
-                case "ん": return "A humming n, a whole beat on its own.";
+                case "は": return "Usually ha. Say wa when は marks the topic.";
+                case "へ": return "Usually he. Say e when へ marks direction.";
+                case "を": return "Say o when を marks the object.";
+                case "ん": return "Hum an “n” for one beat.";
                 case "ら": case "り": case "る": case "れ": case "ろ": return "A light tap, halfway between r and l.";
-                case "じ": return "Said ji, like jeep.";
-                case "ず": return "Said zu.";
+                case "じ": return "Like the start of “jeep”.";
+                case "ず": return "Start with a buzzing “z”.";
             }
-            if (kana.Length == 2) return "Two kana, one beat. The small one bends the sound.";
+            if (kana.Length == 2) return "Read " + kana[0] + " and small " + kana[1] + " in one beat.";
             if (Voiced(kana)) return "The two dots ゛ make the sound buzz.";
             if (HalfVoiced(kana)) return "The little circle ゜ turns h into p.";
-            return "Say it out loud as you seal it.";
+            var floor = Course.FirstOrDefault(f => f.kana.Contains(kana));
+            var example = floor?.words.FirstOrDefault(w => w.kana.Contains(kana));
+            if (example != null) return "Find " + kana + " in " + example.kana + " (“" + example.meaning + "”).";
+            string sound = Romaji(kana);
+            return sound.Length > 1 ? "Blend " + sound[0] + " and " + sound.Substring(1) + " in one beat." : "Try saying it aloud.";
         }
 
         private static bool Voiced(string kana) => "がぎぐげござじずぜぞだぢづでどばびぶべぼ".Contains(kana);
