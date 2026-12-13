@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d8012bdb45bce46a3fd7c1f4c9e4f9, type: 3}
+  m_Name: Complete Beginner
+  m_EditorClassIdentifier: StoryStage.Runtime::StoryStage.StoryGraph
+  storyId: 0ea6a5984d6642f1aa899547e4b13c20
+  title: Complete Beginner
+  entry: 4e2d2a9ce669403bbcb11744976b49a3
+  skin: {fileID: 11400000, guid: 18f99f0289d71344788116a5a28f5cab, type: 2}
+  background: {fileID: 2800000, guid: 9bbc9110b9e54b9daf9c07b05e73f6c3, type: 3}
+  cast:
+  - {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+  defaults: []
+  nodes:
+  - id: 4e2d2a9ce669403bbcb11744976b49a3
+    title: Turn 1
+    kind: 1
+    position: {x: 0, y: 140}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      text: "Let\u2019s try one. \u3042 sounds like the \u201Cah\u201D in \u201CAh,
+        I get it!\u201D"
+      translation: 
+      reply: Ah! Like that?
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices:
+    - label: Ah! Like that?
+      target: 3371f886eb6c464ea4eb19b815b62ac2
+      key: 
+      value: 
+      requires: []
+    - label: What if I forget?
+      target: 017b2f96971243a0bdb9e0d4b7028319
+      key: 
+      value: 
+      requires: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+  - id: 3371f886eb6c464ea4eb19b815b62ac2
+    title: Reply 1
+    kind: 0
+    position: {x: 285, y: 0}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      text: "Exactly! That\u2019s your first one. Want to try it on the first floor?"
+      translation: 
+      reply: "Let\u2019s go!"
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 76d1a18fbd64427f922791e8424ea837
+    otherwise: 
+    outcome: 
+  - id: 017b2f96971243a0bdb9e0d4b7028319
+    title: Reply 2
+    kind: 0
+    position: {x: 285, y: 240}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      text: "Then I\u2019ll remind you. Let\u2019s find \u3042 together on the first
+        floor."
+      translation: 
+      reply: "Let\u2019s go!"
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 76d1a18fbd64427f922791e8424ea837
+    otherwise: 
+    outcome: 
+  - id: 76d1a18fbd64427f922791e8424ea837
+    title: Continue
+    kind: 5
+    position: {x: 570, y: 140}
+    notes: 
+    chapter: 
+    lines: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 

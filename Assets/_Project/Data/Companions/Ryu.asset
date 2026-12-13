@@ -285,6 +285,11 @@ MonoBehaviour:
     hurt: 48
     cheer: 48
   blendIdleFrames: 1
+  meetingStory: {fileID: 11400000, guid: 121c5eaabafac1947af95c6b3e85e3d5, type: 2}
+  beginnerStory: {fileID: 11400000, guid: 6659bd17fe4e50d46a6b76d6ec01f798, type: 2}
+  kanaStory: {fileID: 11400000, guid: 4d0fb3cd24f205c45b378571fbfdd19d, type: 2}
+  readerStory: {fileID: 11400000, guid: e764b02623576be45ad67575e6c116c4, type: 2}
+  homeStory: {fileID: 11400000, guid: 9a4349431b49ccb48a36bf96dbe6faf9, type: 2}
   firstMeeting: {fileID: 11400000, guid: 4d12f1cb91c538644a290d59022b956a, type: 2}
   beginnerChat: {fileID: 11400000, guid: f6a4ab19d41520c438f4fe01f58cb60d, type: 2}
   kanaCheckChat: {fileID: 11400000, guid: 873c6d27369736341a313e50a57470b3, type: 2}

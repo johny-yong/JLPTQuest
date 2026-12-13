@@ -48,7 +48,9 @@ namespace JLPTQuest
         [Tooltip("Fade each idle frame into the next on Home, the Companions page and in battle, so small differences between frames don't flicker. Action clips always cut.")]
         public bool blendIdleFrames = true;
 
-        [Header("Conversations")]
+        [Header("Story Stage · leave unassigned to use legacy conversations")]
+        public StoryStage.StoryGraph meetingStory, beginnerStory, kanaStory, readerStory, homeStory;
+        [Header("Legacy conversations")]
         public DialogueSequence firstMeeting;
         public DialogueSequence beginnerChat;
         public DialogueSequence kanaCheckChat;

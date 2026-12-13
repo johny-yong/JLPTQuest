@@ -66,13 +66,15 @@ namespace JLPTQuest
             tabBar.Picked -= Show;
         }
 
+        public void PlayStory(StoryStage.StoryGraph story) => QuestStory.Play(story);
+
         // Can also be wired directly to a Button's OnClick in the Inspector.
         public void PlayDialogue(DialogueSequence story)
         {
             if (!story || current == MenuScreen.Intro || !(intro is IntroScreen view)) return;
             var previous = current;
             var settingsReturn = beforeSettings;
-            Show(MenuScreen.Intro);
+            Navigate(MenuScreen.Intro, false);
             view.Play(story, () =>
             {
                 Show(previous);
@@ -81,6 +83,18 @@ namespace JLPTQuest
         }
 
         public void Show(MenuScreen screen)
+        {
+            if (screen == MenuScreen.ProficiencySelection && intro is IntroScreen view)
+            {
+                // This page belongs to Intro. Opening Intro normally replays First Meeting.
+                Navigate(MenuScreen.Intro, false);
+                view.ShowProficiencySelection();
+                return;
+            }
+            Navigate(screen, true);
+        }
+
+        private void Navigate(MenuScreen screen, bool onboarding)
         {
             if (started && screen == current && Get(screen).IsOpen)
             {
@@ -93,6 +107,7 @@ namespace JLPTQuest
                 ? (screen > current ? 1f : -1f) : 0f;
             ShowNow(screen, animate, side);
             if (animate) Get(screen).Arrive(side);
+            if (onboarding && screen == MenuScreen.Intro && intro is IntroScreen view) view.BeginMeeting();
         }
 
         //Switching realms on the tower or from the intro. Realm 0 is the kana course

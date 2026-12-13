@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 namespace JLPTQuest
 {
     //The menu screens you can land on. The first four match the tab bar's order, the rest aren't tabs
-    public enum MenuScreen { Home, Tower, Codex, Companions, Settings, Title, Intro }
+    public enum MenuScreen { Home, Tower, Codex, Companions, Settings, Title, Intro, ProficiencySelection }
 
     /*
         Carries the player between scenes.
@@ -25,10 +25,14 @@ namespace JLPTQuest
         public static MenuScreen ReturnScreen { get; private set; } = MenuScreen.Title; //A fresh launch starts on the title screen
 
         public static void PlayStage(string stageId, Difficulty difficulty = Difficulty.Normal)
+            => PlayStage(stageId,difficulty,false,Vector2.up);
+
+        internal static void PlayStage(string stageId,Difficulty difficulty,bool instant,Vector2 direction)
         {
             stageToPlay = stageId;
             difficultyToPlay = difficulty;
-            ScreenTransition.LoadScene(BattleScene, Vector2.up); //The menu streaks up and away into the fight
+            if(instant)SceneManager.LoadSceneAsync(BattleScene);
+            else ScreenTransition.LoadScene(BattleScene, direction); //The menu streaks up and away into the fight
         }
 
         public static void OpenMenu(MenuScreen screen)

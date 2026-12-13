@@ -65,7 +65,7 @@ namespace JLPTQuest
             if (beginnerButton != null) beginnerButton.onClick.AddListener(() => Choose("beginner"));
             if (someButton != null) someButton.onClick.AddListener(() => Choose("some"));
             if (readerButton != null) readerButton.onClick.AddListener(() => Choose("reader"));
-            if (pathBackButton != null) pathBackButton.onClick.AddListener(() => Go(Page.Meet));
+            if (pathBackButton != null) pathBackButton.onClick.AddListener(BeginMeeting);
         }
 
         public override void Open()
@@ -80,6 +80,32 @@ namespace JLPTQuest
             opening = new DialogueSequence.Reader(companion != null ? companion.firstMeeting : null);
             ShowCompanion();
             Show(Page.Meet);
+        }
+
+        // Normal onboarding can use a full story. The old reader remains available
+        // for companions without graphs and standalone DialogueSequence buttons.
+        public void ShowProficiencySelection()
+        {
+            leaving = false;
+            branch = null;
+            returnToMenu = null;
+            Go(pathPage ? Page.Path : Page.How);
+        }
+
+        public void BeginMeeting()
+        {
+            var graph=Router.Companion?.meetingStory;
+            if (!graph || !pathPage) { Go(Page.Meet); return; }
+            if (QuestStory.Busy) return;
+            meetPage.SetActive(false);
+            pathPage.SetActive(false);
+            howPage.SetActive(false);
+            QuestStory.Play(graph, false, result =>
+            {
+                if (!this || !IsOpen) return;
+                if (result == null) { MarkSeen(); Router.Show(MenuScreen.Home); }
+                else Go(Page.Path);
+            });
         }
 
         // Standalone conversations use the same portrait UI without changing onboarding progress.
@@ -163,8 +189,22 @@ namespace JLPTQuest
 
         private void Choose(string path)
         {
+            if (QuestStory.Busy) return;
             pendingPath = path;
             var companion = Router.Companion;
+            var graph = !companion ? null : path == "beginner" ? companion.beginnerStory :
+                path == "some" ? companion.kanaStory : companion.readerStory;
+            if (graph)
+            {
+                branch = null;
+                QuestStory.Play(graph, false, result =>
+                {
+                    if (!this || !IsOpen || result == null) return;
+                    if (path == "reader") Go(Page.How);
+                    else StartPath();
+                });
+                return;
+            }
             var story = companion == null ? null : path == "beginner" ? companion.beginnerChat :
                 path == "some" ? companion.kanaCheckChat : companion.readerChat;
             branch = new DialogueSequence.Reader(story);

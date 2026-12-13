@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d8012bdb45bce46a3fd7c1f4c9e4f9, type: 3}
+  m_Name: First Meeting
+  m_EditorClassIdentifier: StoryStage.Runtime::StoryStage.StoryGraph
+  storyId: cf07473b4d44409b9884e183dd8a07db
+  title: First Meeting
+  entry: 5e633985d6d0463caa27f48b3697ee40
+  skin: {fileID: 11400000, guid: 18f99f0289d71344788116a5a28f5cab, type: 2}
+  background: {fileID: 2800000, guid: 9bbc9110b9e54b9daf9c07b05e73f6c3, type: 3}
+  cast:
+  - {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+  defaults: []
+  nodes:
+  - id: 5e633985d6d0463caa27f48b3697ee40
+    title: Turn 1
+    kind: 0
+    position: {x: -0.7376562, y: 139.26234}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: "Hey there, I\u2019m Ry\u016B! It is rare to see someone here. Are you
+        heading up the tower as well?"
+      translation: 
+      reply: Yep, I am trying to brush up my japanese language skills.
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Oh I see! How admirable... Although, mind if I ask what level are you?
+      translation: 
+      reply: Thanks for the compliment. Well, I am currently...
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: a8331183f67043a8a18f9f63f59a3c06
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: a8331183f67043a8a18f9f63f59a3c06
+    title: Continue
+    kind: 5
+    position: {x: 299.0156, y: 195.32417}
+    notes: 
+    chapter: 
+    lines: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+    destination: {fileID: 11400000, guid: e3aff630e42fc7f41b0a908b7c64922d, type: 2}

@@ -2,6 +2,8 @@
     "name": "JLPTQuest.Editor",
     "rootNamespace": "JLPTQuest.EditorTools",
     "references": [
+        "StoryStage.Runtime",
+        "StoryStage.Editor",
         "JLPTQuest.Runtime",
         "Unity.TextMeshPro"
     ],

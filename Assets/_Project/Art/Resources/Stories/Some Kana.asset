@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d8012bdb45bce46a3fd7c1f4c9e4f9, type: 3}
+  m_Name: Some Kana
+  m_EditorClassIdentifier: StoryStage.Runtime::StoryStage.StoryGraph
+  storyId: 01720d2654674872a628909a8cd0c6e6
+  title: Some Kana
+  entry: 2a90223682a945b480acba8df48c39d5
+  skin: {fileID: 11400000, guid: 18f99f0289d71344788116a5a28f5cab, type: 2}
+  background: {fileID: 2800000, guid: 9bbc9110b9e54b9daf9c07b05e73f6c3, type: 3}
+  cast:
+  - {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+  defaults: []
+  nodes:
+  - id: 2a90223682a945b480acba8df48c39d5
+    title: Turn 1
+    kind: 1
+    position: {x: 0, y: 140}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      text: "I used to mix up \u306C and \u3081. How about you?"
+      translation: 
+      reply: Those two get me!
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices:
+    - label: Those two get me!
+      target: f9b3fbf368a64c43a672db8e533c363b
+      key: 
+      value: 
+      requires: []
+    - label: I know those two!
+      target: 5d53a2192f534607854de2978ae646c9
+      key: 
+      value: 
+      requires: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+  - id: f9b3fbf368a64c43a672db8e533c363b
+    title: Reply 1
+    kind: 0
+    position: {x: 285, y: 0}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      text: "Look for the loop at the end of \u306C. Want to try a few more?"
+      translation: 
+      reply: "Let\u2019s try the kana check."
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 2d51bd743a4d489aafacbb4dfaad7a44
+    otherwise: 
+    outcome: 
+  - id: 5d53a2192f534607854de2978ae646c9
+    title: Reply 2
+    kind: 0
+    position: {x: 285, y: 240}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      text: "You\u2019re ahead of me, then. Let\u2019s see which floor suits you."
+      translation: 
+      reply: "Let\u2019s try the kana check."
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 2d51bd743a4d489aafacbb4dfaad7a44
+    otherwise: 
+    outcome: 
+  - id: 2d51bd743a4d489aafacbb4dfaad7a44
+    title: Continue
+    kind: 5
+    position: {x: 570, y: 140}
+    notes: 
+    chapter: 
+    lines: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 

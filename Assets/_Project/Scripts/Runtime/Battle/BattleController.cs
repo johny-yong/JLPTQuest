@@ -94,7 +94,7 @@ namespace JLPTQuest
 
         void Update()
         {
-            if (session == null) return;
+            if (session == null || QuestStory.Busy) return;
             if (!introducing && !StudyPanel.Visible) session.Tick(Time.deltaTime);
             if (!paused && !introducing && !StudyPanel.Visible && !session.Calm && session.Phase == BattlePhase.Asking)
             {
@@ -159,7 +159,7 @@ namespace JLPTQuest
 
         private void OnPicked(int index)
         {
-            if (StudyPanel.Visible) return;
+            if (StudyPanel.Visible || QuestStory.Busy) return;
             feedback.Play(BattleCue.Tap);
             if (reviewRound == null)
             {
@@ -179,7 +179,7 @@ namespace JLPTQuest
 
         private void OnHintPicked(HintKind kind)
         {
-            if (StudyPanel.Visible) return;
+            if (StudyPanel.Visible || QuestStory.Busy) return;
             if (session == null || !session.UseHint(kind)) return;
 
             if (kind == HintKind.Translate) questionCard.ShowTranslation();

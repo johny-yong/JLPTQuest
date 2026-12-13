@@ -18,6 +18,46 @@ namespace JLPTQuest
         public const float LoadSeconds = 1.38f;
         private const float LoadHold = 0.46f;
         private SceneInk ink;
+        private bool covered;
+        private string queuedScene;
+        private float revealAt;
+
+        private Vector2 sweepDirection;
+        public static IEnumerator CoverDialogue(Vector2 direction=default)
+        {
+            var t=Get();
+            while(t.busy)yield return null;
+            t.Begin(20);
+            t.EnableInk();
+            t.sweepDirection=direction==default?Vector2.up:direction;
+            yield return t.Sweep(true,t.sweepDirection,(LoadSeconds-LoadHold)*.45f);
+            t.covered=true;
+            t.revealAt=Time.realtimeSinceStartup+LoadHold;
+        }
+
+        public static IEnumerator RevealDialogue()
+        {
+            var t=Get();
+            try
+            {
+                if(!string.IsNullOrEmpty(t.queuedScene))
+                {
+                    var target=t.queuedScene;
+                    t.queuedScene=null;
+                    yield return SceneManager.LoadSceneAsync(target);
+                }
+                yield return null;
+                while(Time.realtimeSinceStartup<t.revealAt)yield return null;
+                t.covered=false;
+                yield return t.Sweep(false,-t.sweepDirection,(LoadSeconds-LoadHold)*.55f);
+            }
+            finally
+            {
+                t.ink.enabled=false;
+                t.covered=t.busy=false;
+                t.queuedScene=null;
+            }
+        }
 
         private static ScreenTransition instance;
         private RawImage overlay;
@@ -77,6 +117,7 @@ namespace JLPTQuest
             ScreenTransition t = Get();
             if (t.busy)
             {
+                if(t.covered){t.queuedScene=scene;return;}
                 if (t.ink != null && t.ink.enabled) return;
                 t.StopAllCoroutines();
                 t.overlay.enabled = false;
@@ -96,6 +137,7 @@ namespace JLPTQuest
         {
             if (!busy || Time.realtimeSinceStartup - busySince < busyLimit) return;
             StopAllCoroutines();
+            covered=false;queuedScene=null;
             if (ink != null) ink.enabled = false;
             overlay.enabled = false;
             busy = false;
@@ -112,9 +154,8 @@ namespace JLPTQuest
             busy = false;
         }
 
-        private IEnumerator InkRoutine(string scene, Vector2 direction, float seconds)
+        private void EnableInk()
         {
-            Begin(20f);
             if (ink == null)
             {
                 var go = new GameObject("Scene ink", typeof(RectTransform), typeof(CanvasRenderer), typeof(SceneInk));
@@ -126,6 +167,12 @@ namespace JLPTQuest
                 rect.offsetMin = rect.offsetMax = Vector2.zero;
             }
             ink.enabled = true;
+        }
+
+        private IEnumerator InkRoutine(string scene, Vector2 direction, float seconds)
+        {
+            Begin(20f);
+            EnableInk();
             try
             {
                 const float hold = LoadHold;

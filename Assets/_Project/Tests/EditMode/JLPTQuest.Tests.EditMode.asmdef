@@ -2,6 +2,8 @@
     "name": "JLPTQuest.Tests.EditMode",
     "rootNamespace": "JLPTQuest.Tests",
     "references": [
+        "StoryStage.Runtime",
+        "Unity.TextMeshPro",
         "JLPTQuest.Runtime",
         "JLPTQuest.Editor",
         "UnityEngine.TestRunner",

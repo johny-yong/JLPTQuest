@@ -61,6 +61,14 @@ namespace JLPTQuest
         {
             base.Init(router);
             OnRectTransformDimensionsChange();
+            if (speech)
+            {
+                speech.raycastTarget = true;
+                var talk = speech.GetComponent<Button>();
+                if (!talk) talk = speech.gameObject.AddComponent<Button>();
+                talk.transition = Selectable.Transition.None;
+                talk.onClick.AddListener(() => QuestStory.Play(Router.Companion?.homeStory));
+            }
             if (companionArt != null)
             {
                 companionArt.raycastTarget = true;

@@ -14,6 +14,7 @@ namespace JLPTQuest
         public const int CurrentVersion = 4;
 
         public int version = CurrentVersion;
+        public StoryStage.StoryMemory narrative = new StoryStage.StoryMemory();
         public bool beginnerTower; //The tower and Home show Realm 0
         public bool guided;
         public string path; //What the player picked on first launch: beginner, some or reader

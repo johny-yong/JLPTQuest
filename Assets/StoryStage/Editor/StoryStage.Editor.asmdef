@@ -1,0 +1,1 @@
+{"name":"StoryStage.Editor","rootNamespace":"StoryStage.Editor","references":["StoryStage.Runtime","Unity.TextMeshPro","Unity.ugui"],"includePlatforms":["Editor"]}

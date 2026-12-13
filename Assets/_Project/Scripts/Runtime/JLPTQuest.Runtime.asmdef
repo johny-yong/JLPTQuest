@@ -2,6 +2,7 @@
     "name": "JLPTQuest.Runtime",
     "rootNamespace": "JLPTQuest",
     "references": [
+        "StoryStage.Runtime",
         "Unity.TextMeshPro",
         "Unity.InputSystem",
         "Lofelt.NiceVibrations"

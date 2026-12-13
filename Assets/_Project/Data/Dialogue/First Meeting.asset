@@ -19,16 +19,3 @@ MonoBehaviour:
     response: 
     otherResponse: 
     continueLabel: 
-  - text: Meow!
-    reply: "\u2026Did you just meow?"
-    other: 
-    response: 
-    otherResponse: 
-    continueLabel: 
-  - text: "Ahem. The brush is for fighting! I swing it, you read the words. How\u2019s
-      your Japanese?"
-    reply: "Well\u2026"
-    other: 
-    response: 
-    otherResponse: 
-    continueLabel: 
