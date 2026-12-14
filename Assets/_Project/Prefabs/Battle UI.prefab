@@ -7422,6 +7422,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: JLPTQuest.Runtime::JLPTQuest.BattleController
   database: {fileID: 11400000, guid: 43414ad263055804f974369ce39f6dcd, type: 2}
   config: {fileID: 11400000, guid: 6ac21b616e66b2b4cb89761a4a4c1fee, type: 2}
+  stageStories: {fileID: 11400000, guid: a4c06697ee2e48e4db595d19dec31b6f, type: 2}
   stageId: R1-F1
   difficulty: 0
   topLabel: {fileID: 3095014494033734284}

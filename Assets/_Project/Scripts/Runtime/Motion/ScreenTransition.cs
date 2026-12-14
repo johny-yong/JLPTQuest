@@ -19,18 +19,50 @@ namespace JLPTQuest
         private const float LoadHold = 0.46f;
         private SceneInk ink;
         private bool covered;
+        private bool loadingScene;
+        private bool waitingForOpening;
+
+        // Battle.Start runs under the incoming wipe. Let that same wipe reveal the story.
+        internal static bool HoldForOpening()
+        {
+            if (!instance || !instance.loadingScene) return false;
+            instance.waitingForOpening = true;
+            return true;
+        }
+
+        internal static void OpeningReady()
+        {
+            if (instance) instance.waitingForOpening = false;
+        }
+
+        private IEnumerator LoadUnderInk(string scene)
+        {
+            loadingScene = true;
+            try
+            {
+                var load = SceneManager.LoadSceneAsync(scene);
+                if (load != null) yield return load;
+                yield return null;
+                while (waitingForOpening) yield return null;
+            }
+            finally
+            {
+                loadingScene = waitingForOpening = false;
+            }
+        }
         private string queuedScene;
         private float revealAt;
 
         private Vector2 sweepDirection;
-        public static IEnumerator CoverDialogue(Vector2 direction=default)
+        public static IEnumerator CoverDialogue(Vector2 direction=default, bool immediate=false)
         {
             var t=Get();
             while(t.busy)yield return null;
             t.Begin(20);
             t.EnableInk();
             t.sweepDirection=direction==default?Vector2.up:direction;
-            yield return t.Sweep(true,t.sweepDirection,(LoadSeconds-LoadHold)*.45f);
+            if (immediate) t.ink.Paint(1f, t.sweepDirection);
+            else yield return t.Sweep(true,t.sweepDirection,(LoadSeconds-LoadHold)*.45f);
             t.covered=true;
             t.revealAt=Time.realtimeSinceStartup+LoadHold;
         }
@@ -44,7 +76,7 @@ namespace JLPTQuest
                 {
                     var target=t.queuedScene;
                     t.queuedScene=null;
-                    yield return SceneManager.LoadSceneAsync(target);
+                    yield return t.LoadUnderInk(target);
                 }
                 yield return null;
                 while(Time.realtimeSinceStartup<t.revealAt)yield return null;
@@ -138,6 +170,7 @@ namespace JLPTQuest
             if (!busy || Time.realtimeSinceStartup - busySince < busyLimit) return;
             StopAllCoroutines();
             covered=false;queuedScene=null;
+            loadingScene = waitingForOpening = false;
             if (ink != null) ink.enabled = false;
             overlay.enabled = false;
             busy = false;
@@ -180,9 +213,7 @@ namespace JLPTQuest
                 yield return Sweep(true, direction, travel * .45f);
                 // Scene loading counts toward the time the painting is fully visible.
                 float revealAt = Time.realtimeSinceStartup + hold;
-                var load = SceneManager.LoadSceneAsync(scene);
-                if (load != null) yield return load;
-                yield return null;
+                yield return LoadUnderInk(scene);
                 while (Time.realtimeSinceStartup < revealAt) yield return null;
                 yield return Sweep(false, -direction, travel * .55f);
             }

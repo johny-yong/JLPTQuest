@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d8012bdb45bce46a3fd7c1f4c9e4f9, type: 3}
+  m_Name: Kana Reader
+  m_EditorClassIdentifier: StoryStage.Runtime::StoryStage.StoryGraph
+  storyId: 6d6c6416810d4906a1cbdab3dab70bc4
+  title: Kana Reader
+  entry: be31253e156e4db897724521e5a49e62
+  skin: {fileID: 11400000, guid: 18f99f0289d71344788116a5a28f5cab, type: 2}
+  background: {fileID: 2800000, guid: 9bbc9110b9e54b9daf9c07b05e73f6c3, type: 3}
+  cast:
+  - {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+  defaults: []
+  nodes:
+  - id: be31253e156e4db897724521e5a49e62
+    title: Turn 1
+    kind: 1
+    position: {x: 0, y: 140}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: "Really? Then what does \u3044\u308A\u3050\u3061 say?"
+      translation: 
+      reply: Entrance.
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices:
+    - label: I-RI-GU-CHI. Entrance.
+      target: 50551c7addae4981a4625910bbd499db
+      key: 
+      value: 
+      requires: []
+    - label: 'Ummmmm... '
+      target: d648096601044de4b4d6ff6e7b5beb43
+      key: 
+      value: 
+      requires: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: 50551c7addae4981a4625910bbd499db
+    title: Reply 1
+    kind: 0
+    position: {x: 285, y: -0.8438885}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Ohhh, not bad! It means entrance! Not going to lie, I got lost here the
+        first time I came here.
+      translation: 
+      reply: Haha, well then. Shall we move on!
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 6
+        timing: 2
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 6
+        timing: 2
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 6e347076b8ee4f16be3929105ed4d6b4
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: d648096601044de4b4d6ff6e7b5beb43
+    title: Reply 2
+    kind: 0
+    position: {x: 285, y: 327.76373}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: 
+      text: "I-ri-guchi. It means \u201Centrance\u201D. I once spent an hour looking
+        for this door. "
+      translation: 
+      reply: I didn't answer in time...
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: No worries! Take it easy, we are all here to learn after all. Do not
+        be afraid to fail alright?
+      translation: 
+      reply: '... '
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 6
+        timing: 1
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 0.5, y: 0}
+        amount: 2
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Ahh, don't be sad. Failure is the mother of success after all! Without
+        further ado, let's go to the tower! Let's go let's go!
+      translation: 
+      reply: You are right, let's go!
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 7
+        timing: 0
+        parallel: 0
+        seconds: 1
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Talking
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 13
+        timing: 0
+        parallel: 1
+        seconds: 1
+        delay: 0
+        actor: {fileID: 0}
+        expression: 
+        position: {x: 0.85, y: 0.85}
+        amount: 2
+        sprite: {fileID: 21300014, guid: bfaa37552e4b487db1d5677e079d39c9, type: 3}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 2
+        timing: 2
+        parallel: 0
+        seconds: 0.1
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 2, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: cf18d825db934b7eafd34cdc0207c135
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: cf18d825db934b7eafd34cdc0207c135
+    title: Continue
+    kind: 5
+    position: {x: 656.92017, y: 362.7849}
+    notes: 
+    chapter: 
+    lines: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: 6e347076b8ee4f16be3929105ed4d6b4
+    title: Dialogue 5
+    kind: 0
+    position: {x: 541.8753, y: -2.5472198}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Well then, I will be waiting for you at the entrance!
+      translation: 
+      reply: What the, she went by like a flash. Wait for me!!!
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 15
+        timing: 1
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 0}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 2
+        timing: 1
+        parallel: 1
+        seconds: 0.2
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 2, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: cf18d825db934b7eafd34cdc0207c135
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}

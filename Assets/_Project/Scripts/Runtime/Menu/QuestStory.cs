@@ -66,14 +66,23 @@ namespace JLPTQuest
             loading=true;
             yield return Start(graph,false,null,preview,0,SceneManager.GetActiveScene().name==SceneName);
         }
-        static IEnumerator Start(StoryGraph graph,bool overlay,Action<string> done,Playback preview=null,int depth=0,bool standalone=false,bool covered=false)
+        internal static IEnumerator PlayStageStory(StoryGraph graph, bool opening, Action<string> done)
+        {
+            bool held = opening && ScreenTransition.HoldForOpening();
+            while (Busy) yield return null;
+            loading = true;
+            Motion.Start(Start(graph, false, done, returnToBattle: true, opening: opening, incomingWipe: held));
+        }
+
+        static IEnumerator Start(StoryGraph graph,bool overlay,Action<string> done,Playback preview=null,int depth=0,bool standalone=false,bool covered=false,bool returnToBattle=false,bool opening=false,bool incomingWipe=false)
         {
             var source=SceneManager.GetActiveScene();
             bool battle=source.name==GameFlow.BattleScene;
             float scale=Time.timeScale;
             if(battle)Time.timeScale=0;
             bool additive=!overlay && Application.CanStreamedLevelBeLoaded(SceneName) && !SceneManager.GetSceneByName(SceneName).isLoaded;
-            if(additive && depth==0)yield return ScreenTransition.CoverDialogue();
+            if (additive && depth == 0 && !incomingWipe)
+                yield return ScreenTransition.CoverDialogue(immediate: opening);
             if(additive)yield return SceneManager.LoadSceneAsync(SceneName,LoadSceneMode.Additive);
             bool closed=false;
             string result=null;
@@ -94,13 +103,18 @@ namespace JLPTQuest
             var player=StoryPlayer.Play(graph,options);
             var scene=SceneManager.GetSceneByName(SceneName);
             if(player&&additive&&scene.isLoaded)SceneManager.MoveGameObjectToScene(player.gameObject,scene);
-            if(covered || (additive && depth==0))yield return ScreenTransition.RevealDialogue();
+            if (incomingWipe)
+            {
+                ScreenTransition.OpeningReady();
+                while (ScreenTransition.Busy) yield return null;
+            }
+            else if(covered || (additive && depth==0))yield return ScreenTransition.RevealDialogue();
             while(player && !closed && source.isLoaded)yield return null;
             if(player&&!closed)player.Close();
             var exit=options.destination;
             bool allowed=!exit || preview==null || (exit.allowPreview &&
                 (exit.type==DestinationType.MenuScreen||exit.type==DestinationType.PlayStory));
-            bool chain=exit && allowed && exit.type==DestinationType.PlayStory && exit.story;
+            bool chain=!returnToBattle && exit && allowed && exit.type==DestinationType.PlayStory && exit.story;
             bool instant=exit && allowed && exit.transition==ExitStyle.Instant;
             bool wipe=additive&&scene.isLoaded&&source.isLoaded&&!instant;
             if(wipe)yield return ScreenTransition.CoverDialogue(exit&&allowed?exit.Sweep:Vector2.up);
@@ -116,6 +130,11 @@ namespace JLPTQuest
             try
             {
                 if(!source.isLoaded)yield break;
+                if (returnToBattle)
+                {
+                    done(result);
+                    yield break;
+                }
                 if(chain)Debug.LogWarning("Story chain stopped after 32 links. Check End destinations.");
                 if(exit && exit.Issue!=null)Debug.LogWarning(exit.name+" · "+exit.Issue);
                 if(exit && exit.Issue!=null){if(standalone)GameFlow.OpenMenu(MenuScreen.Home);yield break;}

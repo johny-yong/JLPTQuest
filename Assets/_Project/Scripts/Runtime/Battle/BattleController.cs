@@ -16,6 +16,8 @@ namespace JLPTQuest
     {
         [SerializeField] private ContentDatabase database;
         [SerializeField] private BattleConfig config;
+        [SerializeField] private StageStoryManager stageStories;
+        internal StageStoryManager StageStories => stageStories;
         [SerializeField] private string stageId = "R1-F1";
         [SerializeField] private Difficulty difficulty; //Like stageId, only used when the scene is opened straight in the editor
 
@@ -65,6 +67,8 @@ namespace JLPTQuest
             }
 
             feedback = gameObject.AddComponent<BattleFeedback>();
+            if (!stageStories)
+                Debug.LogWarning("BattleController has no Stage Story Manager assigned. Stage stories will be skipped.", this);
             answerTiles.Picked += OnPicked;
             hintBar.Picked += OnHintPicked;
             pauseView.PauseRequested += Pause;
@@ -94,7 +98,7 @@ namespace JLPTQuest
 
         void Update()
         {
-            if (session == null || QuestStory.Busy) return;
+            if (session == null || session.Phase == BattlePhase.NotStarted || QuestStory.Busy) return;
             if (!introducing && !StudyPanel.Visible) session.Tick(Time.deltaTime);
             if (!paused && !introducing && !StudyPanel.Visible && !session.Calm && session.Phase == BattlePhase.Asking)
             {
@@ -154,7 +158,7 @@ namespace JLPTQuest
             combo.Hide();
             playerHud.Refresh(session.Player);
             hintBar.Refresh(session);
-            session.Start();
+            StageStoryManager.Play(this, plan.stage.id, StageStoryManager.Moment.Opening, session.Start);
         }
 
         private void OnPicked(int index)
@@ -433,7 +437,8 @@ namespace JLPTQuest
             else if (next != null) onNext = () => PlayStage(next);
             string heading = plan.stage.title + (difficulty == Difficulty.Normal ? " cleared!" : " cleared on " + DifficultyText.Name(difficulty) + "!");
             ClearBoard();
-            victory.Show(heading, stars, StatsLine(), WordSeals(), StartStage, onNext, BackToTower, ReviewAction());
+            StageStoryManager.Play(this, plan.stage.id, StageStoryManager.Moment.Victory, () =>
+                victory.Show(heading, stars, StatsLine(), WordSeals(), StartStage, onNext, BackToTower, ReviewAction()));
         }
 
         //After the kana check: everything below the first missed row counts as done, and the next fight starts there
@@ -448,7 +453,8 @@ namespace JLPTQuest
             string heading = start > 12 ? "You can read hiragana!" : start == 1 ? "Let’s start with the vowels" : "Start on Floor " + start;
             string detail = right + "/" + trialAnswers.Count + " correct  ·  Next up, " + first.title;
             ClearBoard();
-            victory.Show(heading, new bool[0], detail, new List<string>(), StartStage, () => GameFlow.PlayStage(first.Id), BackToTower, null, "Start Floor " + first.floor);
+            StageStoryManager.Play(this, plan.stage.id, StageStoryManager.Moment.Victory, () =>
+                victory.Show(heading, new bool[0], detail, new List<string>(), StartStage, () => GameFlow.PlayStage(first.Id), BackToTower, null, "Start Floor " + first.floor));
         }
 
         //The last question stays readable through the result dim otherwise, so wipe the board first
@@ -462,13 +468,15 @@ namespace JLPTQuest
         {
             string detail = "Wave " + (session.WaveIndex + 1) + "/" + session.WaveCount + "  ·  " + session.CurrentEnemy.displayName + " won\n" + StatsLine();
             ClearBoard();
-            defeat.Show("Out of HP", detail, StartStage, BackToTower, ReadScroll, ReviewAction());
+            StageStoryManager.Play(this, plan.stage.id, StageStoryManager.Moment.Defeat, () =>
+                defeat.Show("Out of HP", detail, StartStage, BackToTower, ReadScroll, ReviewAction()));
         }
 
         //Time scale 0 stops the question clock and every WaitForSeconds in here and the views in one go
         private void Pause()
         {
-            if (session == null || paused || session.Phase == BattlePhase.StageCleared || session.Phase == BattlePhase.Defeated) return;
+            if (session == null || paused || QuestStory.Busy || session.Phase == BattlePhase.NotStarted ||
+                session.Phase == BattlePhase.StageCleared || session.Phase == BattlePhase.Defeated) return;
             paused = true;
             Time.timeScale = 0f;
             pauseView.Show();

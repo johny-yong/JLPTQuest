@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 588b02850ab749145b669ef9c4f08d19, type: 3}
-  m_Name: Proficiency Selection
+  m_Name: HeadToRealm0
   m_EditorClassIdentifier: StoryStage.Runtime::StoryStage.StoryDestination
-  type: 1
-  target: ProficiencySelection
+  type: 3
+  target: R0-F1
   story: {fileID: 0}
   transition: 0
   direction: 0
-  allowPreview: 1
+  allowPreview: 0

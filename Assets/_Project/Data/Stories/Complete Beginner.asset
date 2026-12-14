@@ -22,29 +22,35 @@ MonoBehaviour:
   defaults: []
   nodes:
   - id: 4e2d2a9ce669403bbcb11744976b49a3
-    title: Turn 1
+    title: Complete Beginner
     kind: 1
-    position: {x: 0, y: 140}
+    position: {x: -200.84389, y: 42.109715}
     notes: 
     chapter: 
     lines:
     - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
       expression: Talking
-      text: "Let\u2019s try one. \u3042 sounds like the \u201Cah\u201D in \u201CAh,
-        I get it!\u201D"
+      afterTyping: Idle
+      text: Oh, so you are just starting out. No worries, this place is pretty lenient
+        on beginners.
       translation: 
-      reply: Ah! Like that?
+      reply: 
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: "Then, let me give you on a heads-up. \"\u3042\" sounds like the \u201Cah\u201D
+        in \u201CAh, I get it!\u201D"
+      translation: 
+      reply: 
       voice: {fileID: 0}
       speed: 0
       cues: []
     choices:
-    - label: Ah! Like that?
+    - label: Ahhh~ Like that?
       target: 3371f886eb6c464ea4eb19b815b62ac2
-      key: 
-      value: 
-      requires: []
-    - label: What if I forget?
-      target: 017b2f96971243a0bdb9e0d4b7028319
       key: 
       value: 
       requires: []
@@ -54,18 +60,20 @@ MonoBehaviour:
     next: 
     otherwise: 
     outcome: 
+    destination: {fileID: 0}
   - id: 3371f886eb6c464ea4eb19b815b62ac2
-    title: Reply 1
+    title: Reply1
     kind: 0
-    position: {x: 285, y: 0}
+    position: {x: 63.059025, y: 46.413494}
     notes: 
     chapter: 
     lines:
     - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
       expression: Talking
-      text: "Exactly! That\u2019s your first one. Want to try it on the first floor?"
+      afterTyping: Idle
+      text: Exactly! Not bad for a first try, would you like head to the tower now?
       translation: 
-      reply: "Let\u2019s go!"
+      reply: Yay! But what if I panic and forget what I have learnt?
       voice: {fileID: 0}
       speed: 0
       cues: []
@@ -73,25 +81,53 @@ MonoBehaviour:
     actions: []
     rules: []
     any: 0
-    next: 76d1a18fbd64427f922791e8424ea837
+    next: 017b2f96971243a0bdb9e0d4b7028319
     otherwise: 
     outcome: 
+    destination: {fileID: 0}
   - id: 017b2f96971243a0bdb9e0d4b7028319
-    title: Reply 2
+    title: Reply2
     kind: 0
-    position: {x: 285, y: 240}
+    position: {x: 317.9114, y: 46.751034}
     notes: 
     chapter: 
     lines:
     - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
       expression: Talking
-      text: "Then I\u2019ll remind you. Let\u2019s find \u3042 together on the first
-        floor."
+      afterTyping: Idle
+      text: "Then I\u2019ll remind you. I will accompany you as your companion throughout
+        your journey in this tower."
       translation: 
-      reply: "Let\u2019s go!"
+      reply: 
       voice: {fileID: 0}
       speed: 0
       cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Well then, let's go let's go!
+      translation: 
+      reply: Woah, hold up!
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 2
+        timing: 1
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: 
+        position: {x: 0.74, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
     choices: []
     actions: []
     rules: []
@@ -99,10 +135,11 @@ MonoBehaviour:
     next: 76d1a18fbd64427f922791e8424ea837
     otherwise: 
     outcome: 
+    destination: {fileID: 0}
   - id: 76d1a18fbd64427f922791e8424ea837
-    title: Continue
+    title: ToRealm0
     kind: 5
-    position: {x: 570, y: 140}
+    position: {x: 566.13544, y: 59.519444}
     notes: 
     chapter: 
     lines: []
@@ -113,3 +150,4 @@ MonoBehaviour:
     next: 
     otherwise: 
     outcome: 
+    destination: {fileID: 11400000, guid: f7460a5812b23b24ba0d4e68934f0afa, type: 2}

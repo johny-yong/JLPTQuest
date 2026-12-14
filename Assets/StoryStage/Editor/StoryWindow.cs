@@ -43,6 +43,16 @@ namespace StoryStage.Editor
             var style=new GUIStyle(EditorStyles.label){fontSize=size,fontStyle=bold?FontStyle.Bold:FontStyle.Normal,clipping=TextClipping.Clip};
             style.normal.textColor=color;GUI.Label(r,value,style);
         }
+        [UnityEditor.Callbacks.OnOpenAsset]
+        static bool OpenStoryAsset(int instanceId, int line)
+        {
+            var graph = EditorUtility.InstanceIDToObject(instanceId) as StoryGraph;
+            if (!graph) return false;
+
+            Open(graph);
+            return true;
+        }
+
         [MenuItem("Window/Story Stage/Story Editor")]
         public static void Launch()=>Open(Selection.activeObject as StoryGraph);
         public static void Open(StoryGraph graph)
