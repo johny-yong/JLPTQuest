@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace JLPTQuest
 {
-    public class StudyPanel : MonoBehaviour
+    public partial class StudyPanel : MonoBehaviour
     {
         static StudyPanel current;
         public static bool Visible => current != null;
@@ -227,7 +227,8 @@ namespace JLPTQuest
         {
             var word = cards[i];
             var item = Record(word.id);
-            item.level = right ? Mathf.Min(5, item.level + 1) : 0;
+            if (database && database.words.Exists(w => w.id == word.id)) item.Review(right, DateTime.UtcNow);
+            else item.level = right ? Mathf.Min(5, item.level + 1) : 0;
             if (right) score++;
             if (!placement && !practice && right) Save.dojoStep = i + 1;
             SaveSystem.Save();

@@ -14,6 +14,750 @@ MonoBehaviour:
   m_EditorClassIdentifier: JLPTQuest.Runtime::JLPTQuest.QuestionSet
   lesson: 5
   questions:
+  - id: G05-de-D1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u306A\u3093\u3067\u3044\u304D\u307E\u3059\u304B\u300D\u300C\u3058\u3066\u3093\u3057\u3083\uFF3F\u3044\u304D\u307E\u3059\u3002\u300D"
+    instruction: Give the means of travel
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u3078"
+      - "\u3092"
+      - "\u306B"
+      - "\u3068"
+    rule: "Say \u3042\u308B\u3044\u3066 for on foot. Avoid \u3042\u3057\u3067 in
+      this sense."
+    focusChoice: 
+    feedback: "Say \u3042\u308B\u3044\u3066 for on foot. Avoid \u3042\u3057\u3067
+      in this sense."
+    english: How will you go? By bike.
+    grammar: G05-de
+    tags:
+    - dialogue
+    sheetRow: 358
+    wordIds:
+    - W05-01
+    - W05-05
+  - id: G05-de-R1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u30D0\u30B9\uFF3F\u304C\u3063\u3053\u3046\u3078\u3044\u304D\u307E\u3059\u3002"
+    instruction: Name the means of travel
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3092"
+      - "\u304B\u3089"
+    rule: "\u3067 marks the means of transport."
+    focusChoice: 
+    feedback: "\u3067 marks the means of transport. \u3078 points to the destination."
+    english: I take the bus to school.
+    grammar: G05-de
+    tags:
+    - review
+    sheetRow: 288
+    wordIds:
+    - W05-01
+    - W05-06
+  - id: G05-de-R2
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3067\u3093\u3057\u3083\uFF3F\u304B\u3048\u308A\u307E\u3059\u3002"
+    instruction: Name the means of travel
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3092"
+      - "\u304B\u3089"
+    rule: "\u3067 marks the means of transport."
+    focusChoice: 
+    feedback: "\u3067 marks the means of transport. \u3078 points to the destination."
+    english: I go home by train.
+    grammar: G05-de
+    tags:
+    - review
+    sheetRow: 289
+    wordIds:
+    - W05-03
+    - W05-04
+  - id: G05-de-R3
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u30BF\u30AF\u30B7\u30FC\uFF3F\u3048\u304D\u3078\u3044\u304D\u307E\u3059\u3002"
+    instruction: Name the means of travel
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3092"
+      - "\u304B\u3089"
+    rule: "\u3067 marks the means of transport."
+    focusChoice: 
+    feedback: "\u3067 marks the means of transport. \u3078 points to the destination."
+    english: I go to the station by taxi.
+    grammar: G05-de
+    tags:
+    - review
+    sheetRow: 290
+    wordIds:
+    - W03-12
+    - W05-01
+  - id: G05-de-R4
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3072\u3053\u3046\u304D\uFF3F\u306B\u307B\u3093\u3078\u3044\u304D\u307E\u3059\u3002"
+    instruction: Name the means of travel
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3092"
+      - "\u304B\u3089"
+    rule: "\u3067 marks the means of transport."
+    focusChoice: 
+    feedback: "\u3067 marks the means of transport. \u3078 points to the destination."
+    english: I go to Japan by plane.
+    grammar: G05-de
+    tags:
+    - review
+    sheetRow: 291
+    wordIds:
+    - W02-01
+    - W05-01
+  - id: G05-he-D1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3069\u3053\uFF3F\u3044\u304D\u307E\u3059\u304B\u300D\u300C\u304A\u304A\u3055\u304B\u3078\u3044\u304D\u307E\u3059\u3002\u300D"
+    instruction: Ask for a destination
+    slots:
+    - accepted:
+      - "\u3078"
+      - "\u306B"
+      wrong:
+      - "\u3067"
+      - "\u3092"
+      - "\u306E"
+      - "\u304B"
+    rule: "The direction particle \u3078 sounds like \u3048."
+    focusChoice: 
+    feedback: "The direction particle \u3078 sounds like \u3048."
+    english: Where are you going? Osaka.
+    grammar: G05-he
+    tags:
+    - dialogue
+    sheetRow: 357
+    wordIds:
+    - W05-01
+  - id: G05-he-R1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u304C\u3063\u3053\u3046\uFF3F\u3044\u304D\u307E\u3059\u3002"
+    instruction: Give the direction of travel
+    slots:
+    - accepted:
+      - "\u3078"
+      - "\u306B"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u304B"
+    rule: "\u3078 and \u306B can both mark a destination."
+    focusChoice: 
+    feedback: "\u3078 and \u306B can both mark a destination. \u3067 marks the means
+      of travel."
+    english: I head towards school.
+    grammar: G05-he
+    tags:
+    - review
+    sheetRow: 284
+    wordIds:
+    - W05-01
+  - id: G05-he-R2
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3046\u3061\uFF3F\u304B\u3048\u308A\u307E\u3059\u3002"
+    instruction: Give the direction of travel
+    slots:
+    - accepted:
+      - "\u3078"
+      - "\u306B"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u304B"
+    rule: "\u3078 and \u306B can both mark a destination."
+    focusChoice: 
+    feedback: "\u3078 and \u306B can both mark a destination. \u3067 marks the means
+      of travel."
+    english: I head home.
+    grammar: G05-he
+    tags:
+    - review
+    sheetRow: 285
+    wordIds:
+    - W05-03
+  - id: G05-he-R3
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u304D\u3087\u3046\u3068\uFF3F\u3044\u304D\u307E\u3059\u3002"
+    instruction: Give the direction of travel
+    slots:
+    - accepted:
+      - "\u3078"
+      - "\u306B"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u304B"
+    rule: "\u3078 and \u306B can both mark a destination."
+    focusChoice: 
+    feedback: "\u3078 and \u306B can both mark a destination. \u3067 marks the means
+      of travel."
+    english: I head towards Kyoto.
+    grammar: G05-he
+    tags:
+    - review
+    sheetRow: 286
+    wordIds:
+    - W05-01
+  - id: G05-he-R4
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u306B\u307B\u3093\uFF3F\u304D\u307E\u3057\u305F\u3002"
+    instruction: Give the direction of travel
+    slots:
+    - accepted:
+      - "\u3078"
+      - "\u306B"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u304B"
+    rule: "\u3078 and \u306B can both mark a destination."
+    focusChoice: 
+    feedback: "\u3078 and \u306B can both mark a destination. \u3067 marks the means
+      of travel."
+    english: I came to Japan.
+    grammar: G05-he
+    tags:
+    - review
+    sheetRow: 287
+    wordIds:
+    - W02-01
+  - id: G05-itsu-D1
+    lesson: 5
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\uFF3F\u304B\u3048\u308A\u307E\u3059\u304B\u300D\u300C\u3089\u3044\u3057\u3085\u3046\u3067\u3059\u3002\u300D"
+    instruction: Ask the question answered by next week
+    slots:
+    - accepted:
+      - "\u3044\u3064"
+      wrong:
+      - "\u3060\u308C"
+      - "\u306A\u3093\u3055\u3044"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u306B\u3093"
+    rule: "Use \u3044\u3064 without \u306B when asking when."
+    focusChoice: 
+    feedback: "Use \u3044\u3064 without \u306B when asking when."
+    english: When will you return? Next week.
+    grammar: G05-itsu
+    tags:
+    - dialogue
+    sheetRow: 360
+    wordIds:
+    - W05-03
+    - W00-03
+  - id: G05-itsu-R1
+    lesson: 5
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u306B\u307B\u3093\u3078\u3044\u304D\u307E\u3059\u304B\u3002"
+    instruction: Ask when
+    slots:
+    - accepted:
+      - "\u3044\u3064"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3055\u3044"
+      - "\u306A\u3093\u306B\u3093"
+    rule: "\u3044\u3064 asks when."
+    focusChoice: 
+    feedback: "\u3044\u3064 asks when. \u3060\u308C asks who."
+    english: When are you going to Japan?
+    grammar: G05-itsu
+    tags:
+    - review
+    sheetRow: 296
+    wordIds:
+    - W02-01
+    - W05-01
+  - id: G05-itsu-R2
+    lesson: 5
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u3046\u3061\u3078\u304B\u3048\u308A\u307E\u3059\u304B\u3002"
+    instruction: Ask when
+    slots:
+    - accepted:
+      - "\u3044\u3064"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3055\u3044"
+      - "\u306A\u3093\u306B\u3093"
+    rule: "\u3044\u3064 asks when."
+    focusChoice: 
+    feedback: "\u3044\u3064 asks when. \u3060\u308C asks who."
+    english: When are you going home?
+    grammar: G05-itsu
+    tags:
+    - review
+    sheetRow: 297
+    wordIds:
+    - W05-03
+  - id: G05-itsu-R3
+    lesson: 5
+    wordClass: 4
+    format: 0
+    prompt: "\u305F\u3093\u3058\u3087\u3046\u3073\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask when
+    slots:
+    - accepted:
+      - "\u3044\u3064"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3055\u3044"
+      - "\u306A\u3093\u306B\u3093"
+    rule: "\u3044\u3064 asks when."
+    focusChoice: 
+    feedback: "\u3044\u3064 asks when. \u3060\u308C asks who."
+    english: When is your birthday?
+    grammar: G05-itsu
+    tags:
+    - review
+    sheetRow: 298
+    wordIds:
+    - W05-12
+    - W00-03
+  - id: G05-itsu-R4
+    lesson: 5
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u3053\u3053\u3078\u304D\u307E\u3057\u305F\u304B\u3002"
+    instruction: Ask when
+    slots:
+    - accepted:
+      - "\u3044\u3064"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3055\u3044"
+      - "\u306A\u3093\u306B\u3093"
+    rule: "\u3044\u3064 asks when."
+    focusChoice: 
+    feedback: "\u3044\u3064 asks when. \u3060\u308C asks who."
+    english: When did you come here?
+    grammar: G05-itsu
+    tags:
+    - review
+    sheetRow: 299
+    wordIds: []
+  - id: G05-nimo-D1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3069\u3053\u3078\u3044\u304D\u307E\u3057\u305F\u304B\u300D\u300C\u3069\u3053\u3078\u3082\uFF3F\u3002\u300D"
+    instruction: Say you went nowhere
+    slots:
+    - accepted:
+      - "\u3044\u304D\u307E\u305B\u3093\u3067\u3057\u305F"
+      wrong:
+      - "\u3044\u304D\u307E\u3059"
+      - "\u3044\u304D\u307E\u3057\u305F"
+      - "\u3044\u304D\u307E\u305B\u3093"
+      - "\u3044\u304D\u307E\u3057\u3087\u3046"
+    rule: "Keep \u3082 and a negative verb together."
+    focusChoice: 
+    feedback: "Keep \u3082 and a negative verb together."
+    english: Where did you go? Nowhere.
+    grammar: G05-nimo
+    tags:
+    - dialogue
+    sheetRow: 361
+    wordIds: []
+  - id: G05-nimo-R1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u304D\u306E\u3046\u306F\u3069\u3053\u3078\uFF3F\u3044\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
+    instruction: Say nowhere
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u3068"
+    rule: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere."
+    focusChoice: 
+    feedback: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere. Keep
+      the negative ending."
+    english: I went nowhere yesterday.
+    grammar: G05-nimo
+    tags:
+    - review
+    sheetRow: 300
+    wordIds:
+    - W04-09
+  - id: G05-nimo-R2
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u304D\u3087\u3046\u306F\u3069\u3053\u3078\uFF3F\u3044\u304D\u307E\u305B\u3093\u3002"
+    instruction: Say nowhere
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u3068"
+    rule: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere."
+    focusChoice: 
+    feedback: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere. Keep
+      the negative ending."
+    english: I am not going anywhere today.
+    grammar: G05-nimo
+    tags:
+    - review
+    sheetRow: 301
+    wordIds: []
+  - id: G05-nimo-R3
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u306B\u3061\u3088\u3046\u3073\u306F\u3069\u3053\u3078\uFF3F\u3044\u304D\u307E\u305B\u3093\u3002"
+    instruction: Say nowhere
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u3068"
+    rule: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere."
+    focusChoice: 
+    feedback: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere. Keep
+      the negative ending."
+    english: I go nowhere on Sundays.
+    grammar: G05-nimo
+    tags:
+    - review
+    sheetRow: 302
+    wordIds: []
+  - id: G05-nimo-R4
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u3057\u305F\u306F\u3069\u3053\u3078\uFF3F\u3044\u304D\u307E\u305B\u3093\u3002"
+    instruction: Say nowhere
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306E"
+      - "\u3068"
+    rule: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere."
+    focusChoice: 
+    feedback: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere. Keep
+      the negative ending."
+    english: I will not go anywhere tomorrow.
+    grammar: G05-nimo
+    tags:
+    - review
+    sheetRow: 303
+    wordIds:
+    - W04-10
+  - id: G05-to-D1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3060\u308C\uFF3F\u3044\u304D\u307E\u3059\u304B\u300D\u300C\u3042\u306B\u3068\u3044\u304D\u307E\u3059\u3002\u300D"
+    instruction: Ask about a companion
+    slots:
+    - accepted:
+      - "\u3068"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3078"
+      - "\u3067"
+    rule: "The companion comes before \u3068, even with \u3044\u3063\u3057\u3087\u306B."
+    focusChoice: 
+    feedback: "The companion comes before \u3068, even with \u3044\u3063\u3057\u3087\u306B."
+    english: Who are you going with? My older brother.
+    grammar: G05-to
+    tags:
+    - dialogue
+    sheetRow: 359
+    wordIds:
+    - W05-01
+  - id: G05-to-R1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3068\u3082\u3060\u3061\uFF3F\u3044\u3063\u3057\u3087\u306B\u3044\u304D\u307E\u3059\u3002"
+    instruction: Say who goes along
+    slots:
+    - accepted:
+      - "\u3068"
+      wrong:
+      - "\u306B"
+      - "\u3067"
+      - "\u3092"
+      - "\u3078"
+    rule: "\u3068 marks a companion."
+    focusChoice: 
+    feedback: "\u3068 marks a companion. \u3067 marks a means of transport."
+    english: I go with a friend.
+    grammar: G05-to
+    tags:
+    - review
+    sheetRow: 292
+    wordIds:
+    - W05-01
+    - W05-07
+  - id: G05-to-R2
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u304B\u305E\u304F\uFF3F\u3044\u3063\u3057\u3087\u306B\u304B\u3048\u308A\u307E\u3059\u3002"
+    instruction: Say who goes along
+    slots:
+    - accepted:
+      - "\u3068"
+      wrong:
+      - "\u306B"
+      - "\u3067"
+      - "\u3092"
+      - "\u3078"
+    rule: "\u3068 marks a companion."
+    focusChoice: 
+    feedback: "\u3068 marks a companion. \u3067 marks a means of transport."
+    english: I go home with my family.
+    grammar: G05-to
+    tags:
+    - review
+    sheetRow: 293
+    wordIds:
+    - W05-03
+    - W05-08
+  - id: G05-to-R3
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u30DF\u30CA\u3055\u3093\uFF3F\u3044\u3063\u3057\u3087\u306B\u304D\u307E\u3057\u305F\u3002"
+    instruction: Say who goes along
+    slots:
+    - accepted:
+      - "\u3068"
+      wrong:
+      - "\u306B"
+      - "\u3067"
+      - "\u3092"
+      - "\u3078"
+    rule: "\u3068 marks a companion."
+    focusChoice: 
+    feedback: "\u3068 marks a companion. \u3067 marks a means of transport."
+    english: I came with Mina.
+    grammar: G05-to
+    tags:
+    - review
+    sheetRow: 294
+    wordIds: []
+  - id: G05-to-R4
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u306D\uFF3F\u3044\u3063\u3057\u3087\u306B\u3048\u304D\u3078\u3044\u304D\u307E\u3059\u3002"
+    instruction: Say who goes along
+    slots:
+    - accepted:
+      - "\u3068"
+      wrong:
+      - "\u306B"
+      - "\u3067"
+      - "\u3092"
+      - "\u3078"
+    rule: "\u3068 marks a companion."
+    focusChoice: 
+    feedback: "\u3068 marks a companion. \u3067 marks a means of transport."
+    english: I go to the station with my older sister.
+    grammar: G05-to
+    tags:
+    - review
+    sheetRow: 295
+    wordIds:
+    - W03-12
+    - W05-01
+  - id: G05-yo-D1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u307E\u3060\u306F\u3061\u3058\u3067\u3059\u304B\u300D\u300C\u3044\u3044\u3048\u3001\u3082\u3046\u3058\u3085\u3046\u3058\u3067\u3059\uFF3F\u3002\u300D"
+    instruction: "Correct the listener\u2019s assumption"
+    slots:
+    - accepted:
+      - "\u3088"
+      wrong:
+      - "\u3078"
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+    rule: "\u306D asks for agreement. \u3088 can sound assertive."
+    focusChoice: 
+    feedback: "\u306D asks for agreement. \u3088 can sound assertive."
+    english: "Is it still eight? No, it\u2019s already ten!"
+    grammar: G05-yo
+    tags:
+    - dialogue
+    sheetRow: 362
+    wordIds:
+    - W00-03
+  - id: G05-yo-R1
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u30D0\u30B9\u304C\u304D\u307E\u3059\uFF3F\u3002"
+    instruction: Tell the listener something new
+    slots:
+    - accepted:
+      - "\u3088"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u3088 flags news or a reminder."
+    focusChoice: 
+    feedback: "\u3088 flags news or a reminder. \u306D would invite agreement."
+    english: Heads up, the bus is coming!
+    grammar: G05-yo
+    tags:
+    - review
+    sheetRow: 304
+    wordIds:
+    - W05-06
+  - id: G05-yo-R2
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u3057\u305F\u306F\u3084\u3059\u307F\u3067\u3059\uFF3F\u3002"
+    instruction: Tell the listener something new
+    slots:
+    - accepted:
+      - "\u3088"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u3088 flags news or a reminder."
+    focusChoice: 
+    feedback: "\u3088 flags news or a reminder. \u306D would invite agreement."
+    english: Just so you know, tomorrow is a day off.
+    grammar: G05-yo
+    tags:
+    - review
+    sheetRow: 305
+    wordIds:
+    - W04-05
+    - W04-10
+    - W00-03
+  - id: G05-yo-R3
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3082\u3046\u304F\u3058\u3067\u3059\uFF3F\u3002"
+    instruction: Tell the listener something new
+    slots:
+    - accepted:
+      - "\u3088"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u3088 flags news or a reminder."
+    focusChoice: 
+    feedback: "\u3088 flags news or a reminder. \u306D would invite agreement."
+    english: "It\u2019s already nine, you know!"
+    grammar: G05-yo
+    tags:
+    - review
+    sheetRow: 306
+    wordIds:
+    - W00-03
+  - id: G05-yo-R4
+    lesson: 5
+    wordClass: 0
+    format: 0
+    prompt: "\u3048\u304D\u306F\u3042\u305D\u3053\u3067\u3059\uFF3F\u3002"
+    instruction: Tell the listener something new
+    slots:
+    - accepted:
+      - "\u3088"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u3088 flags news or a reminder."
+    focusChoice: 
+    feedback: "\u3088 flags news or a reminder. \u306D would invite agreement."
+    english: The station is over there, you know.
+    grammar: G05-yo
+    tags:
+    - review
+    sheetRow: 307
+    wordIds:
+    - W03-12
+    - W00-03
   - id: L05-001
     lesson: 5
     wordClass: 0
@@ -31,6 +775,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u307E\u3067"
     rule: "\u3078 marks where you're heading. \u306B works too."
+    focusChoice: 
+    feedback: "The direction particle \u3078 sounds like \u3048."
     english: I'm going to Kyoto tomorrow.
     grammar: G05-he
     tags:
@@ -56,6 +802,9 @@ MonoBehaviour:
       - "\u306E"
       - "\u304B\u3089"
     rule: "\u3067 marks how you travel: by train."
+    focusChoice: 
+    feedback: "Say \u3042\u308B\u3044\u3066 for on foot. Avoid \u3042\u3057\u3067
+      in this sense."
     english: I go to work by train.
     grammar: G05-de
     tags:
@@ -81,6 +830,8 @@ MonoBehaviour:
       - "\u3078"
       - "\u306E"
     rule: "\u3068 marks who you do something with."
+    focusChoice: 
+    feedback: "The companion comes before \u3068, even with \u3044\u3063\u3057\u3087\u306B."
     english: I came to Japan with a friend.
     grammar: G05-to
     tags:
@@ -106,6 +857,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
     rule: "A question word + \u3082 with a negative verb means not anywhere."
+    focusChoice: 
+    feedback: "Keep \u3082 and a negative verb together."
     english: I'm not going anywhere.
     grammar: G05-nimo
     tags:
@@ -130,6 +883,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u307E\u3067"
     rule: "\u3078 marks where you're heading: home."
+    focusChoice: 
+    feedback: "The direction particle \u3078 sounds like \u3048."
     english: I walk home.
     grammar: G05-he
     tags:
@@ -155,6 +910,8 @@ MonoBehaviour:
       - "\u3044\u304F\u3089"
       - "\u3069\u308C"
     rule: "\u3044\u3064 asks when."
+    focusChoice: 
+    feedback: "Use \u3044\u3064 without \u306B when asking when."
     english: "\u201CWhen did you come to Japan?\u201D \u201COn March 25.\u201D"
     grammar: G05-itsu
     tags:
@@ -180,6 +937,8 @@ MonoBehaviour:
       - "\u3054\u306B\u3093"
       - "\u308D\u304F\u306B\u3093"
     rule: "\u4E00\u4EBA\u3067 (\u3072\u3068\u308A\u3067) means alone."
+    focusChoice: 
+    feedback: "The companion comes before \u3068, even with \u3044\u3063\u3057\u3087\u306B."
     english: "\u201CWho are you going with?\u201D \u201CI\u2019m going alone.\u201D"
     grammar: G05-to
     tags:
@@ -205,6 +964,8 @@ MonoBehaviour:
       - "\u304D\u306E\u3046"
       - "\u305B\u3093\u3052\u3064"
     rule: "\u53BB\u5E74 (\u304D\u3087\u306D\u3093) means last year."
+    focusChoice: 
+    feedback: "Use \u3044\u3064 without \u306B when asking when."
     english: I came to Japan last year.
     grammar: G05-itsu
     tags:
@@ -229,6 +990,8 @@ MonoBehaviour:
       - "\u3080\u3044\u304B"
     rule: "The 1st of the month is \u3064\u3044\u305F\u3061. \u3044\u3061\u306B\u3061
       means one day."
+    focusChoice: 
+    feedback: "Use \u3044\u3064 without \u306B when asking when."
     english: "I\u2019m going back to my home country on April 1st."
     grammar: G05-itsu
     tags:
@@ -254,6 +1017,8 @@ MonoBehaviour:
       - "\u306F\u3064\u304B"
       - "\u3080\u3044\u304B"
     rule: "The 8th of the month is \u3088\u3046\u304B."
+    focusChoice: 
+    feedback: "Use \u3044\u3064 without \u306B when asking when."
     english: I came on May 8th.
     grammar: G05-itsu
     tags:
@@ -277,6 +1042,8 @@ MonoBehaviour:
       - "\u3054\u304C\u3064"
       - "\u308D\u304F\u304C\u3064"
     rule: "April is \u3057\u304C\u3064, not \u3088\u3093\u304C\u3064."
+    focusChoice: 
+    feedback: "Use \u3044\u3064 without \u306B when asking when."
     english: I went to Kyoto in April.
     grammar: G05-itsu
     tags:
@@ -301,6 +1068,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3067"
     rule: "End with \u3088 to share new information."
+    focusChoice: 
+    feedback: "\u306D asks for agreement. \u3088 can sound assertive."
     english: "\u201CDoes this bus go to the station?\u201D \u201CNo, the next one
       does.\u201D"
     grammar: G05-yo
@@ -328,6 +1097,8 @@ MonoBehaviour:
       - "{\u884C|\u3044}\u304D\u307E\u3059"
       - "{\u884C|\u3044}\u304D\u307E\u3057\u3087\u3046"
     rule: "\u304D\u306E\u3046 needs the past negative: \u307E\u305B\u3093\u3067\u3057\u305F."
+    focusChoice: 
+    feedback: "Keep \u3082 and a negative verb together."
     english: I didn't go anywhere yesterday.
     grammar: G05-nimo
     tags:
@@ -359,6 +1130,8 @@ MonoBehaviour:
       - "\u3068"
       - "\u306E"
     rule: "\u3068 marks who you go with, \u3078 marks where you go."
+    focusChoice: 
+    feedback: 
     english: Last week I went to Osaka with a friend.
     grammar: G05-to
     tags:
@@ -390,6 +1163,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u3068"
     rule: "\u306A\u3093\u3067 asks how you travel, and \u3078 marks where you go."
+    focusChoice: 
+    feedback: 
     english: "\u201CHow do you get to school?\u201D \u201CBy bus.\u201D"
     grammar: G05-de
     tags:
@@ -421,6 +1196,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u3068"
     rule: "\u306B marks the date, \u3078 marks where you're going."
+    focusChoice: 
+    feedback: 
     english: "I\u2019ll return to my home country next March."
     grammar: G05-he
     tags:
@@ -444,6 +1221,8 @@ MonoBehaviour:
       - "{\u884C|\u3044}\u304D\u307E\u305B\u3093\u3067\u3057\u305F"
       - "{\u6765|\u304D}\u307E\u3057\u305F"
     rule: "\u307E\u3059 becomes \u307E\u3057\u305F for the past."
+    focusChoice: 
+    feedback: 
     english: went
     grammar: G04-masu
     tags:
@@ -465,6 +1244,8 @@ MonoBehaviour:
       - "{\u6765|\u304D}\u307E\u305B\u3093"
       - "{\u6765|\u304F}\u307E\u305B\u3093\u3067\u3057\u305F"
     rule: "\u6765\u307E\u3059 keeps the reading \u304D: \u304D\u307E\u305B\u3093\u3067\u3057\u305F."
+    focusChoice: 
+    feedback: 
     english: didn't come
     grammar: G04-masu
     tags:
@@ -486,6 +1267,8 @@ MonoBehaviour:
       - "{\u5E30|\u304B\u3048}\u308A\u307E\u305B\u3093\u3067\u3057\u305F"
       - "{\u5E30|\u304B\u3048}\u308A\u307E\u3059"
     rule: "\u307E\u3059 becomes \u307E\u305B\u3093 for the negative."
+    focusChoice: 
+    feedback: 
     english: don't go home
     grammar: G04-masu
     tags:
@@ -504,6 +1287,8 @@ MonoBehaviour:
       - "\u3048\u304D"
       wrong: []
     rule: "\u99C5 (\u3048\u304D) means station."
+    focusChoice: 
+    feedback: 
     english: I'm going to the station.
     grammar: 
     tags:
@@ -523,6 +1308,8 @@ MonoBehaviour:
       - "\u30D0\u30B9"
       wrong: []
     rule: "\u30D0\u30B9 means bus."
+    focusChoice: 
+    feedback: 
     english: I'll go by bus.
     grammar: 
     tags:
@@ -542,6 +1329,8 @@ MonoBehaviour:
       - "\u3068\u3082\u3060\u3061"
       wrong: []
     rule: "\u53CB\u9054 (\u3068\u3082\u3060\u3061) means friend."
+    focusChoice: 
+    feedback: 
     english: I'll go with a friend.
     grammar: 
     tags:
@@ -561,6 +1350,8 @@ MonoBehaviour:
       wrong: []
     rule: "\u65B0\u5E79\u7DDA (\u3057\u3093\u304B\u3093\u305B\u3093) means bullet
       train."
+    focusChoice: 
+    feedback: 
     english: I'll go to Kyoto by bullet train.
     grammar: 
     tags:
@@ -579,6 +1370,8 @@ MonoBehaviour:
       - "\u3046\u3061"
       wrong: []
     rule: "\u3046\u3061 means home."
+    focusChoice: 
+    feedback: 
     english: I'm going home.
     grammar: 
     tags:
@@ -601,6 +1394,8 @@ MonoBehaviour:
         / {\u96FB\u8ECA|\u3067\u3093\u3057\u3083}\u3067 / {\u884C|\u3044}\u304D\u307E\u3059"
       wrong: []
     rule: "The \u3067 and \u3078 parts can swap places. The verb always comes last."
+    focusChoice: 
+    feedback: 
     english: I go to work by train.
     grammar: G05-de
     tags:
@@ -621,6 +1416,8 @@ MonoBehaviour:
         / {\u884C|\u3044}\u304D\u307E\u3057\u305F"
       wrong: []
     rule: "The \u3068 and \u3078 parts can swap places. The verb always comes last."
+    focusChoice: 
+    feedback: 
     english: I went to Kyoto with a friend.
     grammar: G05-to
     tags:
@@ -644,6 +1441,8 @@ MonoBehaviour:
       - "{\u5B66\u6821|\u304C\u3063\u3053\u3046}\u3078 {\u884C|\u3044}\u304D\u307E\u3059\u3002"
       - "\u3046\u3061\u3078 {\u5E30|\u304B\u3048}\u308A\u307E\u3059\u3002"
     rule: "\u3069\u3053\u3078 asks where to, so answer with a place and \u3078."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhere are you going?\u201D \u201CTo the station.\u201D"
     grammar: G05-he
     tags:
@@ -667,6 +1466,8 @@ MonoBehaviour:
       - "\u30D0\u30B9\u3067 {\u6765|\u304D}\u307E\u3057\u305F\u3002"
       - "{\u96FB\u8ECA|\u3067\u3093\u3057\u3083}\u3067 {\u6765|\u304D}\u307E\u3057\u305F\u3002"
     rule: "\u306A\u3093\u3067 asks how you came, so answer with a vehicle and \u3067."
+    focusChoice: 
+    feedback: 
     english: "\u201CHow did you get here?\u201D \u201CBy bike.\u201D"
     grammar: G05-de
     tags:
@@ -689,6 +1490,8 @@ MonoBehaviour:
       - "{\u4E00\u4EBA|\u3072\u3068\u308A}\u3067 {\u884C|\u3044}\u304D\u307E\u3059\u3002"
       - "{\u53CB\u9054|\u3068\u3082\u3060\u3061}\u3068 {\u884C|\u3044}\u304D\u307E\u3059\u3002"
     rule: "\u3060\u308C\u3068 asks who with, so answer with a person and \u3068."
+    focusChoice: 
+    feedback: 
     english: "\u201CWho are you going with?\u201D \u201CWith my family.\u201D"
     grammar: G05-to
     tags:
@@ -712,6 +1515,8 @@ MonoBehaviour:
       - "7{\u6708|\u304C\u3064}13{\u65E5|\u306B\u3061}\u3067\u3059\u3002"
       - "6{\u6708|\u304C\u3064}23{\u65E5|\u306B\u3061}\u3067\u3059\u3002"
     rule: "\u3044\u3064 asks when, so answer with a date."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhen is your birthday?\u201D \u201CJune 13th.\u201D"
     grammar: G05-itsu
     tags:

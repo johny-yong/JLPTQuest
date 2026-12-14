@@ -160,6 +160,9 @@ namespace JLPTQuest
             QuestionRound round = result.round;
             QuestionData q = round.question;
             bool hinted = round.hintsUsed.Count > 0;
+            if (q.wordIds != null)
+                foreach (string id in q.wordIds)
+                    KanaCourse.Study(data, id).met = true;
             var now = System.DateTime.UtcNow;
             bool familiar = Familiar(q, now);
             int before = ReviewRecord(q.grammar)?.box ?? 0;
@@ -168,6 +171,7 @@ namespace JLPTQuest
             if (round.isHeart && result.correct && !hinted) data.mistakes.Remove(round.mistakeId);
             data.playLog.Add(new AnswerHistory { stage = stage, question = q.id, grammar = q.grammar,
                 prompt = q.prompt, source = round.isParry ? "parry" : round.source,
+                selected = result.chosenIndex >= 0 && result.chosenIndex < round.options.Count ? round.options[result.chosenIndex] : null,
                 correct = result.correct, hinted = hinted, timedOut = result.timedOut,
                 boxBefore = before, boxAfter = ReviewRecord(q.grammar)?.box ?? 0,
                 seconds = System.Math.Max(0f, round.timeLimit - round.timeLeft), familiar = familiar, utcTicks = now.Ticks });

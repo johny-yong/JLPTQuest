@@ -303,6 +303,13 @@ MonoBehaviour:
     sheetRow: 8
   grammar:
   - id: G01-wa
+    example: "\u308F\u305F\u3057\u306F\u30EA\u30FC\u3067\u3059\u3002"
+    exampleEnglish: I am Lee.
+    comparison: "\u306F marks the topic."
+    commonMistake: "Write \u306F for the topic even though it sounds like \u308F."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: 
     lesson: 1
     name: "\u306F: the topic"
     pattern: "N1 \u306F N2 \u3067\u3059"
@@ -311,6 +318,14 @@ MonoBehaviour:
       means \u201CI\u2019m a student.\u201D"
     sheetRow: 2
   - id: G01-neg
+    example: "\u304C\u304F\u305B\u3044\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3002"
+    exampleEnglish: I am not a student.
+    comparison: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity."
+    commonMistake: "Use \u3058\u3083\u3042\u308A\u307E\u305B\u3093 after a noun.
+      Avoid adding \u3067\u3059 before it."
+    register: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 is conversational polite.
+      \u3067\u306F\u3042\u308A\u307E\u305B\u3093 is more formal."
+    prerequisite: G01-wa
     lesson: 1
     name: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093: is not"
     pattern: "N1 \u306F N2 \u3058\u3083\u3042\u308A\u307E\u305B\u3093"
@@ -318,6 +333,13 @@ MonoBehaviour:
       \u3067\u306F\u3042\u308A\u307E\u305B\u3093 is a little more formal."
     sheetRow: 3
   - id: G01-ka
+    example: "\u30EA\u30FC\u3055\u3093\u306F\u305B\u3093\u305B\u3044\u3067\u3059\u304B\u3002"
+    exampleEnglish: Is Lee a teacher?
+    comparison: "\u304B turns a polite statement into a direct question."
+    commonMistake: "Put \u304B after \u3067\u3059, not before it."
+    register: "\u3067\u3059\u304B is polite. With friends, a rising tone can mark
+      a question."
+    prerequisite: G01-wa
     lesson: 1
     name: "\u304B: asking a question"
     pattern: "N1 \u306F N2 \u3067\u3059\u304B"
@@ -325,6 +347,13 @@ MonoBehaviour:
       or \u3044\u3044\u3048\u3001\u301C\u3058\u3083\u3042\u308A\u307E\u305B\u3093."
     sheetRow: 4
   - id: G01-mo
+    example: "\u30DF\u30CA\u3055\u3093\u306F\u304C\u304F\u305B\u3044\u3067\u3059\u3002\u30B1\u30F3\u3055\u3093\u3082\u304C\u304F\u305B\u3044\u3067\u3059\u3002"
+    exampleEnglish: Ken is also a student.
+    comparison: "\u3082 adds a matching case."
+    commonMistake: "Replace \u306F with \u3082 when adding a second person."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-wa
     lesson: 1
     name: "\u3082: also"
     pattern: "N1 \u3082 N2 \u3067\u3059"
@@ -333,6 +362,14 @@ MonoBehaviour:
       too.\u201D"
     sheetRow: 5
   - id: G01-no
+    example: "\u308F\u305F\u3057\u306F\u3060\u3044\u304C\u304F\u306E\u304C\u304F\u305B\u3044\u3067\u3059\u3002"
+    exampleEnglish: I am a university student.
+    comparison: "\u306E links the first noun to the second."
+    commonMistake: "Put the owner first. \u308F\u305F\u3057\u306E\u307B\u3093 means
+      my book."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-wa
     lesson: 1
     name: "\u306E: joining two nouns"
     pattern: "N1 \u306E N2"
@@ -340,6 +377,13 @@ MonoBehaviour:
       {\u5B66\u751F|\u304C\u304F\u305B\u3044} means \u201Ca student at Sakura University\u201D."
     sheetRow: 6
   - id: G01-who
+    example: "\u3042\u306E\u3072\u3068\u306F\u3060\u308C\u3067\u3059\u304B\u3002"
+    exampleEnglish: Who is that person?
+    comparison: "\u3060\u308C asks for identity."
+    commonMistake: "An age question needs \u306A\u3093\u3055\u3044, not \u3060\u308C."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-ka
     lesson: 1
     name: "\u3060\u308C, \u306A\u3093\u3055\u3044: who and how old"
     pattern: "\u3060\u308C\u3067\u3059\u304B / \u306A\u3093\u3055\u3044\u3067\u3059\u304B"
@@ -348,6 +392,13 @@ MonoBehaviour:
       to sound more polite."
     sheetRow: 7
   - id: G01-san
+    example: "\u3053\u3061\u3089\u306F\u30EA\u30FC\u3055\u3093\u3067\u3059\u3002"
+    exampleEnglish: This is Mr Lee.
+    comparison: "\u3055\u3093 follows another person\u2019s name."
+    commonMistake: "Say \u308F\u305F\u3057\u306F\u30DF\u30CA\u3067\u3059 when introducing
+      yourself."
+    register: "\u3055\u3093 is respectful. Omit it for yourself."
+    prerequisite: G01-wa
     lesson: 1
     name: "\u3055\u3093: other people's names"
     pattern: "\u301C\u3055\u3093"
@@ -355,6 +406,13 @@ MonoBehaviour:
       own."
     sheetRow: 8
   - id: G01-kara
+    example: "\u308F\u305F\u3057\u306F\u30A4\u30F3\u30C9\u304B\u3089\u304D\u307E\u3057\u305F\u3002"
+    exampleEnglish: I came from India.
+    comparison: "\u304B\u3089 gives the starting point."
+    commonMistake: "The place before \u304B\u3089 is where the trip began."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-wa
     lesson: 1
     name: "\u304B\u3089: where you're from"
     pattern: "\u301C\u304B\u3089 {\u6765|\u304D}\u307E\u3057\u305F"
@@ -362,6 +420,14 @@ MonoBehaviour:
       means \u201CI\u2019m from Thailand.\u201D"
     sheetRow: 9
   - id: G02-kore
+    example: "\u3053\u308C\u306F\u304B\u304E\u3067\u3059\u3002"
+    exampleEnglish: This is a key.
+    comparison: "\u3053\u308C stands alone."
+    commonMistake: "Avoid \u3053\u308C\u307B\u3093. Say \u3053\u306E\u307B\u3093
+      or \u3053\u308C\u306F\u307B\u3093\u3067\u3059."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-wa
     lesson: 2
     name: "\u3053\u308C, \u305D\u308C, \u3042\u308C: this and that"
     pattern: "\u3053\u308C / \u305D\u308C / \u3042\u308C \u306F N \u3067\u3059"
@@ -369,6 +435,13 @@ MonoBehaviour:
       near the listener and \u3042\u308C for something far from both of you."
     sheetRow: 10
   - id: G02-kono
+    example: "\u3053\u306E\u307B\u3093\u306F\u308F\u305F\u3057\u306E\u3067\u3059\u3002"
+    exampleEnglish: This book is mine.
+    comparison: "\u3053\u306E modifies the noun immediately after it."
+    commonMistake: "Use \u3053\u306E before a noun. Never leave it by itself."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G02-kore
     lesson: 2
     name: "\u3053\u306E, \u305D\u306E, \u3042\u306E: this book, that person"
     pattern: "\u3053\u306E / \u305D\u306E / \u3042\u306E + N"
@@ -376,6 +449,13 @@ MonoBehaviour:
       {\u672C|\u307B\u3093} means \u201Cthis book\u201D. \u3053\u308C stands alone."
     sheetRow: 11
   - id: G02-no
+    example: "\u3053\u306E\u304B\u3055\u306F\u308F\u305F\u3057\u306E\u3067\u3059\u3002"
+    exampleEnglish: This umbrella is mine.
+    comparison: "\u306E can replace a noun already clear from context."
+    commonMistake: "Keep \u306E when the second noun is understood."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-no
     lesson: 2
     name: "\u306E: whose and what about"
     pattern: "\u308F\u305F\u3057\u306E N / \u30B3\u30F3\u30D4\u30E5\u30FC\u30BF\u30FC\u306E
@@ -386,6 +466,14 @@ MonoBehaviour:
       mine.\u201D"
     sheetRow: 12
   - id: G02-nan
+    example: "\u3053\u308C\u306F\u3060\u308C\u306E\u304B\u304E\u3067\u3059\u304B\u3002"
+    exampleEnglish: Whose key is this?
+    comparison: "\u3060\u308C\u306E asks who owns something."
+    commonMistake: "\u3060\u308C\u306E asks about an owner. \u306A\u3093\u306E asks
+      about a kind."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G02-no
     lesson: 2
     name: "\u306A\u3093, \u3060\u308C\u306E: what and whose"
     pattern: "\u306A\u3093\u3067\u3059\u304B / \u306A\u3093\u306E N / \u3060\u308C\u306E
@@ -394,6 +482,14 @@ MonoBehaviour:
       kind, and \u3060\u308C\u306E means \u201Cwhose\u201D."
     sheetRow: 13
   - id: G02-sou
+    example: "\u300C\u3053\u308C\u306F\u30DA\u30F3\u3067\u3059\u304B\u300D\u300C\u306F\u3044\u3001\u305D\u3046\u3067\u3059\u3002\u300D"
+    exampleEnglish: Yes, it is a pen.
+    comparison: "\u306F\u3044\u3001\u305D\u3046\u3067\u3059 confirms a statement."
+    commonMistake: "Use \u305D\u3046\u3067\u3059 to confirm. \u305D\u3046\u3067\u3059\u304B
+      acknowledges news."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-ka
     lesson: 2
     name: "\u305D\u3046\u3067\u3059: that's right"
     pattern: "\u306F\u3044\u3001\u305D\u3046\u3067\u3059 / \u3044\u3044\u3048\u3001\u3061\u304C\u3044\u307E\u3059"
@@ -402,6 +498,14 @@ MonoBehaviour:
       (\u201CNo, that\u2019s not right\u201D)."
     sheetRow: 14
   - id: G02-choice
+    example: "\u3053\u308C\u306F\u307B\u3093\u3067\u3059\u304B\u3001\u30CE\u30FC\u30C8\u3067\u3059\u304B\u3002"
+    exampleEnglish: Is this a book or a notebook?
+    comparison: "Repeat \u3067\u3059\u304B after each alternative to ask for a choice."
+    commonMistake: "Ask both alternatives with \u304B. A yes alone does not pick
+      one."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-ka
     lesson: 2
     name: "A \u3067\u3059\u304B\u3001B \u3067\u3059\u304B: either-or"
     pattern: "A \u3067\u3059\u304B\u3001B \u3067\u3059\u304B"
@@ -409,6 +513,13 @@ MonoBehaviour:
       \u3067\u3059."
     sheetRow: 15
   - id: G03-koko
+    example: "\u3053\u3053\u306F\u3046\u3051\u3064\u3051\u3067\u3059\u3002"
+    exampleEnglish: Here is reception.
+    comparison: "\u3053\u3053 points to a place near the speaker."
+    commonMistake: "\u3053\u3053 is for a place. \u3053\u308C is for a thing."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G02-kore
     lesson: 3
     name: "\u3053\u3053, \u305D\u3053, \u3042\u305D\u3053: places"
     pattern: "\u3053\u3053 / \u305D\u3053 / \u3042\u305D\u3053 \u306F N \u3067\u3059"
@@ -417,6 +528,13 @@ MonoBehaviour:
       forms are \u3053\u3061\u3089, \u305D\u3061\u3089 and \u3042\u3061\u3089."
     sheetRow: 16
   - id: G03-doko
+    example: "\u30C8\u30A4\u30EC\u306F\u3069\u3053\u3067\u3059\u304B\u3002"
+    exampleEnglish: Where is the bathroom?
+    comparison: "\u3069\u3053 asks for location."
+    commonMistake: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G03-koko
     lesson: 3
     name: "\u3069\u3053, \u3069\u3061\u3089: where"
     pattern: "N \u306F \u3069\u3053\u3067\u3059\u304B"
@@ -425,6 +543,13 @@ MonoBehaviour:
       means \u201CWhere are you from?\u201D"
     sheetRow: 17
   - id: G03-no
+    example: "\u3053\u308C\u306F\u306B\u307B\u3093\u306E\u304F\u308B\u307E\u3067\u3059\u3002"
+    exampleEnglish: This is a Japanese car.
+    comparison: "\u306E links an origin to a product."
+    commonMistake: "Place the country before \u306E and the product after it."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-no
     lesson: 3
     name: "\u306E: made in"
     pattern: "{\u65E5\u672C|\u306B\u307B\u3093}\u306E N"
@@ -433,6 +558,14 @@ MonoBehaviour:
       to find out where it\u2019s from."
     sheetRow: 18
   - id: G03-ikura
+    example: "\u3053\u306E\u304B\u3070\u3093\u306F\u3044\u304F\u3089\u3067\u3059\u304B\u3002"
+    exampleEnglish: How much is this bag?
+    comparison: "\u3044\u304F\u3089 asks about price."
+    commonMistake: "\u3044\u304F\u3089 asks the price. \u3044\u304F\u3064 asks how
+      many."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G01-ka
     lesson: 3
     name: "\u3044\u304F\u3089: how much"
     pattern: "N \u306F \u3044\u304F\u3089\u3067\u3059\u304B"
@@ -440,6 +573,14 @@ MonoBehaviour:
       500{\u5186|\u3048\u3093}\u3067\u3059."
     sheetRow: 19
   - id: G03-count
+    example: "\u3053\u306E\u307B\u3093\u306F\u3055\u3093\u3073\u3083\u304F\u3048\u3093\u3067\u3059\u3002"
+    exampleEnglish: This book costs 300 yen.
+    comparison: "In 300, \u3072\u3083\u304F becomes \u3073\u3083\u304F."
+    commonMistake: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F
+      or \u3074\u3083\u304F."
+    register: "Polite statements use \u3067\u3059. Plain noun statements can end
+      in \u3060."
+    prerequisite: G03-ikura
     lesson: 3
     name: Numbers that change sound
     pattern: "\u3055\u3093\u3073\u3083\u304F / \u306F\u3063\u305B\u3093 / \u3055\u3093\u304C\u3044"
@@ -448,6 +589,13 @@ MonoBehaviour:
       Ask \u306A\u3093\u304C\u3044 for the floor."
     sheetRow: 20
   - id: G04-time
+    example: "\u3044\u307E\u3001\u3055\u3093\u3058\u3067\u3059\u3002"
+    exampleEnglish: "It is three o\u2019clock."
+    comparison: "\u6642 (\u3058) marks an hour on the clock."
+    commonMistake: "Four o\u2019clock is \u3088\u3058, not \u3088\u3093\u3058."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G01-wa
     lesson: 4
     name: "\u301C\u3058\u301C\u3075\u3093: telling the time"
     pattern: "{\u4ECA|\u3044\u307E} \u301C{\u6642|\u3058}\u301C{\u5206|\u3075\u3093}\u3067\u3059"
@@ -457,6 +605,14 @@ MonoBehaviour:
       is a.m. and {\u5348\u5F8C|\u3054\u3054} is p.m."
     sheetRow: 21
   - id: G04-masu
+    example: "\u304D\u306E\u3046\u306F\u305F\u3089\u304D\u307E\u3057\u305F\u3002"
+    exampleEnglish: I worked yesterday.
+    comparison: "\u307E\u3057\u305F marks a completed polite action."
+    commonMistake: "For past negative use \u307E\u305B\u3093\u3067\u3057\u305F, not
+      \u307E\u305B\u3093\u307E\u3057\u305F."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G01-wa
     lesson: 4
     name: "\u307E\u3059 forms: do, don't, did, didn't"
     pattern: "\u301C\u307E\u3059 / \u301C\u307E\u305B\u3093 / \u301C\u307E\u3057\u305F
@@ -466,6 +622,13 @@ MonoBehaviour:
       past."
     sheetRow: 22
   - id: G04-ni
+    example: "\u3057\u3061\u3058\u306B\u304A\u304D\u307E\u3059\u3002"
+    exampleEnglish: I get up at seven.
+    comparison: "\u306B marks a specific time."
+    commonMistake: "Relative times such as \u304D\u3087\u3046 usually take no \u306B."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G04-time
     lesson: 4
     name: "\u306B: at a time"
     pattern: "\u301C{\u6642|\u3058}\u306B V"
@@ -473,6 +636,14 @@ MonoBehaviour:
       means \u201CI get up at six.\u201D"
     sheetRow: 23
   - id: G04-kara
+    example: "\u304F\u3058\u304B\u3089\u3054\u3058\u307E\u3067\u306F\u305F\u3089\u304D\u307E\u3059\u3002"
+    exampleEnglish: I work from nine to five.
+    comparison: "\u307E\u3067 gives the endpoint."
+    commonMistake: "Write the starting time before \u304B\u3089 and the end before
+      \u307E\u3067."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G04-time
     lesson: 4
     name: "\u304B\u3089, \u307E\u3067: from and until"
     pattern: "\u301C\u304B\u3089 \u301C\u307E\u3067"
@@ -481,6 +652,14 @@ MonoBehaviour:
       nine to five\u201D."
     sheetRow: 24
   - id: G04-to
+    example: "\u3084\u3059\u307F\u306F\u3069\u3088\u3046\u3073\u3068\u306B\u3061\u3088\u3046\u3073\u3067\u3059\u3002"
+    exampleEnglish: My days off are Saturday and Sunday.
+    comparison: "\u3068 links two nouns in a complete list."
+    commonMistake: "\u3068 connects nouns here. It cannot simply link two polite
+      sentences."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G01-no
     lesson: 4
     name: "\u3068: and"
     pattern: "N \u3068 N"
@@ -489,12 +668,26 @@ MonoBehaviour:
       Sunday\u201D."
     sheetRow: 25
   - id: G04-ne
+    example: "\u3044\u3044\u3066\u3093\u304D\u3067\u3059\u306D\u3002"
+    exampleEnglish: "Nice weather, isn\u2019t it?"
+    comparison: "\u306D invites agreement."
+    commonMistake: "Use \u3088 to tell someone something they do not know."
+    register: "\u306D softens a request for agreement. Use \u3067\u3059\u306D in
+      polite speech."
+    prerequisite: G01-wa
     lesson: 4
     name: "\u306D: sharing a feeling"
     pattern: "\u301C\u306D"
     explanation: "End with \u306D to invite agreement, like \u201Cisn\u2019t it?\u201D"
     sheetRow: 26
   - id: G05-he
+    example: "\u304C\u3063\u3053\u3046\u3078\u3044\u304D\u307E\u3059\u3002"
+    exampleEnglish: I head towards school.
+    comparison: "\u3078 marks direction and is pronounced \u3048."
+    commonMistake: "The direction particle \u3078 sounds like \u3048."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G01-kara
     lesson: 5
     name: "\u3078: going somewhere"
     pattern: "{\u5834\u6240|\u3070\u3057\u3087}\u3078 {\u884C|\u3044}\u304D\u307E\u3059"
@@ -503,6 +696,14 @@ MonoBehaviour:
       works too."
     sheetRow: 27
   - id: G05-de
+    example: "\u30D0\u30B9\u3067\u304C\u3063\u3053\u3046\u3078\u3044\u304D\u307E\u3059\u3002"
+    exampleEnglish: I take the bus to school.
+    comparison: "\u3067 marks the means of transport."
+    commonMistake: "Say \u3042\u308B\u3044\u3066 for on foot. Avoid \u3042\u3057\u3067
+      in this sense."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G05-he
     lesson: 5
     name: "\u3067: by train, by bus"
     pattern: "{\u96FB\u8ECA|\u3067\u3093\u3057\u3083}\u3067 {\u884C|\u3044}\u304D\u307E\u3059"
@@ -511,6 +712,13 @@ MonoBehaviour:
       own."
     sheetRow: 28
   - id: G05-to
+    example: "\u3068\u3082\u3060\u3061\u3068\u3044\u3063\u3057\u3087\u306B\u3044\u304D\u307E\u3059\u3002"
+    exampleEnglish: I go with a friend.
+    comparison: "\u3068 marks a companion."
+    commonMistake: "The companion comes before \u3068, even with \u3044\u3063\u3057\u3087\u306B."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G04-to
     lesson: 5
     name: "\u3068: with someone"
     pattern: "{\u53CB\u9054|\u3068\u3082\u3060\u3061}\u3068 {\u884C|\u3044}\u304D\u307E\u3059"
@@ -518,6 +726,13 @@ MonoBehaviour:
       whom?\u201D and {\u4E00\u4EBA|\u3072\u3068\u308A}\u3067 means \u201Calone\u201D."
     sheetRow: 29
   - id: G05-itsu
+    example: "\u3044\u3064\u306B\u307B\u3093\u3078\u3044\u304D\u307E\u3059\u304B\u3002"
+    exampleEnglish: When are you going to Japan?
+    comparison: "\u3044\u3064 asks when."
+    commonMistake: "Use \u3044\u3064 without \u306B when asking when."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G04-time
     lesson: 5
     name: "\u3044\u3064 and dates"
     pattern: "\u3044\u3064 / \u301C{\u6708|\u304C\u3064}\u301C{\u65E5|\u306B\u3061}"
@@ -526,6 +741,13 @@ MonoBehaviour:
       \u3057\u304C\u3064."
     sheetRow: 30
   - id: G05-nimo
+    example: "\u304D\u306E\u3046\u306F\u3069\u3053\u3078\u3082\u3044\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
+    exampleEnglish: I went nowhere yesterday.
+    comparison: "\u3069\u3053\u3078\u3082 with a negative verb means nowhere."
+    commonMistake: "Keep \u3082 and a negative verb together."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G05-he
     lesson: 5
     name: "\u3069\u3053\u3082 + negative: nowhere"
     pattern: "\u3069\u3053(\u3078)\u3082 {\u884C|\u3044}\u304D\u307E\u305B\u3093"
@@ -533,12 +755,26 @@ MonoBehaviour:
       and \u3069\u3053\u3078\u3082 means \u201Cnowhere\u201D."
     sheetRow: 31
   - id: G05-yo
+    example: "\u30D0\u30B9\u304C\u304D\u307E\u3059\u3088\u3002"
+    exampleEnglish: Heads up, the bus is coming!
+    comparison: "\u3088 flags news or a reminder."
+    commonMistake: "\u306D asks for agreement. \u3088 can sound assertive."
+    register: "\u3088 adds emphasis. Use \u3067\u3059\u3088 to keep the sentence
+      polite."
+    prerequisite: G04-ne
     lesson: 5
     name: "\u3088: telling someone"
     pattern: "\u301C\u3088"
     explanation: "End with \u3088 to tell someone something new."
     sheetRow: 32
   - id: G06-wo
+    example: "\u307F\u305A\u3092\u306E\u307F\u307E\u3059\u3002"
+    exampleEnglish: I drink water.
+    comparison: "\u3092 marks the object of the verb."
+    commonMistake: "Write \u3092 even though it sounds like \u304A."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G04-masu
     lesson: 6
     name: "\u3092: the thing you act on"
     pattern: "N \u3092 V"
@@ -546,6 +782,14 @@ MonoBehaviour:
       means \u201CI eat bread.\u201D For sports, use \u3092 with \u3057\u307E\u3059."
     sheetRow: 33
   - id: G06-de
+    example: "\u3046\u3061\u3067\u307B\u3093\u3092\u3088\u307F\u307E\u3059\u3002"
+    exampleEnglish: I read a book at home.
+    comparison: "\u3067 marks where an action happens."
+    commonMistake: "Use \u3067 for an activity. Use \u306B with \u3044\u307E\u3059
+      for location."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G05-de
     lesson: 6
     name: "\u3067: where it happens"
     pattern: "{\u5834\u6240|\u3070\u3057\u3087}\u3067 V"
@@ -554,6 +798,13 @@ MonoBehaviour:
       study at the library.\u201D \u3078 marks where you go."
     sheetRow: 34
   - id: G06-nani
+    example: "\u3042\u3057\u305F\u3001\u306A\u306B\u3092\u3057\u307E\u3059\u304B\u3002"
+    exampleEnglish: What will you do tomorrow?
+    comparison: "\u4F55 before \u3092 is read \u306A\u306B."
+    commonMistake: "Read \u4F55\u3092 as \u306A\u306B\u3092, not \u306A\u3093\u3092."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G06-wo
     lesson: 6
     name: "\u306A\u306B\u3092: what will you do"
     pattern: "{\u4F55|\u306A\u306B}\u3092 \u3057\u307E\u3059\u304B"
@@ -561,6 +812,14 @@ MonoBehaviour:
       the object followed by \u3092."
     sheetRow: 35
   - id: G06-ni
+    example: "\u3048\u304D\u3067\u3068\u3082\u3060\u3061\u306B\u3042\u3044\u307E\u3059\u3002"
+    exampleEnglish: I meet a friend at the station.
+    comparison: "\u306B marks the person you meet."
+    commonMistake: "With \u4F1A\u3044\u307E\u3059, \u3068 can also mark a meeting
+      partner."
+    register: "Polite examples use \u3067\u3059 or \u307E\u3059. Keep the particle
+      in plain speech."
+    prerequisite: G04-ni
     lesson: 6
     name: "\u306B: meeting someone"
     pattern: "N \u306B {\u4F1A|\u3042}\u3044\u307E\u3059"
@@ -568,6 +827,14 @@ MonoBehaviour:
       the person you meet."
     sheetRow: 36
   - id: G06-invite
+    example: "\u3044\u3063\u3057\u3087\u306B\u3054\u306F\u3093\u3092\u305F\u3079\u307E\u305B\u3093\u304B\u3002"
+    exampleEnglish: Would you like to eat together?
+    comparison: "\u307E\u305B\u3093\u304B offers a polite invitation as a question."
+    commonMistake: "Use \u307E\u305B\u3093\u304B to invite and \u307E\u3057\u3087\u3046
+      to suggest going ahead."
+    register: "\u307E\u305B\u3093\u304B is a polite invitation. \u306A\u3044\uFF1F
+      is casual."
+    prerequisite: G04-masu
     lesson: 6
     name: "\u307E\u305B\u3093\u304B, \u307E\u3057\u3087\u3046: inviting"
     pattern: "\u3044\u3063\u3057\u3087\u306B \u301C\u307E\u305B\u3093\u304B"
@@ -576,6 +843,13 @@ MonoBehaviour:
       (\u201CYes, let\u2019s!\u201D)."
     sheetRow: 37
   - id: G06-souka
+    example: "\u300C\u3042\u3057\u305F\u306F\u3084\u3059\u307F\u3067\u3059\u300D\u300C\u305D\u3046\u3067\u3059\u304B\u3002\u300D"
+    exampleEnglish: Oh, I see. Tomorrow is a day off.
+    comparison: "\u305D\u3046\u3067\u3059\u304B acknowledges new information."
+    commonMistake: Rising intonation can signal a question. Falling intonation can
+      signal understanding.
+    register: "\u305D\u3046\u3067\u3059\u304B is polite. \u305D\u3046\uFF1F is casual."
+    prerequisite: G02-sou
     lesson: 6
     name: "\u305D\u3046\u3067\u3059\u304B: oh, I see"
     pattern: "\u305D\u3046\u3067\u3059\u304B"
@@ -1483,4 +1757,4 @@ MonoBehaviour:
     exampleEnglish: I am a student.
     dojoOrder: 5
     sheetRow: 76
-  lastImport: 2026-12-13 18:54
+  lastImport: 2026-12-14 16:52

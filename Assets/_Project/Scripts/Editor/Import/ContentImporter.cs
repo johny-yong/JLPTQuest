@@ -20,7 +20,7 @@ namespace JLPTQuest.EditorTools
 
     /*
         Raw CSVs in, generated assets out.
-        Rows with errors get skipped and reported, every other row still goes in.
+        Build collects row errors. Publishing requires a clean validation pass.
         A missing tab or a missing column stops the whole import so a broken sync can never wipe content.
     */
     public static class ContentImporter
@@ -36,6 +36,7 @@ namespace JLPTQuest.EditorTools
             if (report.aborted) return report;
 
             ContentBundle bundle = Build(questions, enemies, stages, grammar, words, report);
+            if (report.ErrorCount > 0) report.aborted = true;
             if (!report.aborted) WriteAssets(bundle, settings, report);
             return report;
         }
@@ -68,6 +69,17 @@ namespace JLPTQuest.EditorTools
                     if (!wordIds.Contains(id)) report.Error("Questions", question.sheetRow, "wordIds", "Unknown word " + id);
             CheckStages(bundle, report);
             if (grammarTable != null) CheckGrammar(bundle, report);
+            foreach (var point in bundle.grammar)
+            {
+                if (!string.IsNullOrEmpty(point.prerequisite) &&
+                    (point.prerequisite == point.id || !bundle.grammar.Exists(g => g.id == point.prerequisite)))
+                    report.Error("Grammar", point.sheetRow, "prerequisite", "Select another ready grammar ID.");
+                if (!grammarTable.HasColumn("schemaVersion")) continue;
+                int count = bundle.questions.Where(q => q.grammar == point.id &&
+                    q.format == QuestionFormat.Strike && !q.tags.Contains("boss-only"))
+                    .Select(q => q.prompt).Distinct().Count();
+                if (count < 5) report.Warn("Grammar", point.sheetRow, "id", $"Distinct review sentences: {count}. Aim for at least five.");
+            }
 
             report.questionsImported = bundle.questions.Count;
             report.enemiesImported = bundle.enemies.Count;
@@ -188,6 +200,13 @@ namespace JLPTQuest.EditorTools
                 seenIds[id] = row.sheetRow;
 
                 RowStatus status = RowHelpers.ReadStatus(row, tab, report);
+                string schema = row.Get("schemaVersion");
+                if (schema != "" && schema != "1" && schema != "2")
+                {
+                    report.Error(tab, row.sheetRow, "schemaVersion", "Unsupported format. Use version 1 or 2.");
+                    report.aborted = true;
+                    continue;
+                }
                 if (status == RowStatus.Draft)
                 {
                     report.draftsSkipped++;
@@ -261,6 +280,14 @@ namespace JLPTQuest.EditorTools
 
             foreach (string column in table.MissingColumns(required))
                 report.Abort(tab, "the header row is missing the '" + column + "' column");
+            if (table.rows.Any(row => row.Get("schemaVersion") == "2"))
+            {
+                string[] extra = tab == "Questions" ? new[] { "focusChoice", "feedback" } :
+                    tab == "Grammar" ? new[] { "example", "exampleEnglish", "comparison", "commonMistake", "register", "prerequisite" } :
+                    Array.Empty<string>();
+                foreach (string column in table.MissingColumns(extra))
+                    report.Abort(tab, "Version 2 needs the '" + column + "' column. Its cells can be blank.");
+            }
             return table;
         }
 

@@ -59,7 +59,8 @@ namespace JLPTQuest
             translation.gameObject.SetActive(!string.IsNullOrWhiteSpace(question.english));
             cue.text = PromptDisplay.Cue(question.instruction);
             cue.gameObject.SetActive(cue.text.Length > 0);
-            rule.text = question.rule;
+            rule.text = question.Explain(!result.correct && result.chosenIndex >= 0 &&
+                result.chosenIndex < result.round.options.Count ? result.round.options[result.chosenIndex] : null);
             tapHint.enabled = false;
 
             shownAt = Time.unscaledTime;

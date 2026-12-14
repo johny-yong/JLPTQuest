@@ -14,6 +14,1021 @@ MonoBehaviour:
   m_EditorClassIdentifier: JLPTQuest.Runtime::JLPTQuest.QuestionSet
   lesson: 1
   questions:
+  - id: G01-ka-D1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u304A\u306A\u307E\u3048\u306F\u306A\u3093\u3067\u3059\uFF3F\u300D\u300C\u30E6\u30A4\u3067\u3059\u3002\u300D"
+    instruction: Ask a name
+    slots:
+    - accepted:
+      - "\u304B"
+      wrong:
+      - "\u306E"
+      - "\u304C"
+      - "\u306B"
+      - "\u3067"
+    rule: "Put \u304B after \u3067\u3059, not before it."
+    focusChoice: 
+    feedback: "Put \u304B after \u3067\u3059, not before it."
+    english: What is your name? Yui.
+    grammar: G01-ka
+    tags:
+    - dialogue
+    sheetRow: 334
+    wordIds:
+    - W01-09
+    - W00-03
+  - id: G01-ka-R1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30EA\u30FC\u3055\u3093\u306F\u305B\u3093\u305B\u3044\u3067\u3059\uFF3F\u3002"
+    instruction: Ask a yes or no question
+    slots:
+    - accepted:
+      - "\u304B"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u3068"
+    rule: "\u304B turns a polite statement into a direct question."
+    focusChoice: 
+    feedback: "\u304B turns a polite statement into a direct question."
+    english: Is Lee a teacher?
+    grammar: G01-ka
+    tags:
+    - review
+    sheetRow: 192
+    wordIds:
+    - W01-02
+    - W00-03
+  - id: G01-ka-R2
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u304C\u304F\u305B\u3044\u3067\u3059\uFF3F\u3002"
+    instruction: Ask a yes or no question
+    slots:
+    - accepted:
+      - "\u304B"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u3068"
+    rule: "\u304B turns a polite statement into a direct question."
+    focusChoice: 
+    feedback: "\u304B turns a polite statement into a direct question."
+    english: Are you a student?
+    grammar: G01-ka
+    tags:
+    - review
+    sheetRow: 193
+    wordIds:
+    - W01-01
+    - W00-03
+  - id: G01-ka-R3
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u3053\u3061\u3089\u306F\u30DF\u30CA\u3055\u3093\u3067\u3059\uFF3F\u3002"
+    instruction: Ask a yes or no question
+    slots:
+    - accepted:
+      - "\u304B"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u3068"
+    rule: "\u304B turns a polite statement into a direct question."
+    focusChoice: 
+    feedback: "\u304B turns a polite statement into a direct question."
+    english: Is this Mina?
+    grammar: G01-ka
+    tags:
+    - review
+    sheetRow: 194
+    wordIds:
+    - W00-03
+  - id: G01-ka-R4
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30B1\u30F3\u3055\u3093\u306F\u3044\u3057\u3083\u3067\u3059\uFF3F\u3002"
+    instruction: Ask a yes or no question
+    slots:
+    - accepted:
+      - "\u304B"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u3068"
+    rule: "\u304B turns a polite statement into a direct question."
+    focusChoice: 
+    feedback: "\u304B turns a polite statement into a direct question."
+    english: Is Ken a doctor?
+    grammar: G01-ka
+    tags:
+    - review
+    sheetRow: 195
+    wordIds:
+    - W01-04
+    - W00-03
+  - id: G01-kara-D1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3069\u3053\uFF3F\u304D\u307E\u3057\u305F\u304B\u300D\u300C\u30BF\u30A4\u304B\u3089\u3067\u3059\u3002\u300D"
+    instruction: Ask about origin
+    slots:
+    - accepted:
+      - "\u304B\u3089"
+      wrong:
+      - "\u307E\u3067"
+      - "\u3092"
+      - "\u3068"
+      - "\u3067"
+    rule: "The place before \u304B\u3089 is where the trip began."
+    focusChoice: 
+    feedback: "The place before \u304B\u3089 is where the trip began."
+    english: Where did you come from? Thailand.
+    grammar: G01-kara
+    tags:
+    - dialogue
+    sheetRow: 339
+    wordIds:
+    - W00-03
+  - id: G01-kara-R1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F\u30A4\u30F3\u30C9\uFF3F\u304D\u307E\u3057\u305F\u3002"
+    instruction: Give the place of origin
+    slots:
+    - accepted:
+      - "\u304B\u3089"
+      wrong:
+      - "\u307E\u3067"
+      - "\u3092"
+      - "\u3068"
+      - "\u3067"
+    rule: "\u304B\u3089 gives the starting point."
+    focusChoice: 
+    feedback: "\u304B\u3089 gives the starting point. \u307E\u3067 marks the endpoint."
+    english: I came from India.
+    grammar: G01-kara
+    tags:
+    - review
+    sheetRow: 212
+    wordIds:
+    - W00-01
+  - id: G01-kara-R2
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30EA\u30FC\u3055\u3093\u306F\u3061\u3085\u3046\u3054\u304F\uFF3F\u304D\u307E\u3057\u305F\u3002"
+    instruction: Give the place of origin
+    slots:
+    - accepted:
+      - "\u304B\u3089"
+      wrong:
+      - "\u307E\u3067"
+      - "\u3092"
+      - "\u3068"
+      - "\u3067"
+    rule: "\u304B\u3089 gives the starting point."
+    focusChoice: 
+    feedback: "\u304B\u3089 gives the starting point. \u307E\u3067 marks the endpoint."
+    english: Lee came from China.
+    grammar: G01-kara
+    tags:
+    - review
+    sheetRow: 213
+    wordIds: []
+  - id: G01-kara-R3
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u305B\u3093\u305B\u3044\u306F \u30AB\u30CA\u30C0\uFF3F\u304D\u307E\u3057\u305F\u3002"
+    instruction: Give the place of origin
+    slots:
+    - accepted:
+      - "\u304B\u3089"
+      wrong:
+      - "\u307E\u3067"
+      - "\u3092"
+      - "\u3068"
+      - "\u3067"
+    rule: "\u304B\u3089 gives the starting point."
+    focusChoice: 
+    feedback: "\u304B\u3089 gives the starting point. \u307E\u3067 marks the endpoint."
+    english: The teacher came from Canada.
+    grammar: G01-kara
+    tags:
+    - review
+    sheetRow: 214
+    wordIds:
+    - W01-02
+  - id: G01-kara-R4
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30B1\u30F3\u3055\u3093\u306F\u30A2\u30E1\u30EA\u30AB\uFF3F\u304D\u307E\u3057\u305F\u3002"
+    instruction: Give the place of origin
+    slots:
+    - accepted:
+      - "\u304B\u3089"
+      wrong:
+      - "\u307E\u3067"
+      - "\u3092"
+      - "\u3068"
+      - "\u3067"
+    rule: "\u304B\u3089 gives the starting point."
+    focusChoice: 
+    feedback: "\u304B\u3089 gives the starting point. \u307E\u3067 marks the endpoint."
+    english: Ken came from the US.
+    grammar: G01-kara
+    tags:
+    - review
+    sheetRow: 215
+    wordIds: []
+  - id: G01-mo-D1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u308F\u305F\u3057\u306F\u30A8\u30F3\u30B8\u30CB\u30A2\u3067\u3059\u300D\u300C\u308F\u305F\u3057\uFF3F\u3067\u3059\u3002\u300D"
+    instruction: "Say \u201CMe too\u201D"
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u306B"
+      - "\u3067"
+      - "\u3092"
+      - "\u3078"
+    rule: "Replace \u306F with \u3082 when adding a second person."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
+    english: I am an engineer. Me too.
+    grammar: G01-mo
+    tags:
+    - dialogue
+    sheetRow: 335
+    wordIds:
+    - W01-06
+    - W00-01
+    - W00-03
+  - id: G01-mo-R1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30DF\u30CA\u3055\u3093\u306F\u304C\u304F\u305B\u3044\u3067\u3059\u3002\u30B1\u30F3\u3055\u3093\uFF3F\u304C\u304F\u305B\u3044\u3067\u3059\u3002"
+    instruction: Say this is also true
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3082 adds a matching case."
+    focusChoice: 
+    feedback: "\u3082 adds a matching case. \u306F alone does not express \u201Calso\u201D."
+    english: Ken is also a student.
+    grammar: G01-mo
+    tags:
+    - review
+    sheetRow: 196
+    wordIds:
+    - W01-01
+    - W00-03
+  - id: G01-mo-R2
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F\u3044\u3057\u3083\u3067\u3059\u3002\u3042\u306E\u3072\u3068\uFF3F\u3044\u3057\u3083\u3067\u3059\u3002"
+    instruction: Say this is also true
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3082 adds a matching case."
+    focusChoice: 
+    feedback: "\u3082 adds a matching case. \u306F alone does not express \u201Calso\u201D."
+    english: That person is a doctor too.
+    grammar: G01-mo
+    tags:
+    - review
+    sheetRow: 197
+    wordIds:
+    - W01-04
+    - W01-08
+    - W00-01
+    - W00-03
+  - id: G01-mo-R3
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30EA\u30FC\u3055\u3093\u306F\u305B\u3093\u305B\u3044\u3067\u3059\u3002\u308F\u305F\u3057\uFF3F\u305B\u3093\u305B\u3044\u3067\u3059\u3002"
+    instruction: Say this is also true
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3082 adds a matching case."
+    focusChoice: 
+    feedback: "\u3082 adds a matching case. \u306F alone does not express \u201Calso\u201D."
+    english: I am a teacher too.
+    grammar: G01-mo
+    tags:
+    - review
+    sheetRow: 198
+    wordIds:
+    - W01-02
+    - W00-01
+    - W00-03
+  - id: G01-mo-R4
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u306E\u3072\u3068\u306F\u306B\u307B\u3093\u3058\u3093\u3067\u3059\u3002\u30DF\u30CA\u3055\u3093\uFF3F\u306B\u307B\u3093\u3058\u3093\u3067\u3059\u3002"
+    instruction: Say this is also true
+    slots:
+    - accepted:
+      - "\u3082"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3082 adds a matching case."
+    focusChoice: 
+    feedback: "\u3082 adds a matching case. \u306F alone does not express \u201Calso\u201D."
+    english: Mina is Japanese too.
+    grammar: G01-mo
+    tags:
+    - review
+    sheetRow: 199
+    wordIds:
+    - W01-08
+    - W00-03
+  - id: G01-neg-D1
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u305B\u3093\u305B\u3044\u3067\u3059\u304B\u300D\u300C\u3044\u3044\u3048\u3001\u305B\u3093\u305B\u3044\uFF3F\u3002\u300D"
+    instruction: Deny it politely
+    slots:
+    - accepted:
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093"
+      wrong:
+      - "\u3067\u3059"
+      - "\u3067\u3059\u304B"
+      - "\u3067\u3057\u305F"
+      - "\u3067\u3059\u306D"
+    rule: "Use \u3058\u3083\u3042\u308A\u307E\u305B\u3093 after a noun. Avoid adding
+      \u3067\u3059 before it."
+    focusChoice: 
+    feedback: "Use \u3058\u3083\u3042\u308A\u307E\u305B\u3093 after a noun. Avoid
+      adding \u3067\u3059 before it."
+    english: No, I am not a teacher.
+    grammar: G01-neg
+    tags:
+    - dialogue
+    sheetRow: 333
+    wordIds:
+    - W01-02
+    - W00-03
+  - id: G01-neg-R1
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u304C\u304F\u305B\u3044\uFF3F\u3002"
+    instruction: I am not a student.
+    slots:
+    - accepted:
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093"
+      wrong:
+      - "\u3067\u3059"
+      - "\u3067\u3057\u305F"
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u3067\u3059\u304B"
+    rule: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity."
+    focusChoice: 
+    feedback: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity.
+      \u3067\u3057\u305F describes the past."
+    english: I am not a student.
+    grammar: G01-neg
+    tags:
+    - review
+    sheetRow: 188
+    wordIds:
+    - W01-01
+  - id: G01-neg-R2
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u3042\u306E\u3072\u3068\u306F \u3044\u3057\u3083\uFF3F\u3002"
+    instruction: That person is not a doctor.
+    slots:
+    - accepted:
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093"
+      wrong:
+      - "\u3067\u3059"
+      - "\u3067\u3057\u305F"
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u3067\u3059\u304B"
+    rule: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity."
+    focusChoice: 
+    feedback: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity.
+      \u3067\u3057\u305F describes the past."
+    english: That person is not a doctor.
+    grammar: G01-neg
+    tags:
+    - review
+    sheetRow: 189
+    wordIds:
+    - W01-04
+    - W01-08
+  - id: G01-neg-R3
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u3053\u306F\u304C\u3063\u3053\u3046\uFF3F\u3002"
+    instruction: This is not a school.
+    slots:
+    - accepted:
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093"
+      wrong:
+      - "\u3067\u3059"
+      - "\u3067\u3057\u305F"
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u3067\u3059\u304B"
+    rule: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity."
+    focusChoice: 
+    feedback: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity.
+      \u3067\u3057\u305F describes the past."
+    english: This is not a school.
+    grammar: G01-neg
+    tags:
+    - review
+    sheetRow: 190
+    wordIds: []
+  - id: G01-neg-R4
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F\u305B\u3093\u305B\u3044\uFF3F\u3002"
+    instruction: I am not a teacher.
+    slots:
+    - accepted:
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093"
+      wrong:
+      - "\u3067\u3059"
+      - "\u3067\u3057\u305F"
+      - "\u3058\u3083\u3042\u308A\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u3067\u3059\u304B"
+    rule: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity."
+    focusChoice: 
+    feedback: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 denies a present identity.
+      \u3067\u3057\u305F describes the past."
+    english: I am not a teacher.
+    grammar: G01-neg
+    tags:
+    - review
+    sheetRow: 191
+    wordIds:
+    - W01-02
+    - W00-01
+  - id: G01-no-D1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3060\u308C\u3067\u3059\u304B\u300D\u300C\u308F\u305F\u3057\uFF3F\u3042\u306D\u3067\u3059\u3002\u300D"
+    instruction: Explain the relationship
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3078"
+      - "\u304B"
+    rule: "Put the owner first. \u308F\u305F\u3057\u306E\u307B\u3093 means my book."
+    focusChoice: 
+    feedback: "Put the owner first. \u308F\u305F\u3057\u306E\u307B\u3093 means my
+      book."
+    english: Who is it? My older sister.
+    grammar: G01-no
+    tags:
+    - dialogue
+    sheetRow: 336
+    wordIds:
+    - W00-01
+    - W00-03
+  - id: G01-no-R1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\u306F\u3060\u3044\u304C\u304F\uFF3F\u304C\u304F\u305B\u3044\u3067\u3059\u3002"
+    instruction: Link the two nouns
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B"
+    rule: "\u306E links the first noun to the second."
+    focusChoice: 
+    feedback: "\u306E links the first noun to the second. \u3092 marks an object
+      of a verb."
+    english: I am a university student.
+    grammar: G01-no
+    tags:
+    - review
+    sheetRow: 200
+    wordIds:
+    - W01-01
+    - W01-07
+    - W00-01
+    - W00-03
+  - id: G01-no-R2
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u3053\u3061\u3089\u306F\u308F\u305F\u3057\uFF3F\u305B\u3093\u305B\u3044\u3067\u3059\u3002"
+    instruction: Link the two nouns
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B"
+    rule: "\u306E links the first noun to the second."
+    focusChoice: 
+    feedback: "\u306E links the first noun to the second. \u3092 marks an object
+      of a verb."
+    english: This is my teacher.
+    grammar: G01-no
+    tags:
+    - review
+    sheetRow: 201
+    wordIds:
+    - W01-02
+    - W00-01
+    - W00-03
+  - id: G01-no-R3
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30B1\u30F3\u3055\u3093\u306F\u306B\u307B\u3093\u3054\uFF3F\u305B\u3093\u305B\u3044\u3067\u3059\u3002"
+    instruction: Link the two nouns
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B"
+    rule: "\u306E links the first noun to the second."
+    focusChoice: 
+    feedback: "\u306E links the first noun to the second. \u3092 marks an object
+      of a verb."
+    english: Ken teaches Japanese.
+    grammar: G01-no
+    tags:
+    - review
+    sheetRow: 202
+    wordIds:
+    - W01-02
+    - W00-03
+  - id: G01-no-R4
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30DF\u30CA\u3055\u3093\u306F\u308F\u305F\u3057\uFF3F\u3068\u3082\u3060\u3061\u3067\u3059\u3002"
+    instruction: Link the two nouns
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B"
+    rule: "\u306E links the first noun to the second."
+    focusChoice: 
+    feedback: "\u306E links the first noun to the second. \u3092 marks an object
+      of a verb."
+    english: Mina is my friend.
+    grammar: G01-no
+    tags:
+    - review
+    sheetRow: 203
+    wordIds:
+    - W00-01
+    - W00-03
+  - id: G01-san-D1
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3059\u307F\u307E\u305B\u3093\u3001\u3084\u307E\u3060\uFF3F\u3067\u3059\u304B\u3002\u300D"
+    instruction: Ask politely for Yamada
+    slots:
+    - accepted:
+      - "\u3055\u3093"
+      wrong:
+      - "\u3055\u3044"
+      - "\u3058"
+      - "\u3048\u3093"
+      - "\u307B\u3093"
+    rule: "Say \u308F\u305F\u3057\u306F\u30DF\u30CA\u3067\u3059 when introducing
+      yourself."
+    focusChoice: 
+    feedback: "Say \u308F\u305F\u3057\u306F\u30DF\u30CA\u3067\u3059 when introducing
+      yourself."
+    english: Excuse me, are you Mr Yamada?
+    grammar: G01-san
+    tags:
+    - dialogue
+    sheetRow: 338
+    wordIds:
+    - W00-03
+  - id: G01-san-R1
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u3061\u3089\u306F\u30EA\u30FC\uFF3F\u3067\u3059\u3002"
+    instruction: Address someone respectfully
+    slots:
+    - accepted:
+      - "\u3055\u3093"
+      wrong:
+      - "\u3055\u3044"
+      - "\u306B\u3093"
+      - "\u3058"
+      - "\u3048\u3093"
+    rule: "\u3055\u3093 follows another person\u2019s name."
+    focusChoice: 
+    feedback: "\u3055\u3093 follows another person\u2019s name. Avoid it when introducing
+      yourself."
+    english: This is Mr Lee.
+    grammar: G01-san
+    tags:
+    - review
+    sheetRow: 208
+    wordIds:
+    - W00-03
+  - id: G01-san-R2
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u30DF\u30CA\uFF3F\u306F\u305B\u3093\u305B\u3044\u3067\u3059\u3002"
+    instruction: Address someone respectfully
+    slots:
+    - accepted:
+      - "\u3055\u3093"
+      wrong:
+      - "\u3055\u3044"
+      - "\u306B\u3093"
+      - "\u3058"
+      - "\u3048\u3093"
+    rule: "\u3055\u3093 follows another person\u2019s name."
+    focusChoice: 
+    feedback: "\u3055\u3093 follows another person\u2019s name. Avoid it when introducing
+      yourself."
+    english: Ms Mina is a teacher.
+    grammar: G01-san
+    tags:
+    - review
+    sheetRow: 209
+    wordIds:
+    - W01-02
+    - W00-03
+  - id: G01-san-R3
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u30B1\u30F3\uFF3F\u306F\u304C\u304F\u305B\u3044\u3067\u3059\u304B\u3002"
+    instruction: Address someone respectfully
+    slots:
+    - accepted:
+      - "\u3055\u3093"
+      wrong:
+      - "\u3055\u3044"
+      - "\u306B\u3093"
+      - "\u3058"
+      - "\u3048\u3093"
+    rule: "\u3055\u3093 follows another person\u2019s name."
+    focusChoice: 
+    feedback: "\u3055\u3093 follows another person\u2019s name. Avoid it when introducing
+      yourself."
+    english: Is Mr Ken a student?
+    grammar: G01-san
+    tags:
+    - review
+    sheetRow: 210
+    wordIds:
+    - W01-01
+    - W00-03
+  - id: G01-san-R4
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u305F\u306A\u304B\uFF3F\u306F\u306B\u307B\u3093\u3058\u3093\u3067\u3059\u3002"
+    instruction: Address someone respectfully
+    slots:
+    - accepted:
+      - "\u3055\u3093"
+      wrong:
+      - "\u3055\u3044"
+      - "\u306B\u3093"
+      - "\u3058"
+      - "\u3048\u3093"
+    rule: "\u3055\u3093 follows another person\u2019s name."
+    focusChoice: 
+    feedback: "\u3055\u3093 follows another person\u2019s name. Avoid it when introducing
+      yourself."
+    english: Mr Tanaka is Japanese.
+    grammar: G01-san
+    tags:
+    - review
+    sheetRow: 211
+    wordIds:
+    - W00-03
+  - id: G01-wa-D1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u3053\u3061\u3089\uFF3F\u3084\u307E\u3060\u3055\u3093\u3067\u3059\u3002"
+    instruction: Introduce Yamada
+    slots:
+    - accepted:
+      - "\u306F"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u3078"
+      - "\u304B\u3089"
+    rule: "Write \u306F for the topic even though it sounds like \u308F."
+    focusChoice: "\u3092"
+    feedback: "Write \u306F for the topic even though it sounds like \u308F."
+    english: This is Yamada.
+    grammar: G01-wa
+    tags:
+    - dialogue
+    sheetRow: 332
+    wordIds:
+    - W00-03
+  - id: G01-wa-R1
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u308F\u305F\u3057\uFF3F\u30EA\u30FC\u3067\u3059\u3002"
+    instruction: Mark the topic
+    slots:
+    - accepted:
+      - "\u306F"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306F marks the topic."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
+    english: I am Lee.
+    grammar: G01-wa
+    tags:
+    - review
+    sheetRow: 184
+    wordIds:
+    - W00-01
+    - W00-03
+  - id: G01-wa-R2
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u306E\u3072\u3068\uFF3F\u305B\u3093\u305B\u3044\u3067\u3059\u3002"
+    instruction: Mark the topic
+    slots:
+    - accepted:
+      - "\u306F"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306F marks the topic."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
+    english: That person is a teacher.
+    grammar: G01-wa
+    tags:
+    - review
+    sheetRow: 185
+    wordIds:
+    - W01-02
+    - W01-08
+    - W00-03
+  - id: G01-wa-R3
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u30DF\u30CA\u3055\u3093\uFF3F\u304C\u304F\u305B\u3044\u3067\u3059\u3002"
+    instruction: Mark the topic
+    slots:
+    - accepted:
+      - "\u306F"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306F marks the topic."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
+    english: Mina is a student.
+    grammar: G01-wa
+    tags:
+    - review
+    sheetRow: 186
+    wordIds:
+    - W01-01
+    - W00-03
+  - id: G01-wa-R4
+    lesson: 1
+    wordClass: 0
+    format: 0
+    prompt: "\u3053\u3061\u3089\uFF3F\u30B1\u30F3\u3055\u3093\u3067\u3059\u3002"
+    instruction: Mark the topic
+    slots:
+    - accepted:
+      - "\u306F"
+      wrong:
+      - "\u3092"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306F marks the topic."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
+    english: This is Ken.
+    grammar: G01-wa
+    tags:
+    - review
+    sheetRow: 187
+    wordIds:
+    - W00-03
+  - id: G01-who-D1
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\uFF3F\u3067\u3059\u304B\u300D\u300C\u306F\u305F\u3061\u3067\u3059\u3002\u300D"
+    instruction: Ask the question answered here
+    slots:
+    - accepted:
+      - "\u306A\u3093\u3055\u3044"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+    rule: "An age question needs \u306A\u3093\u3055\u3044, not \u3060\u308C."
+    focusChoice: 
+    feedback: "An age question needs \u306A\u3093\u3055\u3044, not \u3060\u308C."
+    english: How old are you? Twenty.
+    grammar: G01-who
+    tags:
+    - dialogue
+    sheetRow: 337
+    wordIds:
+    - W00-03
+  - id: G01-who-R1
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u3042\u306E\u3072\u3068\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask who
+    slots:
+    - accepted:
+      - "\u3060\u308C"
+      wrong:
+      - "\u306A\u3093\u3055\u3044"
+      - "\u3069\u3053"
+      - "\u3044\u304F\u3089"
+      - "\u3044\u3064"
+    rule: "\u3060\u308C asks for identity."
+    focusChoice: 
+    feedback: "\u3060\u308C asks for identity. \u306A\u3093\u3055\u3044 asks for
+      age."
+    english: Who is that person?
+    grammar: G01-who
+    tags:
+    - review
+    sheetRow: 204
+    wordIds:
+    - W01-08
+    - W00-03
+  - id: G01-who-R2
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u305B\u3093\u305B\u3044\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask who
+    slots:
+    - accepted:
+      - "\u3060\u308C"
+      wrong:
+      - "\u306A\u3093\u3055\u3044"
+      - "\u3069\u3053"
+      - "\u3044\u304F\u3089"
+      - "\u3044\u3064"
+    rule: "\u3060\u308C asks for identity."
+    focusChoice: 
+    feedback: "\u3060\u308C asks for identity. \u306A\u3093\u3055\u3044 asks for
+      age."
+    english: Who is the teacher?
+    grammar: G01-who
+    tags:
+    - review
+    sheetRow: 205
+    wordIds:
+    - W01-02
+    - W00-03
+  - id: G01-who-R3
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u30DF\u30CA\u3055\u3093\u306E\u3068\u3082\u3060\u3061\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask about age
+    slots:
+    - accepted:
+      - "\u306A\u3093\u3055\u3044"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+    rule: "\u3060\u308C asks for identity."
+    focusChoice: 
+    feedback: "\u3060\u308C asks for identity. \u306A\u3093\u3055\u3044 asks for
+      age."
+    english: "How old is Mina\u2019s friend?"
+    grammar: G01-who
+    tags:
+    - review
+    sheetRow: 206
+    wordIds:
+    - W00-03
+  - id: G01-who-R4
+    lesson: 1
+    wordClass: 4
+    format: 0
+    prompt: "\u3042\u306E\u304C\u304F\u305B\u3044\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask about age
+    slots:
+    - accepted:
+      - "\u306A\u3093\u3055\u3044"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+    rule: "\u3060\u308C asks for identity."
+    focusChoice: 
+    feedback: "\u3060\u308C asks for identity. \u306A\u3093\u3055\u3044 asks for
+      age."
+    english: How old is that student?
+    grammar: G01-who
+    tags:
+    - review
+    sheetRow: 207
+    wordIds:
+    - W01-01
+    - W00-03
   - id: L01-001
     lesson: 1
     wordClass: 0
@@ -30,6 +1045,9 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "\u306F marks the topic of the sentence."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
     english: I am a student.
     grammar: G01-wa
     tags:
@@ -55,6 +1073,9 @@ MonoBehaviour:
       - "\u306B"
       - "\u304B\u3089"
     rule: "\u306F marks \u30A2\u30F3\u30CA\u3055\u3093 as the topic."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
     english: Anna is a company employee.
     grammar: G01-wa
     tags:
@@ -80,6 +1101,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "\u3082 means \u201Calso\u201D and replaces \u306F."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: I'm a student. Lee is a student too.
     grammar: G01-mo
     tags:
@@ -106,6 +1129,9 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
     rule: "\u306E links the student to Sakura University."
+    focusChoice: 
+    feedback: "Put the owner first. \u308F\u305F\u3057\u306E\u307B\u3093 means my
+      book."
     english: I'm a student at Sakura University.
     grammar: G01-no
     tags:
@@ -132,6 +1158,9 @@ MonoBehaviour:
       - "\u306B"
       - "\u304B\u3089"
     rule: "IMC\u306E\u793E\u54E1 means \u201Can IMC employee\u201D."
+    focusChoice: 
+    feedback: "Put the owner first. \u308F\u305F\u3057\u306E\u307B\u3093 means my
+      book."
     english: Mr Tanaka works at IMC.
     grammar: G01-no
     tags:
@@ -155,6 +1184,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3067"
     rule: "\u304B at the end turns a sentence into a question."
+    focusChoice: 
+    feedback: "Put \u304B after \u3067\u3059, not before it."
     english: Are you a student?
     grammar: G01-ka
     tags:
@@ -180,6 +1211,9 @@ MonoBehaviour:
       - "\u3067\u3057\u305F"
       - "\u3067\u3057\u305F\u304B"
     rule: "\u3058\u3083\u3042\u308A\u307E\u305B\u3093 is the negative of \u3067\u3059."
+    focusChoice: 
+    feedback: "Use \u3058\u3083\u3042\u308A\u307E\u305B\u3093 after a noun. Avoid
+      adding \u3067\u3059 before it."
     english: I am not a doctor.
     grammar: G01-neg
     tags:
@@ -204,6 +1238,9 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "\u306F marks the topic: that person."
+    focusChoice: "\u3092"
+    feedback: "\u3092 marks a verb\u2019s object. Here \u3067\u3059 identifies the
+      topic, so use \u306F."
     english: Who is that person?
     grammar: G01-wa
     tags:
@@ -229,6 +1266,8 @@ MonoBehaviour:
       - "\u3069\u3053"
       - "\u3069\u308C"
     rule: "\u3060\u308C asks who. \u3069\u306A\u305F is the polite version."
+    focusChoice: 
+    feedback: "An age question needs \u306A\u3093\u3055\u3044, not \u3060\u308C."
     english: "\u201CWho is that person?\u201D \u201CIt\u2019s Lee.\u201D"
     grammar: G01-who
     tags:
@@ -255,6 +1294,8 @@ MonoBehaviour:
       - "\u3069\u3053"
     rule: "\u306A\u3093\u3055\u3044 asks someone's age. \u304A\u3044\u304F\u3064
       is the polite version."
+    focusChoice: 
+    feedback: "An age question needs \u306A\u3093\u3055\u3044, not \u3060\u308C."
     english: "\u201CHow old is Lee?\u201D \u201C26.\u201D"
     grammar: G01-who
     tags:
@@ -279,6 +1320,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3078"
     rule: "\u304B\u3089 marks where something comes from."
+    focusChoice: 
+    feedback: "The place before \u304B\u3089 is where the trip began."
     english: I came from Thailand.
     grammar: G01-kara
     tags:
@@ -303,6 +1346,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "\u3082 means also."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: Ken is an engineer. Anna is an engineer too.
     grammar: G01-mo
     tags:
@@ -328,6 +1373,9 @@ MonoBehaviour:
       - "\u3067"
       - "\u304B\u3089"
     rule: "\u306E links the bank to its employee."
+    focusChoice: 
+    feedback: "Put the owner first. \u308F\u305F\u3057\u306E\u307B\u3093 means my
+      book."
     english: Lee works at ABC Bank.
     grammar: G01-no
     tags:
@@ -358,6 +1406,8 @@ MonoBehaviour:
       - "\u3078"
     rule: "\u306F marks the topic. \u306E joins \u3055\u304F\u3089\u5927\u5B66 to
       \u5B66\u751F."
+    focusChoice: 
+    feedback: 
     english: I'm a Sakura University student.
     grammar: G01-wa
     tags:
@@ -389,6 +1439,8 @@ MonoBehaviour:
       - "\u306F"
       - "\u3078"
     rule: "\u306F marks the topic, and \u304B at the end makes it a question."
+    focusChoice: 
+    feedback: 
     english: Are you a teacher?
     grammar: G01-ka
     tags:
@@ -414,6 +1466,8 @@ MonoBehaviour:
       - "{\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3042\u308A\u307E\u305B\u3093"
     rule: "\u3067\u3059 becomes \u3058\u3083\u3042\u308A\u307E\u305B\u3093 in the
       negative."
+    focusChoice: 
+    feedback: 
     english: (I'm) not a student.
     grammar: G01-neg
     tags:
@@ -436,6 +1490,8 @@ MonoBehaviour:
       - "{\u5148\u751F|\u305B\u3093\u305B\u3044}\u304C\u3067\u3059"
       - "{\u5148\u751F|\u305B\u3093\u305B\u3044}\u3058\u3083\u3042\u308A\u307E\u305B\u3093"
     rule: "Add \u304B after \u3067\u3059 to ask a question."
+    focusChoice: 
+    feedback: 
     english: Are you a teacher?
     grammar: G01-ka
     tags:
@@ -456,6 +1512,8 @@ MonoBehaviour:
       - "\u304C\u304F\u305B\u3044"
       wrong: []
     rule: "\u5B66\u751F (\u304C\u304F\u305B\u3044) means student."
+    focusChoice: 
+    feedback: 
     english: I am a student.
     grammar: 
     tags:
@@ -475,6 +1533,8 @@ MonoBehaviour:
       - "\u3044\u3057\u3083"
       wrong: []
     rule: "\u533B\u8005 (\u3044\u3057\u3083) means doctor."
+    focusChoice: 
+    feedback: 
     english: Lee is a doctor.
     grammar: 
     tags:
@@ -494,6 +1554,8 @@ MonoBehaviour:
       wrong: []
     rule: "\u4F1A\u793E\u54E1 (\u304B\u3044\u3057\u3083\u3044\u3093) means company
       employee."
+    focusChoice: 
+    feedback: 
     english: Anna is a company employee.
     grammar: 
     tags:
@@ -512,6 +1574,8 @@ MonoBehaviour:
       - "\u306B\u307B\u3093"
       wrong: []
     rule: "A country + \u4EBA (\u3058\u3093) means a person from that country."
+    focusChoice: 
+    feedback: 
     english: I am Japanese.
     grammar: 
     tags:
@@ -532,6 +1596,8 @@ MonoBehaviour:
       - "\u305B\u3093\u305B\u3044"
       wrong: []
     rule: "\u5148\u751F (\u305B\u3093\u305B\u3044) means teacher."
+    focusChoice: 
+    feedback: 
     english: Mr Tanaka is a teacher.
     grammar: 
     tags:
@@ -551,6 +1617,8 @@ MonoBehaviour:
         / {\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059"
       wrong: []
     rule: "The topic with \u306F comes first, then the noun phrase, then \u3067\u3059."
+    focusChoice: 
+    feedback: 
     english: I'm a Sakura University student.
     grammar: G01-wa
     tags:
@@ -568,6 +1636,8 @@ MonoBehaviour:
       - "\u3042\u306E / {\u4EBA|\u3072\u3068}\u306F / \u3060\u308C\u3067\u3059\u304B"
       wrong: []
     rule: "Put \u3060\u308C in place of the name. End with \u304B."
+    focusChoice: 
+    feedback: 
     english: Who is that person?
     grammar: G01-who
     tags:
@@ -587,6 +1657,8 @@ MonoBehaviour:
       wrong: []
     rule: "\u3082 takes the place of \u306F, and \u3058\u3083\u3042\u308A\u307E\u305B\u3093
       comes last."
+    focusChoice: 
+    feedback: 
     english: Lee isn't a company employee either.
     grammar: G01-neg
     tags:
@@ -610,6 +1682,8 @@ MonoBehaviour:
       - "\u30B1\u30F3\u3067\u3059\u3002"
       - "\u30EA\u30FC\u3067\u3059\u3002"
     rule: "Never put \u3055\u3093 on your own name."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhat\u2019s your name?\u201D \u201CI\u2019m Anna.\u201D"
     grammar: G01-san
     tags:
@@ -632,6 +1706,8 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001{\u5148\u751F|\u305B\u3093\u305B\u3044}\u3067\u3059\u3002"
       - "\u3044\u3044\u3048\u3001{\u4F1A\u793E\u54E1|\u304B\u3044\u3057\u3083\u3044\u3093}\u3067\u3059\u3002"
     rule: "\u306F\u3044 goes with \u3067\u3059, \u3044\u3044\u3048 goes with \u3058\u3083\u3042\u308A\u307E\u305B\u3093."
+    focusChoice: 
+    feedback: 
     english: "\u201CAre you a student?\u201D \u201CYes, I am.\u201D"
     grammar: G01-ka
     tags:
@@ -656,6 +1732,8 @@ MonoBehaviour:
       - "18{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
       - "38{\u6B73|\u3055\u3044}\u3067\u3059\u3002"
     rule: "\u304A\u3044\u304F\u3064 asks how old you are. Give your age."
+    focusChoice: 
+    feedback: 
     english: "\u201CHow old are you?\u201D \u201CI\u2019m 28.\u201D"
     grammar: G01-who
     tags:
@@ -679,6 +1757,8 @@ MonoBehaviour:
       - "\u30EA\u30FC\u3055\u3093\u3067\u3059\u3002"
       - "\u30B1\u30F3\u3055\u3093\u3067\u3059\u3002"
     rule: "\u3060\u308C asks \u201Cwho?\u201D Give a name."
+    focusChoice: 
+    feedback: 
     english: "\u201CWho is that person?\u201D \u201CIt\u2019s Mr Tanaka.\u201D"
     grammar: G01-who
     tags:
@@ -704,6 +1784,8 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001\u30B1\u30F3\u3055\u3093\u306F {\u5B66\u751F|\u304C\u304F\u305B\u3044}\u3067\u3059\u3002"
     rule: "Answer \u306F\u3044 with \u3082...\u3067\u3059, and \u3044\u3044\u3048
       with \u306F...\u3058\u3083\u3042\u308A\u307E\u305B\u3093."
+    focusChoice: 
+    feedback: 
     english: "\u201CIs Ken an engineer too?\u201D \u201CYes, he is.\u201D"
     grammar: G01-mo
     tags:
@@ -730,6 +1812,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "\u3082 tells us Lee is a doctor too."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: Ken is a doctor. Lee is a doctor too.
     grammar: G01-mo
     tags:
@@ -755,6 +1839,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "Use \u3082 when the same thing is true of Anna."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: 'We have the same role: student.'
     grammar: G01-mo
     tags:
@@ -781,6 +1867,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "Use \u3082 when the same thing is true of Anna."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: 'We have the same role: teacher.'
     grammar: G01-mo
     tags:
@@ -808,6 +1896,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "Use \u3082 when the same thing is true of Anna."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: 'We have the same role: company employee.'
     grammar: G01-mo
     tags:
@@ -834,6 +1924,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "Use \u3082 when the same thing is true of Anna."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: 'We have the same role: doctor.'
     grammar: G01-mo
     tags:
@@ -861,6 +1953,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "Use \u3082 when the same thing is true of Anna."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: 'We have the same role: bank employee.'
     grammar: G01-mo
     tags:
@@ -887,6 +1981,8 @@ MonoBehaviour:
       - "\u304B\u3089"
       - "\u3078"
     rule: "Use \u3082 when the same thing is true of Anna."
+    focusChoice: 
+    feedback: "Replace \u306F with \u3082 when adding a second person."
     english: 'We have the same role: engineer.'
     grammar: G01-mo
     tags:

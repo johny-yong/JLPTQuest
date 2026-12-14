@@ -32,6 +32,15 @@ namespace JLPTQuest
         public string instruction;
         public List<AnswerSlot> slots = new List<AnswerSlot>();
         public string rule;
+        public string focusChoice, feedback;
+
+        public string Explain(string selected)
+        {
+            if (!string.IsNullOrEmpty(feedback) && !string.IsNullOrEmpty(selected) &&
+                (string.IsNullOrEmpty(focusChoice) || focusChoice == selected))
+                return feedback;
+            return rule;
+        }
         public string english;
         public string grammar; //Id from the Grammar tab, empty for rows that only practise a word
         public List<string> tags = new List<string>();

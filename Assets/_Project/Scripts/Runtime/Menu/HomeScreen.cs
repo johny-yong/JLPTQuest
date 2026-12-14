@@ -83,6 +83,20 @@ namespace JLPTQuest
             }
             continueButton.onClick.AddListener(() => Router.PreviewFloor(next));
             sealsButton.onClick.AddListener(() => Router.Show(MenuScreen.Codex));
+            if (reviewLayer)
+            {
+                var image = reviewLayer.GetComponent<Image>();
+                if (!image) image = reviewLayer.gameObject.AddComponent<Image>();
+                image.raycastTarget = true;
+                foreach (var label in reviewLayer.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    if (label.name == "Label") label.text = "Study now";
+                    if (label.name == "Note") label.text = "Review grammar, words and mistakes.";
+                }
+                var review = reviewLayer.GetComponent<Button>() ?? reviewLayer.gameObject.AddComponent<Button>();
+                review.targetGraphic = image;
+                review.onClick.AddListener(() => StudyPanel.OpenReview(transform, speech.font, Router.Database));
+            }
         }
 
         private int conversationIndex;

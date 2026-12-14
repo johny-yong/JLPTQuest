@@ -94,18 +94,50 @@ namespace JLPTQuest.EditorTools
                         return;
                     }
                 }
-                WriteRawFiles();
+                string Csv(ContentKind kind)
+                {
+                    int index = settings.tabs.FindIndex(t => t.kind == kind);
+                    return index < 0 ? null : results[index];
+                }
+                var validation = new ImportReport();
+                ContentImporter.Build(Csv(ContentKind.Questions), Csv(ContentKind.Enemies), Csv(ContentKind.Stages),
+                    Csv(ContentKind.Grammar), Csv(ContentKind.Words), validation);
+                if (validation.aborted || validation.ErrorCount > 0)
+                {
+                    validation.LogToConsole();
+                    Finish(false, validation.Summary() + " Check the Console for tab and row numbers.");
+                    return;
+                }
+                try { WriteRawFiles(); }
+                catch (Exception error)
+                {
+                    Finish(false, error.Message);
+                    return;
+                }
                 Finish(true, null);
             }
 
             private void WriteRawFiles()
             {
-                for (int i = 0; i < settings.tabs.Count; i++)
+                Directory.CreateDirectory(settings.rawFolder);
+                var backups = new Dictionary<string, byte[]>();
+                try
                 {
-                    string path = settings.RawPath(settings.tabs[i]);
-                    Directory.CreateDirectory(Path.GetDirectoryName(path));
-                    string text = results[i].Replace("\r\n", "\n"); //LF only keeps git diffs clean
-                    File.WriteAllText(path, text, new UTF8Encoding(false));
+                    for (int i = 0; i < settings.tabs.Count; i++)
+                    {
+                        string path = settings.RawPath(settings.tabs[i]);
+                        backups.Add(path, File.Exists(path) ? File.ReadAllBytes(path) : null);
+                        File.WriteAllText(path, results[i].Replace("\r\n", "\n"), new UTF8Encoding(false));
+                    }
+                }
+                catch
+                {
+                    foreach (var backup in backups)
+                    {
+                        if (backup.Value == null) File.Delete(backup.Key);
+                        else File.WriteAllBytes(backup.Key, backup.Value);
+                    }
+                    throw;
                 }
             }
 

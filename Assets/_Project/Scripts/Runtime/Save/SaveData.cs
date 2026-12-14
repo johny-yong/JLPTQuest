@@ -11,7 +11,7 @@ namespace JLPTQuest
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
 
         public int version = CurrentVersion;
         public StoryStage.StoryMemory narrative = new StoryStage.StoryMemory();
@@ -48,6 +48,18 @@ namespace JLPTQuest
     {
         public string id;
         public int level, lookups;
+        public long dueUtcTicks;
+        public bool missed;
+        static readonly int[] Intervals = { 1, 3, 7, 14, 30 };
+
+        public void Review(bool correct, System.DateTime now)
+        {
+            met = true;
+            if (correct && dueUtcTicks > now.Ticks) return;
+            missed = !correct;
+            level = correct ? System.Math.Min(Intervals.Length, System.Math.Max(0, level) + 1) : 0;
+            dueUtcTicks = correct ? now.AddDays(Intervals[level - 1]).Ticks : now.Ticks;
+        }
         public bool saved;
         public bool met; //Its discovery card has been shown
     }
@@ -56,6 +68,7 @@ namespace JLPTQuest
     public class AnswerHistory
     {
         public string stage, question, grammar, prompt, source;
+        public string selected;
         public long utcTicks;
         public int boxBefore, boxAfter;
         public float seconds;

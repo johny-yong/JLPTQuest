@@ -27,6 +27,8 @@ namespace JLPTQuest.EditorTools
                 prompt = RowHelpers.ReadMarkup(row, "prompt", true, Tab, report),
                 instruction = row.Get("instruction"),
                 rule = row.Get("rule"),
+                focusChoice = row.Get("focusChoice"),
+                feedback = row.Get("feedback"),
                 english = System.Text.RegularExpressions.Regex.Replace(row.Get("english"), @"\{([a-z][a-z0-9_]*)\}", "@$1"),
                 grammar = row.Get("grammar"),
                 wordIds = ContentText.SplitOutsideBraces(row.Get("wordIds"), ContentText.OrSeparator),
@@ -44,6 +46,8 @@ namespace JLPTQuest.EditorTools
                 report.Warn(Tab, line, "instruction", "a parry needs the facts that make one reply true, like: you: Anna, 28, student");
 
             question.slots = ReadSlots(row, report);
+            if (question.focusChoice.Length > 0 && (!question.slots.Exists(s => s.wrong.Contains(question.focusChoice)) || question.feedback.Length == 0))
+                report.Error(Tab, line, "focusChoice", "Choose an exact wrong answer and enter its feedback.");
 
             //Format checks only make sense once the basic fields read fine
             if (report.ErrorCount == errorsBefore) CheckFormat(question, report);

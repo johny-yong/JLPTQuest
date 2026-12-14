@@ -17,7 +17,13 @@ namespace JLPTQuest.EditorTools
                 lesson = RowHelpers.ReadInt(row, "lesson", 0, 50, Tab, report),
                 name = RowHelpers.ReadMarkup(row, "name", true, Tab, report),
                 pattern = RowHelpers.ReadMarkup(row, "pattern", true, Tab, report),
-                explanation = RowHelpers.ReadMarkup(row, "explanation", true, Tab, report)
+                explanation = RowHelpers.ReadMarkup(row, "explanation", true, Tab, report),
+                example = RowHelpers.ReadMarkup(row, "example", false, Tab, report),
+                exampleEnglish = row.Get("exampleEnglish"),
+                comparison = row.Get("comparison"),
+                commonMistake = row.Get("commonMistake"),
+                register = row.Get("register"),
+                prerequisite = row.Get("prerequisite")
             };
 
             return report.ErrorCount == errorsBefore ? grammar : null;

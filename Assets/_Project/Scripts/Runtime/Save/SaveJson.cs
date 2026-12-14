@@ -38,6 +38,8 @@ namespace JLPTQuest
             if (data.narrative?.facts == null) data.narrative = new StoryStage.StoryMemory();
             if (data.study == null) data.study = new List<StudyItem>();
             data.study.RemoveAll(item => item == null || string.IsNullOrEmpty(item.id));
+            foreach (var item in data.study)
+                if (item.dueUtcTicks < 0 || item.dueUtcTicks > DateTime.MaxValue.Ticks) item.dueUtcTicks = 0;
             if (data.stages == null) data.stages = new List<StageRecord>();
             if (data.seals == null) data.seals = new List<string>();
             if (data.scrollsRead == null) data.scrollsRead = new List<string>();
@@ -57,6 +59,7 @@ namespace JLPTQuest
                         data.mistakes.Add(record.lastQuestionId);
                 }
                 record.box = Mathf.Clamp(record.box, 0, GrammarReviewRecord.MaxBox);
+                if (record.dueUtcTicks < 0 || record.dueUtcTicks > DateTime.MaxValue.Ticks) record.dueUtcTicks = 0;
             }
             if (data.playLog == null) data.playLog = new List<AnswerHistory>();
             data.playLog.RemoveAll(entry => entry == null);

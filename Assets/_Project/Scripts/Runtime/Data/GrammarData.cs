@@ -7,6 +7,7 @@ namespace JLPTQuest
     public class GrammarData
     {
         public string id;
+        public string example, exampleEnglish, comparison, commonMistake, register, prerequisite;
         public int lesson;
         public string name; //"は: the topic"
         public string pattern; //"N1 は N2 です", furigana markup allowed

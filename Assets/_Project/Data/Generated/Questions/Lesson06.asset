@@ -14,6 +14,765 @@ MonoBehaviour:
   m_EditorClassIdentifier: JLPTQuest.Runtime::JLPTQuest.QuestionSet
   lesson: 6
   questions:
+  - id: G06-de-D1
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3069\u3053\u3067\u3088\u307F\u307E\u3059\u304B\u300D\u300C\u3068\u3057\u3087\u304B\u3093\uFF3F\u3088\u307F\u307E\u3059\u3002\u300D"
+    instruction: Name the place of reading
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3092"
+      - "\u3068"
+    rule: "Use \u3067 for an activity. Use \u306B with \u3044\u307E\u3059 for location."
+    focusChoice: 
+    feedback: "Use \u3067 for an activity. Use \u306B with \u3044\u307E\u3059 for
+      location."
+    english: Where will you read? At the library.
+    grammar: G06-de
+    tags:
+    - dialogue
+    sheetRow: 364
+    wordIds:
+    - W06-03
+    - W06-11
+  - id: G06-de-R1
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u3046\u3061\uFF3F\u307B\u3093\u3092\u3088\u307F\u307E\u3059\u3002"
+    instruction: Mark where the action happens
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u3078"
+      - "\u3092"
+      - "\u306B"
+      - "\u306E"
+    rule: "\u3067 marks where an action happens."
+    focusChoice: 
+    feedback: "\u3067 marks where an action happens. \u306B can mark where something
+      exists."
+    english: I read a book at home.
+    grammar: G06-de
+    tags:
+    - review
+    sheetRow: 312
+    wordIds:
+    - W02-01
+    - W06-03
+  - id: G06-de-R2
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u304D\u3063\u3055\u3066\u3093\uFF3F\u30B3\u30FC\u30D2\u30FC\u3092\u306E\u307F\u307E\u3059\u3002"
+    instruction: Mark where the action happens
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u3078"
+      - "\u3092"
+      - "\u306B"
+      - "\u306E"
+    rule: "\u3067 marks where an action happens."
+    focusChoice: 
+    feedback: "\u3067 marks where an action happens. \u306B can mark where something
+      exists."
+    english: "I drink coffee at a caf\xE9."
+    grammar: G06-de
+    tags:
+    - review
+    sheetRow: 313
+    wordIds:
+    - W06-02
+  - id: G06-de-R3
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u304C\u3063\u3053\u3046\uFF3F\u306B\u307B\u3093\u3054\u3092\u3079\u3093\u304D\u3087\u3046\u3057\u307E\u3059\u3002"
+    instruction: Mark where the action happens
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u3078"
+      - "\u3092"
+      - "\u306B"
+      - "\u306E"
+    rule: "\u3067 marks where an action happens."
+    focusChoice: 
+    feedback: "\u3067 marks where an action happens. \u306B can mark where something
+      exists."
+    english: I study Japanese at school.
+    grammar: G06-de
+    tags:
+    - review
+    sheetRow: 314
+    wordIds:
+    - W02-01
+    - W04-04
+  - id: G06-de-R4
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u3057\u3087\u304F\u3069\u3046\uFF3F\u3072\u308B\u3054\u306F\u3093\u3092\u305F\u3079\u307E\u3059\u3002"
+    instruction: Mark where the action happens
+    slots:
+    - accepted:
+      - "\u3067"
+      wrong:
+      - "\u3078"
+      - "\u3092"
+      - "\u306B"
+      - "\u306E"
+    rule: "\u3067 marks where an action happens."
+    focusChoice: 
+    feedback: "\u3067 marks where an action happens. \u306B can mark where something
+      exists."
+    english: I eat lunch in the cafeteria.
+    grammar: G06-de
+    tags:
+    - review
+    sheetRow: 315
+    wordIds:
+    - W03-01
+    - W06-01
+  - id: G06-invite-D1
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3044\u3063\u3057\u3087\u306B\u3044\u304D\u307E\u305B\u3093\u304B\u300D\u300C\u3048\u3048\u3001\u3044\u304D\uFF3F\u3002\u300D"
+    instruction: "Accept the invitation with \u201CLet\u2019s go\u201D"
+    slots:
+    - accepted:
+      - "\u307E\u3057\u3087\u3046"
+      wrong:
+      - "\u307E\u305B\u3093"
+      - "\u307E\u3057\u305F"
+      - "\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u307E\u305B\u3093\u304B"
+    rule: "Use \u307E\u305B\u3093\u304B to invite and \u307E\u3057\u3087\u3046 to
+      suggest going ahead."
+    focusChoice: 
+    feedback: "Use \u307E\u305B\u3093\u304B to invite and \u307E\u3057\u3087\u3046
+      to suggest going ahead."
+    english: "Shall we go together? Yes, let\u2019s go."
+    grammar: G06-invite
+    tags:
+    - dialogue
+    sheetRow: 367
+    wordIds:
+    - W06-12
+  - id: G06-invite-R1
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u3044\u3063\u3057\u3087\u306B\u3054\u306F\u3093\u3092\u305F\u3079\uFF3F\u3002"
+    instruction: Would you like to eat together?
+    slots:
+    - accepted:
+      - "\u307E\u305B\u3093\u304B"
+      wrong:
+      - "\u307E\u3057\u305F"
+      - "\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u307E\u3057\u3087\u3046"
+      - "\u307E\u3059"
+    rule: "\u307E\u305B\u3093\u304B offers a polite invitation as a question."
+    focusChoice: 
+    feedback: "\u307E\u305B\u3093\u304B offers a polite invitation as a question.
+      \u307E\u3057\u3087\u3046 proposes an action."
+    english: Would you like to eat together?
+    grammar: G06-invite
+    tags:
+    - review
+    sheetRow: 324
+    wordIds:
+    - W06-12
+  - id: G06-invite-R2
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u3044\u3063\u3057\u3087\u306B\u3048\u3044\u304C\u3092\u307F\uFF3F\u3002"
+    instruction: Would you like to watch a film together?
+    slots:
+    - accepted:
+      - "\u307E\u305B\u3093\u304B"
+      wrong:
+      - "\u307E\u3057\u305F"
+      - "\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u307E\u3057\u3087\u3046"
+      - "\u307E\u3059"
+    rule: "\u307E\u305B\u3093\u304B offers a polite invitation as a question."
+    focusChoice: 
+    feedback: "\u307E\u305B\u3093\u304B offers a polite invitation as a question.
+      \u307E\u3057\u3087\u3046 proposes an action."
+    english: Would you like to watch a film together?
+    grammar: G06-invite
+    tags:
+    - review
+    sheetRow: 325
+    wordIds:
+    - W06-12
+  - id: G06-invite-R3
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u304A\u3061\u3083\u3092\u306E\u307F\uFF3F\u3002"
+    instruction: Would you like some tea?
+    slots:
+    - accepted:
+      - "\u307E\u305B\u3093\u304B"
+      wrong:
+      - "\u307E\u3057\u305F"
+      - "\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u307E\u3057\u3087\u3046"
+      - "\u307E\u3059"
+    rule: "\u307E\u305B\u3093\u304B offers a polite invitation as a question."
+    focusChoice: 
+    feedback: "\u307E\u305B\u3093\u304B offers a polite invitation as a question.
+      \u307E\u3057\u3087\u3046 proposes an action."
+    english: Would you like some tea?
+    grammar: G06-invite
+    tags:
+    - review
+    sheetRow: 326
+    wordIds:
+    - W06-09
+  - id: G06-invite-R4
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u3044\u3063\u3057\u3087\u306B\u3079\u3093\u304D\u3087\u3046\u3057\uFF3F\u3002"
+    instruction: Would you like to study together?
+    slots:
+    - accepted:
+      - "\u307E\u305B\u3093\u304B"
+      wrong:
+      - "\u307E\u3057\u305F"
+      - "\u307E\u305B\u3093\u3067\u3057\u305F"
+      - "\u307E\u3057\u3087\u3046"
+      - "\u307E\u3059"
+    rule: "\u307E\u305B\u3093\u304B offers a polite invitation as a question."
+    focusChoice: 
+    feedback: "\u307E\u305B\u3093\u304B offers a polite invitation as a question.
+      \u307E\u3057\u3087\u3046 proposes an action."
+    english: Would you like to study together?
+    grammar: G06-invite
+    tags:
+    - review
+    sheetRow: 327
+    wordIds:
+    - W06-12
+  - id: G06-nani-D1
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\uFF3F\u3092\u304B\u304D\u307E\u3059\u304B\u300D\u300C\u3066\u304C\u307F\u3092\u304B\u304D\u307E\u3059\u3002\u300D"
+    instruction: Ask about the thing being written
+    slots:
+    - accepted:
+      - "\u306A\u306B"
+      wrong:
+      - "\u3044\u3064"
+      - "\u3069\u3053"
+      - "\u306A\u3093\u3058"
+      - "\u3044\u304F\u3089"
+    rule: "Read \u4F55\u3092 as \u306A\u306B\u3092, not \u306A\u3093\u3092."
+    focusChoice: 
+    feedback: "Read \u4F55\u3092 as \u306A\u306B\u3092, not \u306A\u3093\u3092."
+    english: What will you write? A letter.
+    grammar: G06-nani
+    tags:
+    - dialogue
+    sheetRow: 365
+    wordIds:
+    - W06-05
+  - id: G06-nani-R1
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u3042\u3057\u305F\u3001\uFF3F\u3092\u3057\u307E\u3059\u304B\u3002"
+    instruction: Ask what
+    slots:
+    - accepted:
+      - "\u306A\u306B"
+      wrong:
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3058"
+    rule: "\u4F55 before \u3092 is read \u306A\u306B."
+    focusChoice: 
+    feedback: "\u4F55 before \u3092 is read \u306A\u306B. \u3044\u3064 asks when."
+    english: What will you do tomorrow?
+    grammar: G06-nani
+    tags:
+    - review
+    sheetRow: 316
+    wordIds:
+    - W04-10
+  - id: G06-nani-R2
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u3042\u3055\u3001\uFF3F\u3092\u305F\u3079\u307E\u3059\u304B\u3002"
+    instruction: Ask what
+    slots:
+    - accepted:
+      - "\u306A\u306B"
+      wrong:
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3058"
+    rule: "\u4F55 before \u3092 is read \u306A\u306B."
+    focusChoice: 
+    feedback: "\u4F55 before \u3092 is read \u306A\u306B. \u3044\u3064 asks when."
+    english: What do you eat in the morning?
+    grammar: G06-nani
+    tags:
+    - review
+    sheetRow: 317
+    wordIds:
+    - W06-01
+  - id: G06-nani-R3
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u3092\u306E\u307F\u307E\u3057\u305F\u304B\u3002"
+    instruction: Ask what
+    slots:
+    - accepted:
+      - "\u306A\u306B"
+      wrong:
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3058"
+    rule: "\u4F55 before \u3092 is read \u306A\u306B."
+    focusChoice: 
+    feedback: "\u4F55 before \u3092 is read \u306A\u306B. \u3044\u3064 asks when."
+    english: What did you drink?
+    grammar: G06-nani
+    tags:
+    - review
+    sheetRow: 318
+    wordIds: []
+  - id: G06-nani-R4
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u304D\u306E\u3046\u3001\uFF3F\u3092\u304B\u3044\u307E\u3057\u305F\u304B\u3002"
+    instruction: Ask what
+    slots:
+    - accepted:
+      - "\u306A\u306B"
+      wrong:
+      - "\u3069\u3053"
+      - "\u3044\u3064"
+      - "\u3044\u304F\u3089"
+      - "\u306A\u3093\u3058"
+    rule: "\u4F55 before \u3092 is read \u306A\u306B."
+    focusChoice: 
+    feedback: "\u4F55 before \u3092 is read \u306A\u306B. \u3044\u3064 asks when."
+    english: What did you buy yesterday?
+    grammar: G06-nani
+    tags:
+    - review
+    sheetRow: 319
+    wordIds:
+    - W04-06
+    - W04-09
+  - id: G06-ni-D1
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3060\u308C\uFF3F\u3042\u3044\u307E\u3057\u305F\u304B\u300D\u300C\u3042\u306D\u306B\u3042\u3044\u307E\u3057\u305F\u3002\u300D"
+    instruction: Ask who someone met
+    slots:
+    - accepted:
+      - "\u306B"
+      - "\u3068"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u3078"
+      - "\u304B\u3089"
+    rule: "With \u4F1A\u3044\u307E\u3059, \u3068 can also mark a meeting partner."
+    focusChoice: 
+    feedback: "With \u4F1A\u3044\u307E\u3059, \u3068 can also mark a meeting partner."
+    english: Who did you meet? My older sister.
+    grammar: G06-ni
+    tags:
+    - dialogue
+    sheetRow: 366
+    wordIds:
+    - W04-06
+  - id: G06-ni-R1
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u3048\u304D\u3067\u3068\u3082\u3060\u3061\uFF3F\u3042\u3044\u307E\u3059\u3002"
+    instruction: Mark the person being met
+    slots:
+    - accepted:
+      - "\u306B"
+      - "\u3068"
+      wrong:
+      - "\u3092"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306B marks the person you meet."
+    focusChoice: 
+    feedback: "\u306B marks the person you meet. \u3092 marks a direct object."
+    english: I meet a friend at the station.
+    grammar: G06-ni
+    tags:
+    - review
+    sheetRow: 320
+    wordIds:
+    - W03-12
+    - W04-06
+    - W05-07
+    - W06-07
+  - id: G06-ni-R2
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u304D\u306E\u3046\u305B\u3093\u305B\u3044\uFF3F\u3042\u3044\u307E\u3057\u305F\u3002"
+    instruction: Mark the person being met
+    slots:
+    - accepted:
+      - "\u306B"
+      - "\u3068"
+      wrong:
+      - "\u3092"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306B marks the person you meet."
+    focusChoice: 
+    feedback: "\u306B marks the person you meet. \u3092 marks a direct object."
+    english: I met my teacher yesterday.
+    grammar: G06-ni
+    tags:
+    - review
+    sheetRow: 321
+    wordIds:
+    - W01-02
+    - W04-06
+    - W04-09
+  - id: G06-ni-R3
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u30DF\u30CA\u3055\u3093\uFF3F\u3042\u3044\u307E\u3059\u304B\u3002"
+    instruction: Mark the person being met
+    slots:
+    - accepted:
+      - "\u306B"
+      - "\u3068"
+      wrong:
+      - "\u3092"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306B marks the person you meet."
+    focusChoice: 
+    feedback: "\u306B marks the person you meet. \u3092 marks a direct object."
+    english: Will you meet Mina?
+    grammar: G06-ni
+    tags:
+    - review
+    sheetRow: 322
+    wordIds:
+    - W04-06
+    - W06-07
+  - id: G06-ni-R4
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u3057\u305F\u30EA\u30FC\u3055\u3093\uFF3F\u3042\u3044\u307E\u3059\u3002"
+    instruction: Mark the person being met
+    slots:
+    - accepted:
+      - "\u306B"
+      - "\u3068"
+      wrong:
+      - "\u3092"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u306B marks the person you meet."
+    focusChoice: 
+    feedback: "\u306B marks the person you meet. \u3092 marks a direct object."
+    english: I will meet Lee tomorrow.
+    grammar: G06-ni
+    tags:
+    - review
+    sheetRow: 323
+    wordIds:
+    - W04-06
+    - W04-10
+    - W06-07
+  - id: G06-souka-D1
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u30DF\u30CA\u3055\u3093\u306F\u3082\u3046\u304B\u3048\u308A\u307E\u3057\u305F\u300D\u300C\uFF3F\u3002\u300D"
+    instruction: Acknowledge new information
+    slots:
+    - accepted:
+      - "\u305D\u3046\u3067\u3059\u304B"
+      wrong:
+      - "\u305D\u3046\u3057\u307E\u3057\u3087\u3046"
+      - "\u304A\u306D\u304C\u3044\u3057\u307E\u3059"
+      - "\u3044\u305F\u3060\u304D\u307E\u3059"
+      - "\u3044\u3063\u3066\u304D\u307E\u3059"
+    rule: Rising intonation can signal a question. Falling intonation can signal
+      understanding.
+    focusChoice: 
+    feedback: Rising intonation can signal a question. Falling intonation can signal
+      understanding.
+    english: Mina has already gone home. Oh, I see.
+    grammar: G06-souka
+    tags:
+    - dialogue
+    sheetRow: 368
+    wordIds: []
+  - id: G06-souka-R1
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3042\u3057\u305F\u306F\u3084\u3059\u307F\u3067\u3059\u300D\u300C\uFF3F\u3002\u300D"
+    instruction: Oh, I see. Tomorrow is a day off.
+    slots:
+    - accepted:
+      - "\u305D\u3046\u3067\u3059\u304B"
+      wrong:
+      - "\u305D\u3046\u3057\u307E\u3057\u3087\u3046"
+      - "\u3061\u304C\u3044\u307E\u3059"
+      - "\u304A\u306D\u304C\u3044\u3057\u307E\u3059"
+      - "\u3044\u305F\u3060\u304D\u307E\u3059"
+    rule: "\u305D\u3046\u3067\u3059\u304B acknowledges new information."
+    focusChoice: 
+    feedback: "\u305D\u3046\u3067\u3059\u304B acknowledges new information. \u305D\u3046\u3057\u307E\u3057\u3087\u3046
+      accepts a suggestion."
+    english: Oh, I see. Tomorrow is a day off.
+    grammar: G06-souka
+    tags:
+    - review
+    sheetRow: 328
+    wordIds:
+    - W04-05
+    - W04-10
+    - W00-03
+  - id: G06-souka-R2
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3082\u3046\u305F\u3079\u307E\u3057\u305F\u300D\u300C\uFF3F\u3002\u300D"
+    instruction: Oh, I see. You have already eaten.
+    slots:
+    - accepted:
+      - "\u305D\u3046\u3067\u3059\u304B"
+      wrong:
+      - "\u305D\u3046\u3057\u307E\u3057\u3087\u3046"
+      - "\u3061\u304C\u3044\u307E\u3059"
+      - "\u304A\u306D\u304C\u3044\u3057\u307E\u3059"
+      - "\u3044\u305F\u3060\u304D\u307E\u3059"
+    rule: "\u305D\u3046\u3067\u3059\u304B acknowledges new information."
+    focusChoice: 
+    feedback: "\u305D\u3046\u3067\u3059\u304B acknowledges new information. \u305D\u3046\u3057\u307E\u3057\u3087\u3046
+      accepts a suggestion."
+    english: Oh, I see. You have already eaten.
+    grammar: G06-souka
+    tags:
+    - review
+    sheetRow: 329
+    wordIds: []
+  - id: G06-souka-R3
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u30D0\u30B9\u3067\u304D\u307E\u3057\u305F\u300D\u300C\uFF3F\u3002\u300D"
+    instruction: Oh, I see. You came by bus.
+    slots:
+    - accepted:
+      - "\u305D\u3046\u3067\u3059\u304B"
+      wrong:
+      - "\u305D\u3046\u3057\u307E\u3057\u3087\u3046"
+      - "\u3061\u304C\u3044\u307E\u3059"
+      - "\u304A\u306D\u304C\u3044\u3057\u307E\u3059"
+      - "\u3044\u305F\u3060\u304D\u307E\u3059"
+    rule: "\u305D\u3046\u3067\u3059\u304B acknowledges new information."
+    focusChoice: 
+    feedback: "\u305D\u3046\u3067\u3059\u304B acknowledges new information. \u305D\u3046\u3057\u307E\u3057\u3087\u3046
+      accepts a suggestion."
+    english: Oh, I see. You came by bus.
+    grammar: G06-souka
+    tags:
+    - review
+    sheetRow: 330
+    wordIds:
+    - W05-06
+  - id: G06-souka-R4
+    lesson: 6
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u304D\u3087\u3046\u306F\u3044\u304D\u307E\u305B\u3093\u300D\u300C\uFF3F\u3002\u300D"
+    instruction: Oh, I see. You are not going today.
+    slots:
+    - accepted:
+      - "\u305D\u3046\u3067\u3059\u304B"
+      wrong:
+      - "\u305D\u3046\u3057\u307E\u3057\u3087\u3046"
+      - "\u3061\u304C\u3044\u307E\u3059"
+      - "\u304A\u306D\u304C\u3044\u3057\u307E\u3059"
+      - "\u3044\u305F\u3060\u304D\u307E\u3059"
+    rule: "\u305D\u3046\u3067\u3059\u304B acknowledges new information."
+    focusChoice: 
+    feedback: "\u305D\u3046\u3067\u3059\u304B acknowledges new information. \u305D\u3046\u3057\u307E\u3057\u3087\u3046
+      accepts a suggestion."
+    english: Oh, I see. You are not going today.
+    grammar: G06-souka
+    tags:
+    - review
+    sheetRow: 331
+    wordIds: []
+  - id: G06-wo-D1
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u306A\u306B\u3092\u304B\u3044\u307E\u3059\u304B\u300D\u300C\u3056\u3063\u3057\uFF3F\u304B\u3044\u307E\u3059\u3002\u300D"
+    instruction: Identify the item being bought
+    slots:
+    - accepted:
+      - "\u3092"
+      wrong:
+      - "\u3078"
+      - "\u306B"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "Write \u3092 even though it sounds like \u304A."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
+    english: What will you buy? A magazine.
+    grammar: G06-wo
+    tags:
+    - dialogue
+    sheetRow: 363
+    wordIds:
+    - W02-03
+    - W04-06
+    - W06-04
+  - id: G06-wo-R1
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u307F\u305A\uFF3F\u306E\u307F\u307E\u3059\u3002"
+    instruction: Mark the object
+    slots:
+    - accepted:
+      - "\u3092"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3092 marks the object of the verb."
+    focusChoice: 
+    feedback: "\u3092 marks the object of the verb. \u3067 can mark the place of
+      the action."
+    english: I drink water.
+    grammar: G06-wo
+    tags:
+    - review
+    sheetRow: 308
+    wordIds:
+    - W06-02
+  - id: G06-wo-R2
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u307B\u3093\uFF3F\u3088\u307F\u307E\u3059\u3002"
+    instruction: Mark the object
+    slots:
+    - accepted:
+      - "\u3092"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3092 marks the object of the verb."
+    focusChoice: 
+    feedback: "\u3092 marks the object of the verb. \u3067 can mark the place of
+      the action."
+    english: I read a book.
+    grammar: G06-wo
+    tags:
+    - review
+    sheetRow: 309
+    wordIds:
+    - W02-01
+    - W06-03
+  - id: G06-wo-R3
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u30D1\u30F3\uFF3F\u305F\u3079\u307E\u3057\u305F\u3002"
+    instruction: Mark the object
+    slots:
+    - accepted:
+      - "\u3092"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3092 marks the object of the verb."
+    focusChoice: 
+    feedback: "\u3092 marks the object of the verb. \u3067 can mark the place of
+      the action."
+    english: I ate bread.
+    grammar: G06-wo
+    tags:
+    - review
+    sheetRow: 310
+    wordIds:
+    - W06-08
+  - id: G06-wo-R4
+    lesson: 6
+    wordClass: 0
+    format: 0
+    prompt: "\u3048\u3044\u304C\uFF3F\u307F\u307E\u3059\u3002"
+    instruction: Mark the object
+    slots:
+    - accepted:
+      - "\u3092"
+      wrong:
+      - "\u306B"
+      - "\u3078"
+      - "\u3067"
+      - "\u304B\u3089"
+    rule: "\u3092 marks the object of the verb."
+    focusChoice: 
+    feedback: "\u3092 marks the object of the verb. \u3067 can mark the place of
+      the action."
+    english: I watch a film.
+    grammar: G06-wo
+    tags:
+    - review
+    sheetRow: 311
+    wordIds: []
   - id: L06-001
     lesson: 6
     wordClass: 0
@@ -30,6 +789,8 @@ MonoBehaviour:
       - "\u3068"
       - "\u3067"
     rule: "\u3092 marks the object of the verb."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
     english: I eat bread.
     grammar: G06-wo
     tags:
@@ -55,6 +816,8 @@ MonoBehaviour:
       - "\u306E"
       - "\u3068"
     rule: "\u3092 marks what you read: the newspaper."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
     english: I read the newspaper every morning.
     grammar: G06-wo
     tags:
@@ -81,6 +844,9 @@ MonoBehaviour:
       - "\u306E"
       - "\u3068"
     rule: "\u3067 marks the place where an action happens."
+    focusChoice: 
+    feedback: "Use \u3067 for an activity. Use \u306B with \u3044\u307E\u3059 for
+      location."
     english: I buy a newspaper at the station.
     grammar: G06-de
     tags:
@@ -106,6 +872,9 @@ MonoBehaviour:
       - "\u306E"
       - "\u3068"
     rule: "\u3067 marks the place where an action happens."
+    focusChoice: 
+    feedback: "Use \u3067 for an activity. Use \u306B with \u3044\u307E\u3059 for
+      location."
     english: I study at the library.
     grammar: G06-de
     tags:
@@ -131,6 +900,8 @@ MonoBehaviour:
       - "\u3078"
       - "\u306E"
     rule: "Sports and activities take \u3092 with \u3057\u307E\u3059."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
     english: I play tennis on Sundays.
     grammar: G06-wo
     tags:
@@ -154,6 +925,8 @@ MonoBehaviour:
       - "\u306E"
       - "\u304B\u3089"
     rule: "\u4F1A\u3044\u307E\u3059 takes \u306B (or \u3068) for the person you meet."
+    focusChoice: 
+    feedback: "With \u4F1A\u3044\u307E\u3059, \u3068 can also mark a meeting partner."
     english: I'm meeting a friend.
     grammar: G06-ni
     tags:
@@ -180,6 +953,8 @@ MonoBehaviour:
       - "\u3044\u304F\u3089"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u306A\u306B\u3092 asks what you'll do."
+    focusChoice: 
+    feedback: "Read \u4F55\u3092 as \u306A\u306B\u3092, not \u306A\u3093\u3092."
     english: "\u201CWhat will you do tomorrow?\u201D \u201CI\u2019m going to Kyoto.\u201D"
     grammar: G06-nani
     tags:
@@ -205,6 +980,9 @@ MonoBehaviour:
       - "{\u98DF|\u305F}\u3079\u306A\u3044\u3067\u304F\u3060\u3055\u3044"
       - "{\u98DF|\u305F}\u3079\u307E\u305B\u3093\u3067\u3057\u305F"
     rule: "\u307E\u305B\u3093\u304B means \u201CWould you like to\u2026?\u201D"
+    focusChoice: 
+    feedback: "Use \u307E\u305B\u3093\u304B to invite and \u307E\u3057\u3087\u3046
+      to suggest going ahead."
     english: Would you like to join me for lunch?
     grammar: G06-invite
     tags:
@@ -228,6 +1006,9 @@ MonoBehaviour:
       - "{\u884C|\u3044}\u304D\u307E\u3057\u305F"
       - "{\u884C|\u3044}\u304D\u307E\u3059\u304B"
     rule: "\u307E\u3057\u3087\u3046 means \u201Clet\u2019s\u201D."
+    focusChoice: 
+    feedback: "Use \u307E\u305B\u3093\u304B to invite and \u307E\u3057\u3087\u3046
+      to suggest going ahead."
     english: Yes, sounds good. Let's go.
     grammar: G06-invite
     tags:
@@ -251,6 +1032,8 @@ MonoBehaviour:
       - "{\u65B0\u805E|\u3057\u3093\u3076\u3093}"
       - "\u304B\u304E"
     rule: "\u5199\u771F\u3092\u64AE\u308A\u307E\u3059 means take a photo."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
     english: I take photos in the garden.
     grammar: G06-wo
     tags:
@@ -274,6 +1057,8 @@ MonoBehaviour:
       - "{\u6C34|\u307F\u305A}"
       - "\u30B8\u30E5\u30FC\u30B9"
     rule: "\u304A\u8336 (\u304A\u3061\u3083) means tea, and you drink it with \u98F2\u307F\u307E\u3059."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
     english: I drink tea every night.
     grammar: G06-wo
     tags:
@@ -298,6 +1083,8 @@ MonoBehaviour:
       - "{\u8CB7|\u304B}\u3044\u307E\u3059"
       - "{\u64AE|\u3068}\u308A\u307E\u3059"
     rule: "\u66F8\u304D\u307E\u3059 (\u304B\u304D\u307E\u3059) means write."
+    focusChoice: 
+    feedback: "Write \u3092 even though it sounds like \u304A."
     english: I write a letter.
     grammar: G06-wo
     tags:
@@ -322,6 +1109,9 @@ MonoBehaviour:
       - "\u3067"
       - "\u3078"
     rule: "\u305D\u3046\u3067\u3059\u304B with a falling tone means oh, I see."
+    focusChoice: 
+    feedback: Rising intonation can signal a question. Falling intonation can signal
+      understanding.
     english: "\u201CI\u2019m heading back to my home country next week.\u201D \u201COh,
       I see.\u201D"
     grammar: G06-souka
@@ -352,6 +1142,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u3078"
     rule: "\u3067 marks where it happened, \u3092 marks what you bought."
+    focusChoice: 
+    feedback: 
     english: I bought juice at the station.
     grammar: G06-de
     tags:
@@ -381,6 +1173,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u3078"
     rule: "\u3067 marks where you eat, \u3092 marks what you eat."
+    focusChoice: 
+    feedback: 
     english: I eat dinner at home.
     grammar: G06-de
     tags:
@@ -411,6 +1205,8 @@ MonoBehaviour:
       - "\u307E\u305B\u3093\u304B"
       - "\u307E\u3057\u305F"
     rule: "\u3092 marks the movie. Say yes to an invitation with \u307E\u3057\u3087\u3046."
+    focusChoice: 
+    feedback: 
     english: "\u201CWant to see a movie tomorrow?\u201D \u201CSure, let\u2019s go!\u201D"
     grammar: G06-invite
     tags:
@@ -434,6 +1230,8 @@ MonoBehaviour:
       - "{\u98F2|\u306E}\u307F\u307E\u3057\u305F\u304B"
       - "{\u98F2|\u306E}\u307F\u307E\u305B\u3093\u3067\u3057\u305F"
     rule: "\u307E\u3059 becomes \u307E\u305B\u3093\u304B to invite someone."
+    focusChoice: 
+    feedback: 
     english: Would you like something to drink?
     grammar: G06-invite
     tags:
@@ -456,6 +1254,8 @@ MonoBehaviour:
       - "{\u8AAD|\u3088}\u307F\u307E\u3057\u305F"
       - "{\u8AAD|\u3088}\u307F\u307E\u305B\u3093"
     rule: "Change \u307E\u3059 to \u307E\u3057\u3087\u3046 to say \u201Clet\u2019s\u201D."
+    focusChoice: 
+    feedback: 
     english: Let's read.
     grammar: G06-invite
     tags:
@@ -479,6 +1279,8 @@ MonoBehaviour:
       - "{\u898B|\u307F}\u307E\u305B\u3093\u304B"
     rule: "\u307E\u3059 becomes \u307E\u305B\u3093\u3067\u3057\u305F for the past
       negative."
+    focusChoice: 
+    feedback: 
     english: didn't watch
     grammar: G04-masu
     tags:
@@ -499,6 +1301,8 @@ MonoBehaviour:
       - "{\u8CB7|\u304B}\u3044\u307E\u305B\u3093"
       - "{\u8CB7|\u304B}\u3044\u307E\u305B\u3093\u3067\u3057\u305F"
     rule: "\u307E\u3059 becomes \u307E\u3057\u305F for the past."
+    focusChoice: 
+    feedback: 
     english: bought
     grammar: G04-masu
     tags:
@@ -517,6 +1321,8 @@ MonoBehaviour:
       - "\u3055\u304B\u306A"
       wrong: []
     rule: "\u9B5A (\u3055\u304B\u306A) means fish."
+    focusChoice: 
+    feedback: 
     english: I eat fish.
     grammar: 
     tags:
@@ -536,6 +1342,8 @@ MonoBehaviour:
       - "\u307F\u305A"
       wrong: []
     rule: "\u6C34 (\u307F\u305A) means water."
+    focusChoice: 
+    feedback: 
     english: I drink water.
     grammar: 
     tags:
@@ -555,6 +1363,8 @@ MonoBehaviour:
       - "\u3084\u3055\u3044"
       wrong: []
     rule: "\u91CE\u83DC (\u3084\u3055\u3044) means vegetables."
+    focusChoice: 
+    feedback: 
     english: I eat vegetables.
     grammar: 
     tags:
@@ -574,6 +1384,8 @@ MonoBehaviour:
       - "\u30B8\u30E5\u30FC\u30B9"
       wrong: []
     rule: "\u30B8\u30E5\u30FC\u30B9 means juice."
+    focusChoice: 
+    feedback: 
     english: I drink juice.
     grammar: 
     tags:
@@ -593,6 +1405,8 @@ MonoBehaviour:
       - "\u3066\u304C\u307F"
       wrong: []
     rule: "\u624B\u7D19 (\u3066\u304C\u307F) means letter."
+    focusChoice: 
+    feedback: 
     english: I write a letter.
     grammar: 
     tags:
@@ -614,6 +1428,8 @@ MonoBehaviour:
         / {\u8CB7|\u304B}\u3044\u307E\u3059"
       wrong: []
     rule: "The \u3067 and \u3092 parts can swap places. The verb always comes last."
+    focusChoice: 
+    feedback: 
     english: I buy a newspaper at the station.
     grammar: G06-de
     tags:
@@ -634,6 +1450,8 @@ MonoBehaviour:
         / {\u898B|\u307F}\u307E\u305B\u3093\u304B"
       wrong: []
     rule: "End with \u307E\u305B\u3093\u304B to invite someone."
+    focusChoice: 
+    feedback: 
     english: Would you like to see a movie with me?
     grammar: G06-invite
     tags:
@@ -657,6 +1475,8 @@ MonoBehaviour:
       - "\u3054\u306F\u3093\u3092 {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
       - "{\u5375|\u305F\u307E\u3054}\u3092 {\u98DF|\u305F}\u3079\u307E\u3059\u3002"
     rule: "Answer \u306A\u306B\u3092 with the object followed by \u3092."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhat will you eat?\u201D \u201CI\u2019ll eat bread.\u201D"
     grammar: G06-nani
     tags:
@@ -681,6 +1501,8 @@ MonoBehaviour:
       - "{\u5B66\u6821|\u304C\u3063\u3053\u3046}\u3067 {\u64AE|\u3068}\u308A\u307E\u3057\u305F\u3002"
     rule: "\u3069\u3053\u3067 asks where something happened, so answer with a place
       and \u3067."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhere did you take the photo?\u201D \u201CIn the garden.\u201D"
     grammar: G06-de
     tags:
@@ -707,6 +1529,8 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001\u3082\u3046 {\u98DF|\u305F}\u3079\u307E\u3057\u305F\u3002"
     rule: "Accept an invitation with \u3048\u3048 and \u307E\u3057\u3087\u3046 or
       \u3044\u3044\u3067\u3059\u306D."
+    focusChoice: 
+    feedback: 
     english: "\u201CWould you like to join me for lunch?\u201D \u201CSure, let\u2019s
       eat!\u201D"
     grammar: G06-invite

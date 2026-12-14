@@ -14,6 +14,646 @@ MonoBehaviour:
   m_EditorClassIdentifier: JLPTQuest.Runtime::JLPTQuest.QuestionSet
   lesson: 3
   questions:
+  - id: G03-count-D1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3044\u304F\u3089\u3067\u3059\u304B\u300D\u300C\uFF3F\u3048\u3093\u3067\u3059\u3002\u300D"
+    instruction: 8,000 yen
+    slots:
+    - accepted:
+      - "\u306F\u3063\u305B\u3093"
+      wrong:
+      - "\u306F\u3061\u305B\u3093"
+      - "\u306F\u3063\u3074\u3083\u304F"
+      - "\u306F\u3061\u3072\u3083\u304F"
+      - "\u306F\u3061\u3058\u3085\u3046"
+    rule: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F or \u3074\u3083\u304F."
+    focusChoice: 
+    feedback: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F or
+      \u3074\u3083\u304F."
+    english: How much? Eight thousand yen.
+    grammar: G03-count
+    tags:
+    - dialogue
+    sheetRow: 350
+    wordIds:
+    - W03-09
+    - W00-03
+  - id: G03-count-R1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u306E\u307B\u3093\u306F\uFF3F\u3048\u3093\u3067\u3059\u3002"
+    instruction: This book costs 300 yen.
+    slots:
+    - accepted:
+      - "\u3055\u3093\u3073\u3083\u304F"
+      wrong:
+      - "\u3055\u3093\u3072\u3083\u304F"
+      - "\u3055\u3093\u3074\u3083\u304F"
+      - "\u3055\u3093\u305C\u3093"
+      - "\u306F\u3063\u3074\u3083\u304F"
+    rule: "In 300, \u3072\u3083\u304F becomes \u3073\u3083\u304F."
+    focusChoice: 
+    feedback: "In 300, \u3072\u3083\u304F becomes \u3073\u3083\u304F. 3000 is \u3055\u3093\u305C\u3093."
+    english: This book costs 300 yen.
+    grammar: G03-count
+    tags:
+    - review
+    sheetRow: 256
+    wordIds:
+    - W02-01
+    - W03-09
+    - W00-03
+  - id: G03-count-R2
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u30DA\u30F3\u306F\uFF3F\u3048\u3093\u3067\u3059\u3002"
+    instruction: The pen costs 600 yen.
+    slots:
+    - accepted:
+      - "\u308D\u3063\u3074\u3083\u304F"
+      wrong:
+      - "\u308D\u304F\u3072\u3083\u304F"
+      - "\u3055\u3093\u3073\u3083\u304F"
+      - "\u306F\u3063\u305B\u3093"
+      - "\u3054\u3072\u3083\u304F"
+    rule: "600 is read \u308D\u3063\u3074\u3083\u304F."
+    focusChoice: 
+    feedback: "600 is read \u308D\u3063\u3074\u3083\u304F. Watch the sound change
+      before the counter."
+    english: The pen costs 600 yen.
+    grammar: G03-count
+    tags:
+    - review
+    sheetRow: 257
+    wordIds:
+    - W03-09
+    - W00-03
+  - id: G03-count-R3
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u305C\u3093\u3076\u3067\uFF3F\u3048\u3093\u3067\u3059\u3002"
+    instruction: The total is 800 yen.
+    slots:
+    - accepted:
+      - "\u306F\u3063\u3074\u3083\u304F"
+      wrong:
+      - "\u306F\u3061\u3072\u3083\u304F"
+      - "\u3055\u3093\u3073\u3083\u304F"
+      - "\u306F\u3063\u305B\u3093"
+      - "\u3054\u3072\u3083\u304F"
+    rule: "800 is read \u306F\u3063\u3074\u3083\u304F."
+    focusChoice: 
+    feedback: "800 is read \u306F\u3063\u3074\u3083\u304F. Watch the sound change
+      before the counter."
+    english: The total is 800 yen.
+    grammar: G03-count
+    tags:
+    - review
+    sheetRow: 258
+    wordIds:
+    - W03-09
+    - W00-03
+  - id: G03-count-R4
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u306E\u30CE\u30FC\u30C8\u306F\uFF3F\u3048\u3093\u3067\u3059\u3002"
+    instruction: This notebook costs 3,000 yen.
+    slots:
+    - accepted:
+      - "\u3055\u3093\u305C\u3093"
+      wrong:
+      - "\u3055\u3093\u305B\u3093"
+      - "\u3055\u3093\u3073\u3083\u304F"
+      - "\u306F\u3063\u305B\u3093"
+      - "\u3054\u3072\u3083\u304F"
+    rule: "3,000 is read \u3055\u3093\u305C\u3093."
+    focusChoice: 
+    feedback: "3,000 is read \u3055\u3093\u305C\u3093. Watch the sound change before
+      the counter."
+    english: This notebook costs 3,000 yen.
+    grammar: G03-count
+    tags:
+    - review
+    sheetRow: 259
+    wordIds:
+    - W03-09
+    - W00-03
+  - id: G03-doko-D1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u304D\u3087\u3046\u3057\u3064\u306F\uFF3F\u3067\u3059\u304B\u300D\u300C\u306B\u304B\u3044\u3067\u3059\u3002\u300D"
+    instruction: "Ask about the room\u2019s location"
+    slots:
+    - accepted:
+      - "\u3069\u3053"
+      wrong:
+      - "\u306A\u3093\u3058"
+      - "\u3044\u3064"
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+    rule: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
+    focusChoice: 
+    feedback: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
+    english: Where is the classroom? On the second floor.
+    grammar: G03-doko
+    tags:
+    - dialogue
+    sheetRow: 347
+    wordIds:
+    - W03-02
+    - W00-03
+  - id: G03-doko-R1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u30C8\u30A4\u30EC\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask where
+    slots:
+    - accepted:
+      - "\u3069\u3053"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3069\u3053 asks for location."
+    focusChoice: 
+    feedback: "\u3069\u3053 asks for location. \u3044\u3064 asks about time."
+    english: Where is the bathroom?
+    grammar: G03-doko
+    tags:
+    - review
+    sheetRow: 244
+    wordIds:
+    - W03-03
+    - W00-03
+  - id: G03-doko-R2
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u30A8\u30EC\u30D9\u30FC\u30BF\u30FC\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask where
+    slots:
+    - accepted:
+      - "\u3069\u3053"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3069\u3053 asks for location."
+    focusChoice: 
+    feedback: "\u3069\u3053 asks for location. \u3044\u3064 asks about time."
+    english: Where is the lift?
+    grammar: G03-doko
+    tags:
+    - review
+    sheetRow: 245
+    wordIds:
+    - W00-03
+  - id: G03-doko-R3
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3048\u304D\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask where
+    slots:
+    - accepted:
+      - "\u3069\u3053"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3069\u3053 asks for location."
+    focusChoice: 
+    feedback: "\u3069\u3053 asks for location. \u3044\u3064 asks about time."
+    english: Where is the station?
+    grammar: G03-doko
+    tags:
+    - review
+    sheetRow: 246
+    wordIds:
+    - W03-12
+    - W00-03
+  - id: G03-doko-R4
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3067\u3050\u3061\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask where
+    slots:
+    - accepted:
+      - "\u3069\u3053"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u304F\u3089"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3069\u3053 asks for location."
+    focusChoice: 
+    feedback: "\u3069\u3053 asks for location. \u3044\u3064 asks about time."
+    english: Where is the exit?
+    grammar: G03-doko
+    tags:
+    - review
+    sheetRow: 247
+    wordIds:
+    - W00-03
+  - id: G03-ikura-D1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3053\u306E\u304B\u3055\u306F\uFF3F\u3067\u3059\u304B\u300D\u300C\u3054\u3072\u3083\u304F\u3048\u3093\u3067\u3059\u3002\u300D"
+    instruction: Ask the question answered by a price
+    slots:
+    - accepted:
+      - "\u3044\u304F\u3089"
+      wrong:
+      - "\u3069\u3053"
+      - "\u3060\u308C"
+      - "\u306A\u3093\u3058"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3044\u304F\u3089 asks the price. \u3044\u304F\u3064 asks how many."
+    focusChoice: 
+    feedback: "\u3044\u304F\u3089 asks the price. \u3044\u304F\u3064 asks how many."
+    english: How much is this umbrella? 500 yen.
+    grammar: G03-ikura
+    tags:
+    - dialogue
+    sheetRow: 349
+    wordIds:
+    - W02-05
+    - W03-09
+    - W00-03
+  - id: G03-ikura-R1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u306E\u304B\u3070\u3093\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask the price
+    slots:
+    - accepted:
+      - "\u3044\u304F\u3089"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3058"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3044\u304F\u3089 asks about price."
+    focusChoice: 
+    feedback: "\u3044\u304F\u3089 asks about price. \u306A\u3093\u3058 asks about
+      the time."
+    english: How much is this bag?
+    grammar: G03-ikura
+    tags:
+    - review
+    sheetRow: 252
+    wordIds:
+    - W00-03
+  - id: G03-ikura-R2
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u305D\u306E\u304F\u3064\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask the price
+    slots:
+    - accepted:
+      - "\u3044\u304F\u3089"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3058"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3044\u304F\u3089 asks about price."
+    focusChoice: 
+    feedback: "\u3044\u304F\u3089 asks about price. \u306A\u3093\u3058 asks about
+      the time."
+    english: How much are those shoes?
+    grammar: G03-ikura
+    tags:
+    - review
+    sheetRow: 253
+    wordIds:
+    - W03-10
+    - W00-03
+  - id: G03-ikura-R3
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u306E\u3068\u3051\u3044\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask the price
+    slots:
+    - accepted:
+      - "\u3044\u304F\u3089"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3058"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3044\u304F\u3089 asks about price."
+    focusChoice: 
+    feedback: "\u3044\u304F\u3089 asks about price. \u306A\u3093\u3058 asks about
+      the time."
+    english: How much is this watch?
+    grammar: G03-ikura
+    tags:
+    - review
+    sheetRow: 254
+    wordIds:
+    - W02-07
+    - W00-03
+  - id: G03-ikura-R4
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u3053\u306E\u30DA\u30F3\u306F\uFF3F\u3067\u3059\u304B\u3002"
+    instruction: Ask the price
+    slots:
+    - accepted:
+      - "\u3044\u304F\u3089"
+      wrong:
+      - "\u3060\u308C"
+      - "\u3044\u3064"
+      - "\u306A\u3093\u3058"
+      - "\u306A\u3093\u3055\u3044"
+    rule: "\u3044\u304F\u3089 asks about price."
+    focusChoice: 
+    feedback: "\u3044\u304F\u3089 asks about price. \u306A\u3093\u3058 asks about
+      the time."
+    english: How much is this pen?
+    grammar: G03-ikura
+    tags:
+    - review
+    sheetRow: 255
+    wordIds:
+    - W00-03
+  - id: G03-koko-D1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\u300C\u3046\u3051\u3064\u3051\u306F\u3069\u3053\u3067\u3059\u304B\u300D\u300C\uFF3F\u3067\u3059\u3002\u300D"
+    instruction: Point across the lobby
+    slots:
+    - accepted:
+      - "\u3042\u305D\u3053"
+      wrong:
+      - "\u3042\u306E"
+      - "\u305D\u306E"
+      - "\u3053\u306E"
+      - "\u3069\u306E"
+    rule: "\u3042\u305D\u3053 points to a distant place. \u3042\u306E requires a
+      noun."
+    focusChoice: 
+    feedback: "\u3042\u305D\u3053 points to a distant place. \u3042\u306E requires
+      a noun."
+    english: Where is reception? Over there.
+    grammar: G03-koko
+    tags:
+    - dialogue
+    sheetRow: 346
+    wordIds:
+    - W03-06
+    - W00-03
+  - id: G03-koko-R1
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u306F\u3046\u3051\u3064\u3051\u3067\u3059\u3002"
+    instruction: Name the place where you are
+    slots:
+    - accepted:
+      - "\u3053\u3053"
+      wrong:
+      - "\u3053\u306E"
+      - "\u305D\u306E"
+      - "\u3042\u306E"
+      - "\u3069\u306E"
+    rule: "\u3053\u3053 points to a place near the speaker."
+    focusChoice: 
+    feedback: "\u3053\u3053 points to a place near the speaker. \u3053\u308C points
+      to a thing."
+    english: Here is reception.
+    grammar: G03-koko
+    tags:
+    - review
+    sheetRow: 240
+    wordIds:
+    - W03-06
+    - W00-03
+  - id: G03-koko-R2
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u306F\u304D\u3087\u3046\u3057\u3064\u3067\u3059\u3002"
+    instruction: Near the listener
+    slots:
+    - accepted:
+      - "\u305D\u3053"
+      wrong:
+      - "\u3053\u306E"
+      - "\u305D\u306E"
+      - "\u3042\u306E"
+      - "\u3069\u306E"
+    rule: "\u305D\u3053 refers to something by the listener."
+    focusChoice: 
+    feedback: "\u305D\u3053 refers to something by the listener. Use a place word."
+    english: That place is a classroom.
+    grammar: G03-koko
+    tags:
+    - review
+    sheetRow: 241
+    wordIds:
+    - W03-02
+    - W00-03
+  - id: G03-koko-R3
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u306F\u3057\u3087\u304F\u3069\u3046\u3067\u3059\u304B\u3002"
+    instruction: Far from both speakers
+    slots:
+    - accepted:
+      - "\u3042\u305D\u3053"
+      wrong:
+      - "\u3053\u306E"
+      - "\u305D\u306E"
+      - "\u3042\u306E"
+      - "\u3069\u306E"
+    rule: "\u3042\u305D\u3053 refers to something far from both speakers."
+    focusChoice: 
+    feedback: "\u3042\u305D\u3053 refers to something far from both speakers. Use
+      a place word."
+    english: Is that where the cafeteria is?
+    grammar: G03-koko
+    tags:
+    - review
+    sheetRow: 242
+    wordIds:
+    - W03-01
+    - W00-03
+  - id: G03-koko-R4
+    lesson: 3
+    wordClass: 4
+    format: 0
+    prompt: "\uFF3F\u306F\u3058\u3080\u3057\u3087\u3067\u3059\u3002"
+    instruction: Near the listener
+    slots:
+    - accepted:
+      - "\u305D\u3053"
+      wrong:
+      - "\u3053\u306E"
+      - "\u305D\u306E"
+      - "\u3042\u306E"
+      - "\u3069\u306E"
+    rule: "\u305D\u3053 refers to something by the listener."
+    focusChoice: 
+    feedback: "\u305D\u3053 refers to something by the listener. Use a place word."
+    english: There is the office.
+    grammar: G03-koko
+    tags:
+    - review
+    sheetRow: 243
+    wordIds:
+    - W03-04
+    - W00-03
+  - id: G03-no-D1
+    lesson: 3
+    wordClass: 0
+    format: 0
+    prompt: "\u300C\u3069\u3053\u306E\u30AB\u30E1\u30E9\u3067\u3059\u304B\u300D\u300C\u306B\u307B\u3093\uFF3F\u30AB\u30E1\u30E9\u3067\u3059\u3002\u300D"
+    instruction: State the country of origin
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3067"
+      - "\u306B"
+      - "\u3092"
+      - "\u3078"
+    rule: "Place the country before \u306E and the product after it."
+    focusChoice: 
+    feedback: "Place the country before \u306E and the product after it."
+    english: Where is the camera from? Japan.
+    grammar: G03-no
+    tags:
+    - dialogue
+    sheetRow: 348
+    wordIds:
+    - W02-01
+    - W02-09
+    - W00-03
+  - id: G03-no-R1
+    lesson: 3
+    wordClass: 0
+    format: 0
+    prompt: "\u3053\u308C\u306F\u306B\u307B\u3093\uFF3F\u304F\u308B\u307E\u3067\u3059\u3002"
+    instruction: "Show the product\u2019s origin"
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u306E links an origin to a product."
+    focusChoice: 
+    feedback: "\u306E links an origin to a product. \u3067 would mark where an action
+      occurs."
+    english: This is a Japanese car.
+    grammar: G03-no
+    tags:
+    - review
+    sheetRow: 248
+    wordIds:
+    - W02-01
+    - W02-08
+    - W00-03
+  - id: G03-no-R2
+    lesson: 3
+    wordClass: 0
+    format: 0
+    prompt: "\u305D\u308C\u306F\u30A4\u30BF\u30EA\u30A2\uFF3F\u304F\u3064\u3067\u3059\u3002"
+    instruction: "Show the product\u2019s origin"
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u306E links an origin to a product."
+    focusChoice: 
+    feedback: "\u306E links an origin to a product. \u3067 would mark where an action
+      occurs."
+    english: Those are Italian shoes.
+    grammar: G03-no
+    tags:
+    - review
+    sheetRow: 249
+    wordIds:
+    - W03-10
+    - W00-03
+  - id: G03-no-R3
+    lesson: 3
+    wordClass: 0
+    format: 0
+    prompt: "\u3042\u308C\u306F\u30D5\u30E9\u30F3\u30B9\uFF3F\u304B\u3070\u3093\u3067\u3059\u3002"
+    instruction: "Show the product\u2019s origin"
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u306E links an origin to a product."
+    focusChoice: 
+    feedback: "\u306E links an origin to a product. \u3067 would mark where an action
+      occurs."
+    english: That is a French bag.
+    grammar: G03-no
+    tags:
+    - review
+    sheetRow: 250
+    wordIds:
+    - W00-03
+  - id: G03-no-R4
+    lesson: 3
+    wordClass: 0
+    format: 0
+    prompt: "\u3053\u308C\u306F\u3069\u3053\uFF3F\u3068\u3051\u3044\u3067\u3059\u304B\u3002"
+    instruction: "Show the product\u2019s origin"
+    slots:
+    - accepted:
+      - "\u306E"
+      wrong:
+      - "\u3092"
+      - "\u3067"
+      - "\u306B"
+      - "\u3078"
+    rule: "\u306E links an origin to a product."
+    focusChoice: 
+    feedback: "\u306E links an origin to a product. \u3067 would mark where an action
+      occurs."
+    english: Where is this watch from?
+    grammar: G03-no
+    tags:
+    - review
+    sheetRow: 251
+    wordIds:
+    - W02-07
+    - W00-03
   - id: L03-001
     lesson: 3
     wordClass: 0
@@ -31,6 +671,8 @@ MonoBehaviour:
       - "\u3078"
       - "\u3067"
     rule: "Use \u306F, not \u304C, before a question like \u3069\u3053\u3067\u3059\u304B."
+    focusChoice: 
+    feedback: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
     english: Where is my teacher?
     grammar: G03-doko
     tags:
@@ -57,6 +699,8 @@ MonoBehaviour:
       - "\u3053\u3061\u3089"
       - "\u305D\u3061\u3089"
     rule: "\u3042\u305D\u3053 is a place far from both of you."
+    focusChoice: 
+    feedback: "\u3053\u3053 is for a place. \u3053\u308C is for a thing."
     english: The toilet is over there.
     grammar: G03-koko
     tags:
@@ -82,6 +726,8 @@ MonoBehaviour:
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u3069\u3053 means \u201Cwhere\u201D."
+    focusChoice: 
+    feedback: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
     english: "\u201CWhere are we?\u201D \u201CIn the cafeteria.\u201D"
     grammar: G03-doko
     tags:
@@ -108,6 +754,8 @@ MonoBehaviour:
       - "\u3067"
       - "\u3078"
     rule: "\u3069\u3053\u306E asks where something is from."
+    focusChoice: 
+    feedback: "Place the country before \u306E and the product after it."
     english: "\u201CWhere\u2019s this wine from?\u201D \u201CItaly.\u201D"
     grammar: G03-no
     tags:
@@ -133,6 +781,8 @@ MonoBehaviour:
       - "\u3078"
       - "\u306B"
     rule: "\u306E shows where something is made: a Japanese car."
+    focusChoice: 
+    feedback: "Place the country before \u306E and the product after it."
     english: This is a Japanese car.
     grammar: G03-no
     tags:
@@ -158,6 +808,8 @@ MonoBehaviour:
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u3044\u304F\u3089 asks how much something costs."
+    focusChoice: 
+    feedback: "\u3044\u304F\u3089 asks the price. \u3044\u304F\u3064 asks how many."
     english: "\u201CHow much is this tie?\u201D \u201C3,500 yen.\u201D"
     grammar: G03-ikura
     tags:
@@ -184,6 +836,8 @@ MonoBehaviour:
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u3069\u3053 asks where. \u3069\u3061\u3089 is the polite version."
+    focusChoice: 
+    feedback: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
     english: "\u201CWhere is the shoe section?\u201D \u201CIn the basement.\u201D"
     grammar: G03-doko
     tags:
@@ -210,6 +864,8 @@ MonoBehaviour:
       - "\u305D\u3061\u3089"
       - "\u3042\u3061\u3089"
     rule: "\u3053\u3053 is the place where the speaker is."
+    focusChoice: 
+    feedback: "\u3053\u3053 is for a place. \u3053\u308C is for a thing."
     english: This is the office.
     grammar: G03-koko
     tags:
@@ -237,6 +893,8 @@ MonoBehaviour:
       - "\u306A\u3093\u3055\u3044"
     rule: "\u304A\u56FD\u306F\u3069\u3061\u3089\u3067\u3059\u304B is the polite way
       to ask where someone is from."
+    focusChoice: 
+    feedback: "\u3069\u3061\u3089 is a polite alternative when asking for directions."
     english: "\u201CWhere are you from?\u201D \u201CThailand.\u201D"
     grammar: G03-doko
     tags:
@@ -264,6 +922,9 @@ MonoBehaviour:
       - "\u3044\u3064"
       - "\u306A\u3093\u3055\u3044"
     rule: "\u306A\u3093\u304C\u3044 means \u201Cwhich floor?\u201D"
+    focusChoice: 
+    feedback: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F or
+      \u3074\u3083\u304F."
     english: "\u201CWhich floor sells bags?\u201D \u201CThe fifth floor.\u201D"
     grammar: G03-count
     tags:
@@ -289,6 +950,9 @@ MonoBehaviour:
       - "\u308D\u3063\u304B\u3044"
       - "\u306A\u306A\u304B\u3044"
     rule: "3\u968E is read \u3055\u3093\u304C\u3044, not \u3055\u3093\u304B\u3044."
+    focusChoice: 
+    feedback: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F or
+      \u3074\u3083\u304F."
     english: The meeting room is on the 3rd floor.
     grammar: G03-count
     tags:
@@ -315,6 +979,9 @@ MonoBehaviour:
       - "\u3054\u3072\u3083\u304F\u3048\u3093"
     rule: "300 is \u3055\u3093\u3073\u3083\u304F: \u3072\u3083\u304F turns into \u3073\u3083\u304F
       after \u3055\u3093."
+    focusChoice: 
+    feedback: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F or
+      \u3074\u3083\u304F."
     english: The coffee is 300 yen.
     grammar: G03-count
     tags:
@@ -340,6 +1007,9 @@ MonoBehaviour:
       - "\u308D\u304F\u305B\u3093\u3048\u3093"
     rule: "8,000 is \u306F\u3063\u305B\u3093: \u306F\u3061 shortens to \u306F\u3063
       before \u305B\u3093."
+    focusChoice: 
+    feedback: "Watch the change from \u3072\u3083\u304F to \u3073\u3083\u304F or
+      \u3074\u3083\u304F."
     english: These shoes are 8,000 yen.
     grammar: G03-count
     tags:
@@ -369,6 +1039,8 @@ MonoBehaviour:
       - "\u306B"
       - "\u3067"
     rule: "Use \u306F to mark each topic, \u3053\u3053 and \u6559\u5BA4."
+    focusChoice: 
+    feedback: 
     english: This is the cafeteria. The classroom is over there.
     grammar: G03-koko
     tags:
@@ -400,6 +1072,8 @@ MonoBehaviour:
       - "\u3092"
       - "\u306B"
     rule: "\u3069\u3053\u306E asks where it's from, and the answer uses \u306E too."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhere\u2019s this computer from?\u201D \u201CJapan.\u201D"
     grammar: G03-no
     tags:
@@ -432,6 +1106,8 @@ MonoBehaviour:
       - "\u3069\u308C"
     rule: "\u3069\u3053 asks where. \u3042\u305D\u3053 is over there, far from both
       of you."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhere is the elevator?\u201D \u201COver there.\u201D"
     grammar: G03-doko
     tags:
@@ -454,6 +1130,8 @@ MonoBehaviour:
       - "\u3069\u306E"
       - "\u3069\u306A\u305F"
     rule: "\u3069\u3061\u3089 is the polite form of \u3069\u3053."
+    focusChoice: 
+    feedback: 
     english: where (polite)
     grammar: G03-doko
     tags:
@@ -475,6 +1153,8 @@ MonoBehaviour:
       - "\u3069\u308C"
       - "\u306A\u306B"
     rule: "\u3069\u306A\u305F is the polite form of \u3060\u308C."
+    focusChoice: 
+    feedback: 
     english: who (polite)
     grammar: G03-doko
     tags:
@@ -492,6 +1172,8 @@ MonoBehaviour:
       - "\u304D\u3087\u3046\u3057\u3064"
       wrong: []
     rule: "\u6559\u5BA4 (\u304D\u3087\u3046\u3057\u3064) means classroom."
+    focusChoice: 
+    feedback: 
     english: This is the classroom.
     grammar: 
     tags:
@@ -511,6 +1193,8 @@ MonoBehaviour:
       - "\u304B\u3044\u3060\u3093"
       wrong: []
     rule: "\u968E\u6BB5 (\u304B\u3044\u3060\u3093) means stairs."
+    focusChoice: 
+    feedback: 
     english: The stairs are over there.
     grammar: 
     tags:
@@ -532,6 +1216,8 @@ MonoBehaviour:
       wrong: []
     rule: "\u30C8\u30A4\u30EC means toilet. \u304A\u3066\u3042\u3089\u3044 is the
       polite word."
+    focusChoice: 
+    feedback: 
     english: Where is the toilet?
     grammar: 
     tags:
@@ -551,6 +1237,8 @@ MonoBehaviour:
       - "\u30EF\u30A4\u30F3"
       wrong: []
     rule: "\u30EF\u30A4\u30F3 means wine."
+    focusChoice: 
+    feedback: 
     english: This is Italian wine.
     grammar: 
     tags:
@@ -570,6 +1258,8 @@ MonoBehaviour:
       - "\u3046\u3051\u3064\u3051"
       wrong: []
     rule: "\u53D7\u4ED8 (\u3046\u3051\u3064\u3051) means reception desk."
+    focusChoice: 
+    feedback: 
     english: Where is the reception desk?
     grammar: 
     tags:
@@ -590,6 +1280,8 @@ MonoBehaviour:
       wrong: []
     rule: "\u3053\u306E comes before \u30EF\u30A4\u30F3, and \u3044\u304F\u3089 asks
       the price."
+    focusChoice: 
+    feedback: 
     english: How much is this wine?
     grammar: G03-ikura
     tags:
@@ -608,6 +1300,8 @@ MonoBehaviour:
       wrong: []
     rule: "\u65E5\u672C\u306E goes right before \u304F\u3064 to say where they're
       from."
+    focusChoice: 
+    feedback: 
     english: These are Japanese shoes.
     grammar: G03-no
     tags:
@@ -625,6 +1319,8 @@ MonoBehaviour:
       - "\u30A8\u30EC\u30D9\u30FC\u30BF\u30FC\u306F / \u3069\u3053 / \u3067\u3059\u304B"
       wrong: []
     rule: "The place goes first with \u306F, then \u3069\u3053\u3067\u3059\u304B."
+    focusChoice: 
+    feedback: 
     english: Where is the elevator?
     grammar: G03-doko
     tags:
@@ -648,6 +1344,8 @@ MonoBehaviour:
       - "\u3053\u3053\u3067\u3059\u3002"
       - "\u305D\u3053\u3067\u3059\u3002"
     rule: "\u3069\u3053 asks \u201Cwhere?\u201D Give a place."
+    focusChoice: 
+    feedback: 
     english: "\u201CWhere is the toilet?\u201D \u201COver there.\u201D"
     grammar: G03-doko
     tags:
@@ -672,6 +1370,8 @@ MonoBehaviour:
       - "500{\u5186|\u3048\u3093}\u3067\u3059\u3002"
       - "50,000{\u5186|\u3048\u3093}\u3067\u3059\u3002"
     rule: "\u3044\u304F\u3089 asks the price, so answer with an amount of yen."
+    focusChoice: 
+    feedback: 
     english: "\u201CHow much is this bag?\u201D \u201C5,000 yen.\u201D"
     grammar: G03-ikura
     tags:
@@ -695,6 +1395,8 @@ MonoBehaviour:
       - "{\u65E5\u672C|\u306B\u307B\u3093}\u3067\u3059\u3002"
       - "\u30A2\u30E1\u30EA\u30AB\u3067\u3059\u3002"
     rule: Answer with the name of your country.
+    focusChoice: 
+    feedback: 
     english: "\u201CWhere are you from?\u201D \u201CThailand.\u201D"
     grammar: G03-doko
     tags:
@@ -719,6 +1421,8 @@ MonoBehaviour:
       - "\u3044\u3044\u3048\u3001\u3053\u3053\u306F {\u6559\u5BA4|\u304D\u3087\u3046\u3057\u3064}\u3067\u3059\u3002"
       - "\u3044\u3044\u3048\u3001\u3053\u3053\u306F \u30C8\u30A4\u30EC\u3067\u3059\u3002"
     rule: "Agree with \u306F\u3044 or give a correction after \u3044\u3044\u3048."
+    focusChoice: 
+    feedback: 
     english: "\u201CIs this the cafeteria?\u201D \u201CYes, it is.\u201D"
     grammar: G03-koko
     tags:
