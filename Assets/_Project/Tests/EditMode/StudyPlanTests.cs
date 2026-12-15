@@ -56,6 +56,39 @@ namespace JLPTQuest.Tests
         }
 
         [Test]
+        public void RecoveryNeedsDifferentPromptsAndUnaidedAnswers()
+        {
+            var save = new SaveData();
+            for (int i = 0; i < 5; i++)
+                save.playLog.Add(new AnswerHistory { grammar = "wa", prompt = "A", correct = i >= 2 });
+            Assert.AreEqual(1, StudyPlan.WeakGrammar(save).Count);
+            save.playLog.Add(new AnswerHistory { grammar = "wa", correct = true, hinted = true, prompt = "B" });
+            Assert.AreEqual(1, StudyPlan.WeakGrammar(save).Count);
+            save.playLog.Add(new AnswerHistory { grammar = "wa", correct = true, prompt = "B" });
+            Assert.IsEmpty(StudyPlan.WeakGrammar(save));
+        }
+
+        [Test]
+        public void FreshExamplesBeatRepeatedPrompts()
+        {
+            var save = new SaveData();
+            save.playLog.Add(new AnswerHistory { prompt = "A" });
+            var pool = new[] { new QuestionData { prompt = "A" }, new QuestionData { prompt = "B" }, new QuestionData { prompt = "B" } };
+            var cards = StudyPlan.Sentences(pool, save, new System.Random(7));
+            Assert.AreEqual(2, cards.Count);
+            Assert.AreEqual("B", cards[0].prompt);
+        }
+
+        [Test]
+        public void DiagnosisRespectsTeacherFeedback()
+        {
+            var q = new QuestionData { focusChoice = "を", feedback = "Teacher note", rule = "Use the topic." };
+            Assert.AreEqual("Teacher note", q.Diagnose("を"));
+            StringAssert.Contains("destination", q.Diagnose("に"));
+            Assert.AreEqual(q.rule, q.Diagnose(null));
+        }
+
+        [Test]
         public void WeakGrammarNeedsTwoMisses()
         {
             var save = new SaveData();

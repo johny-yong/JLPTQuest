@@ -33,6 +33,7 @@ namespace StoryStage.Editor
         }
         void SetOpen(SerializedProperty p,bool open)
         {
+            EndFieldEdit();
             var key=FoldKey(p);
             if(!open)openFolds.Remove(key);
             else if(!openFolds.Contains(key))openFolds.Add(key);
@@ -49,6 +50,7 @@ namespace StoryStage.Editor
         //Open rows follow their item when a list is reordered, instead of staying on the same slot number
         void Reindex(SerializedProperty list,Func<int,int> map)
         {
+            EndFieldEdit();
             string prefix=FoldKey(list)+".Array.data[";
             var moved=new List<string>();
             for(int k=openFolds.Count-1;k>=0;k--)
@@ -81,7 +83,12 @@ namespace StoryStage.Editor
             if(current&&!actors.Contains(current))actors.Add(current);
             string[] labels=new[]{"Narrator"}.Concat(actors.Select(a=>a.displayName)).ToArray();
             int index=EditorGUILayout.Popup("Speaker",actors.IndexOf(current)+1,labels);
-            p.objectReferenceValue=index==0?null:actors[index-1];
+            var chosen=index==0?null:actors[index-1];
+            if(chosen!=current)
+            {
+                EndFieldEdit();
+                p.objectReferenceValue=chosen;
+            }
             var actor=p.objectReferenceValue as ActorProfile;
             if(!actor)return;
             var names=new[]{"Keep pose"}.Concat(actor.Expressions.Where(x=>x!=null&&!string.IsNullOrWhiteSpace(x.name)).Select(x=>x.name).Distinct()).ToArray();
@@ -119,7 +126,9 @@ namespace StoryStage.Editor
                         if(GUILayout.Button("−",GUILayout.Width(27))){int at=i;list.DeleteArrayElementAtIndex(at);Reindex(list,x=>x==at?-1:x>at?x-1:x);return;}
                     }
                     if(!open) continue;
+                    EditorGUI.BeginChangeCheck();
                     Field(p,"effect");
+                    if(EditorGUI.EndChangeCheck())EndFieldEdit();
                     var k=(Effect)type.enumValueIndex;
                     if(timing)Field(p,"timing");
                     if(i>0)Field(p,"parallel","With previous");
@@ -247,10 +256,10 @@ namespace StoryStage.Editor
                         {
                             Field(o,"label","Reply "+(i+1));Destination(o.FindPropertyRelative("target"),"Go to");
                             Field(o,"key","Remember as");Field(o,"value");Field(o,"requires");
-                            if(GUILayout.Button("Remove reply")){opts.DeleteArrayElementAtIndex(i);break;}
+                            if(GUILayout.Button("Remove reply")){EndFieldEdit();opts.DeleteArrayElementAtIndex(i);break;}
                         }
                     }
-                    if(GUILayout.Button("+  Reply"))opts.GetArrayElementAtIndex(opts.arraySize++).boxedValue=new Option();
+                    if(GUILayout.Button("+  Reply")){EndFieldEdit();opts.GetArrayElementAtIndex(opts.arraySize++).boxedValue=new Option();}
                 }
                 else if(n.kind!=Kind.End)Destination(p.FindPropertyRelative("next"),n.kind==Kind.Condition?"If true":"Next");
                 if(n.kind==Kind.Condition)Destination(p.FindPropertyRelative("otherwise"),"If false");

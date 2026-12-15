@@ -124,7 +124,9 @@ namespace StoryStage.Editor
             float aspect=aspects[ratio],h=Mathf.Min(box.height,box.width/aspect),w=h*aspect;
             var area=new Rect(box.center.x-w/2,box.center.y-h/2,w,h);
             var f=frames[n];
-            GUI.BeginGroup(area);
+            // This thumbnail is paint only. BeginGroup allocates a control ID
+            // that would be absent on mouse and keyboard events.
+            GUI.BeginClip(area);
             if(f.backdrop)GUI.DrawTexture(new Rect(0,0,w,h),f.backdrop,ScaleMode.ScaleAndCrop);
             foreach(var pair in f.cast.OrderBy(p=>p.Key==f.focus))
             {
@@ -138,7 +140,7 @@ namespace StoryStage.Editor
                 GUI.color=old;
             }
             EditorGUI.DrawRect(PanelRect(n,w,h),new Color(.035f,.05f,.09f,.84f));
-            GUI.EndGroup();
+            GUI.EndClip();
             if(n.lines.Count>1)Text(new Rect(box.x+2,box.yMax-17,48,17),$"{FrameIndex(n)+1}/{n.lines.Count}",Color.white,10,true);
             if(varied.Contains(n))Text(new Rect(box.x+2,box.y,90,18),"Varies",gold,10,true);
         }

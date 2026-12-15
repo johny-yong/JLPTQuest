@@ -37,7 +37,7 @@ namespace JLPTQuest
             Button button = Instantiate(template, template.transform.parent);
             button.name = "Review mistakes";
             button.onClick = new Button.ButtonClickedEvent();
-            button.GetComponentInChildren<TMP_Text>().text = "Review mistakes";
+            button.GetComponentInChildren<TMP_Text>().text = "Battle review";
             var rect = (RectTransform)button.transform;
             float height = rect.anchorMax.y - rect.anchorMin.y;
             var offset = new Vector2(0f, height + 0.015f);
@@ -59,7 +59,7 @@ namespace JLPTQuest
             translation.gameObject.SetActive(!string.IsNullOrWhiteSpace(question.english));
             cue.text = PromptDisplay.Cue(question.instruction);
             cue.gameObject.SetActive(cue.text.Length > 0);
-            rule.text = question.Explain(!result.correct && result.chosenIndex >= 0 &&
+            rule.text = question.Diagnose(!result.correct && result.chosenIndex >= 0 &&
                 result.chosenIndex < result.round.options.Count ? result.round.options[result.chosenIndex] : null);
             tapHint.enabled = false;
 

@@ -20,6 +20,14 @@ namespace JLPTQuest
         Action closed; //Lets the screen underneath refresh its counts once the card goes away
         AudioSource voice;
         int slot;
+        ScrollRect scroll;
+        bool choosingAnswer;
+        Action back;
+        void Back()
+        {
+            if (back != null) back();
+            else Close();
+        }
         List<WordData> cards;
         InkKit kit;
         RectTransform card;
@@ -56,7 +64,7 @@ namespace JLPTQuest
             //Tapping the dim around the card closes it, the card itself blocks the tap
             var outside = root.GetComponent<Button>();
             outside.transition = Selectable.Transition.None;
-            outside.onClick.AddListener(current.Close);
+            outside.onClick.AddListener(current.Back);
             current.BuildCard();
             return current;
         }
@@ -94,7 +102,19 @@ namespace JLPTQuest
         void BuildCard()
         {
             card = (RectTransform)new GameObject("Card", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter)).transform;
-            card.SetParent(transform, false);
+            var window = new GameObject("Paper viewport", typeof(RectTransform), typeof(RectMask2D), typeof(ScrollRect));
+            var area = (RectTransform)window.transform;
+            area.SetParent(transform, false);
+            area.anchorMin = new Vector2(0f, .065f);
+            area.anchorMax = new Vector2(1f, .935f);
+            area.offsetMin = area.offsetMax = Vector2.zero;
+            scroll = window.GetComponent<ScrollRect>();
+            scroll.viewport = area;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 44;
+            card.SetParent(area, false);
+            scroll.content = card;
             card.anchorMin = new Vector2(0.06f, 0.5f);
             card.anchorMax = new Vector2(0.94f, 0.5f);
             card.pivot = new Vector2(0.5f, 0.5f);
@@ -123,14 +143,29 @@ namespace JLPTQuest
             if (!settle) return;
             settle = false;
             LayoutRebuilder.ForceRebuildLayoutImmediate(card);
+            FitPaper();
             PressSquash.AddTo(card);
             if (!entered)
             {
                 entered = true;
-                PanelStreak.In(card, Vector2.down);
+                PanelStreak.In(scroll.viewport, Vector2.down);
                 Motion.Stagger(card, 0.16f, 0.03f, 10);
             }
             else Motion.Stagger(card, 0f, 0.025f, 10);
+        }
+
+        Vector2 lastSize;
+        void OnRectTransformDimensionsChange()
+        {
+            if (scroll && card && scroll.viewport.rect.size != lastSize) settle = true;
+        }
+
+        void FitPaper()
+        {
+            lastSize = scroll.viewport.rect.size;
+            scroll.StopMovement();
+            scroll.vertical = card.rect.height > lastSize.y;
+            card.anchoredPosition = Vector2.up * Mathf.Max(0, (card.rect.height - lastSize.y) * .5f);
         }
 
         TMP_Text Line(string name, string content, TMP_FontAsset face, float size, Color color, float spacing = 0f)
@@ -163,19 +198,35 @@ namespace JLPTQuest
             }
             voice.Stop();
             slot = 0;
+            choosingAnswer = false;
+            back = null;
             Line("Kicker", title, kit ? kit.bold : null, 30f, InkColors.Vermilion, 8f);
             Line("Main", main, kit ? kit.study : null, MainSize(main), InkColors.Ink);
             if (!string.IsNullOrEmpty(hint)) Line("Guide", hint, kit ? kit.body : null, 36f, InkColors.InkSoft);
-            var gap = new GameObject("Gap", typeof(RectTransform), typeof(LayoutElement));
+            var gap = new GameObject("Brush divider", typeof(RectTransform), typeof(LayoutElement));
+            if (kit && kit.underline)
+            {
+                var mark = gap.AddComponent<Image>();
+                mark.sprite = kit.underline;
+                mark.preserveAspect = true;
+                mark.color = InkColors.WithAlpha(InkColors.VermilionDeep, .56f);
+                mark.raycastTarget = false;
+            }
             gap.transform.SetParent(card, false);
-            gap.GetComponent<LayoutElement>().preferredHeight = 8f;
+            gap.GetComponent<LayoutElement>().preferredHeight = 18f;
             settle = true;
         }
 
-        //The first choice on a page is the vermilion one, the rest are lacquer tiles, the same pair as Seal it / Listen again
+        void Answers()
+        {
+            choosingAnswer = true;
+            back = Stop;
+        }
+
+        // Only navigation gets a primary action. Every possible answer uses the same lacquer tile.
         void Choice(string caption, Action action)
         {
-            bool primary = slot++ == 0;
+            bool primary = slot++ == 0 && !choosingAnswer;
             var row = new GameObject(caption, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             row.transform.SetParent(card, false);
             row.GetComponent<LayoutElement>().preferredHeight = primary ? 104f : 92f;
@@ -191,7 +242,12 @@ namespace JLPTQuest
             else bg.color = primary ? InkColors.Vermilion : InkColors.Lacquer;
             var button = row.GetComponent<Button>();
             button.targetGraphic = bg;
-            button.onClick.AddListener(() => action());
+            button.onClick.AddListener(() =>
+            {
+                if (!row.activeInHierarchy || !button.interactable) return;
+                button.interactable = false;
+                action();
+            });
             var label = Line("Caption", caption, kit ? kit.bold : null, primary ? 44f : 38f, primary ? InkColors.OnVermilion : InkColors.Moon);
             label.transform.SetParent(row.transform, false);
             var area = (RectTransform)label.transform;
@@ -227,7 +283,12 @@ namespace JLPTQuest
             Page((kana ? "KANA" : "WORD") + "   ·   " + (i + 1) + " of " + cards.Count,
                 RubyMarkup.StripReadings(w.word), (kana ? w.romaji : reading + "\n" + meaning) +
                 (example ? "\n" + w.example + "   " + w.exampleEnglish : ""));
-            Choice(doneCaption, Close);
+            if (returnDeck != null)
+            {
+                back = () => Deck(returnDeck);
+                Choice("Back to deck", back);
+            }
+            else Choice(doneCaption, Close);
             if (Resources.Load<AudioClip>("Pronunciation/" + w.audioKey))
                 Choice("♪  Listen", () => Speak(w.audioKey));
             if (cards.Count > 1) Choice("Next word", () => Definition((i + 1) % cards.Count));

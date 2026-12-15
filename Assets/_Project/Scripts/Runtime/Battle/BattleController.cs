@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -47,6 +48,7 @@ namespace JLPTQuest
         private StagePlan plan;
         private readonly List<QuestionData> missed = new List<QuestionData>();
         private readonly System.Random reviewRandom = new System.Random();
+        private readonly List<AnswerHistory> battleHistory = new List<AnswerHistory>();
         private int reviewIndex;
         private QuestionRound reviewRound;
         private bool paused;
@@ -117,6 +119,7 @@ namespace JLPTQuest
             Unhook();
             paused = false;
             missed.Clear();
+            battleHistory.Clear();
             reviewRound = null;
             lastMissedGrammar = null;
             Time.timeScale = 1f;
@@ -311,7 +314,12 @@ namespace JLPTQuest
         {
             feedback.Answer(result);
             if (course != null) course.Record(result.round.question, result.correct);
-            else SaveSystem.Progress.RecordTurn(stageId, result);
+            else
+            {
+                SaveSystem.Progress.RecordTurn(stageId, result);
+                var log = SaveSystem.Data.playLog;
+                battleHistory.Add(log[log.Count - 1]);
+            }
             SaveSystem.Save();
             answerTiles.ShowResult(result);
             if (course != null && !result.round.question.playOnShow) Speak(result.round.question.audioKey); //Hear it again with the answer showing
@@ -501,6 +509,12 @@ namespace JLPTQuest
 
         private Action ReviewAction()
         {
+            if (course != null || battleHistory.Count == 0) return RetryAction();
+            return () => StudyPanel.BattleReview(waveLabel.transform, waveLabel.font, database, battleHistory, RetryAction());
+        }
+
+        private Action RetryAction()
+        {
             if (missed.Count == 0) return null;
             return () =>
             {
@@ -524,9 +538,18 @@ namespace JLPTQuest
             }
 
             QuestionData original = missed[reviewIndex++];
-            QuestionData practice = ScrollPlan.ExampleFor(database, original.grammar, original.id) ?? original;
+            var practice = original;
+            if (course == null && !string.IsNullOrEmpty(original.grammar))
+            {
+                var alternatives = database.AllQuestions().Where(q => q.grammar == original.grammar &&
+                    q.format == QuestionFormat.Strike && q.prompt != original.prompt &&
+                    !q.tags.Contains("boss-only") && q.slots.Count == 1 && q.slots[0].wrong.Count > 0);
+                practice = StudyPlan.Sentences(alternatives, SaveSystem.Data, reviewRandom).FirstOrDefault() ?? original;
+            }
             reviewRound = ChoiceBuilder.Build(practice, reviewRandom, config.rules.normal.choices, 0f, reviewIndex);
             reviewRound.source = "post-battle review";
+            reviewRound.isHeart = true;
+            reviewRound.mistakeId = original.id;
             waveLabel.text = "Review " + reviewIndex + "/" + missed.Count;
             questionCard.Show(reviewRound);
             answerTiles.Show(reviewRound.options, practice.format == QuestionFormat.Parry);

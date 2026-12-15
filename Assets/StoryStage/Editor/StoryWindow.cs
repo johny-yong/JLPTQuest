@@ -65,6 +65,12 @@ namespace StoryStage.Editor
         void OnEnable(){Undo.undoRedoPerformed+=Refresh;}
         void OnDisable(){Undo.undoRedoPerformed-=Refresh;}
         void Refresh(){Repaint();}
+        static void EndFieldEdit()
+        {
+            GUI.FocusControl(null);
+            GUIUtility.keyboardControl=0;
+            EditorGUIUtility.editingTextField=false;
+        }
         void Bind(StoryGraph asset)
         {
             indices.Clear();group.Clear();story=asset;selected=asset?asset.entry:null;linkFrom=dragged=null;pan=new Vector2(30,60);zoom=.79f;
@@ -78,7 +84,8 @@ namespace StoryStage.Editor
         {
             group.Clear();selected=n?.id;activeLine=n==null?0:FrameIndex(n);scroll=Vector2.zero;
             if(n!=null&&center)pan=new Vector2(42,84)-n.position*zoom;
-            GUI.FocusControl(null);Repaint();
+            if(Event.current!=null)EndFieldEdit();
+            Repaint();
         }
         void Add(Kind kind,Vector2 point)
         {
@@ -116,10 +123,11 @@ namespace StoryStage.Editor
             {
                 GUILayout.Label("  STORY  STAGE",EditorStyles.boldLabel,GUILayout.Width(106));
                 var chosen=(StoryGraph)EditorGUILayout.ObjectField(story,typeof(StoryGraph),false,GUILayout.Width(172));
-                if(chosen!=story)Bind(chosen);
+                if(chosen!=story){EndFieldEdit();Bind(chosen);}
                 if(GUILayout.Button("New",EditorStyles.toolbarButton,GUILayout.Width(44)))Create();
                 GUILayout.Space(8);
-                mode=GUILayout.Toolbar(mode,new[]{"Graph","Script","Stage","Checks"},EditorStyles.toolbarButton,GUILayout.Width(258));
+                int nextMode=GUILayout.Toolbar(mode,new[]{"Graph","Script","Stage","Checks"},EditorStyles.toolbarButton,GUILayout.Width(258));
+                if(nextMode!=mode){EndFieldEdit();mode=nextMode;}
                 GUILayout.FlexibleSpace();
                 if(story)
                 {
@@ -153,6 +161,22 @@ namespace StoryStage.Editor
             foreach(Kind k in Enum.GetValues(typeof(Kind)))
                 if(GUILayout.Button("+  "+k))Add(k,((canvas.size-new Vector2(W,110))*.5f-pan)/zoom+Vector2.one*(story.nodes.Count%6)*15);
             GUILayout.Space(8);GUILayout.EndArea();
+            // IMGUI numbers controls in draw order. Keep every inspector field
+            // ahead of the changing graph/preview, even on repaint-only passes.
+            GUILayout.BeginArea(inspector);
+            scroll=EditorGUILayout.BeginScrollView(scroll);
+            float prev=EditorGUIUtility.labelWidth;
+            try
+            {
+                EditorGUIUtility.labelWidth=102;
+                Inspector();
+            }
+            finally
+            {
+                EditorGUIUtility.labelWidth=prev;
+                EditorGUILayout.EndScrollView();
+                GUILayout.EndArea();
+            }
             if(mode==0)Graph(canvas);
             else
             {
@@ -160,12 +184,6 @@ namespace StoryStage.Editor
                 if(mode==1)Script();else if(mode==2)Stage(canvas.width-24);else Checks();
                 EditorGUILayout.EndScrollView();GUILayout.EndArea();
             }
-            GUILayout.BeginArea(inspector);
-            scroll=EditorGUILayout.BeginScrollView(scroll);
-            float prev=EditorGUIUtility.labelWidth;EditorGUIUtility.labelWidth=102;
-            Inspector();
-            EditorGUIUtility.labelWidth=prev;
-            EditorGUILayout.EndScrollView();GUILayout.EndArea();
         }
         void Create()
         {
@@ -229,7 +247,8 @@ namespace StoryStage.Editor
                 if(boxing)Handles.DrawSolidRectangleWithOutline(marquee,new Color(.96f,.78f,.5f,.14f),gold);
                 Handles.EndGUI();
             }
-            thumbnails=GUI.Toggle(new Rect(10,9,97,22),thumbnails,"Previews",EditorStyles.miniButton);
+            bool showPreviews=GUI.Toggle(new Rect(10,9,97,22),thumbnails,"Previews",EditorStyles.miniButton);
+            if(showPreviews!=thumbnails){EndFieldEdit();thumbnails=showPreviews;}
             if(thumbnails)ratio=EditorGUI.Popup(new Rect(113,11,70,21),ratio,ratios);
             if(GUI.Button(new Rect(area.width-68,10,57,23),"Fit") && story.nodes.Count>0)
             {
@@ -266,8 +285,7 @@ namespace StoryStage.Editor
                 else if(e.button==2 || (e.button==0&&e.alt))panning=true;
                 else if(e.button==0)
                 {
-                    GUI.FocusControl(null);
-                    EditorGUIUtility.editingTextField=false;
+                    EndFieldEdit();
                     bool extend=e.shift||e.control||e.command;
                     linkFrom=null;
                     foreach(var n in story.nodes)for(int i=0;i<n.Ports;i++)if(Vector2.Distance(Port(n,i),pos)<12){linkFrom=n.id;port=i;}

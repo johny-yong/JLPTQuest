@@ -40,12 +40,39 @@ namespace JLPTQuest
             return words.Where(w => saved.Contains(w.id)).ToList();
         }
 
-        //Grammar points missed at least twice, most missed first
+        // Compare a recent window per point. Repeating a memorised prompt
+        // or taking a hint cannot by itself demonstrate recovery.
         public static List<(string grammar, int misses)> WeakGrammar(SaveData save)
         {
-            return save.playLog.Where(e => !e.correct && !string.IsNullOrEmpty(e.grammar))
-                .GroupBy(e => e.grammar).Where(g => g.Count() >= 2)
-                .OrderByDescending(g => g.Count()).Select(g => (g.Key, g.Count())).ToList();
+            var ranks = new List<(string key, int misses, double risk)>();
+            foreach (var group in save.playLog.Where(e => !string.IsNullOrEmpty(e.grammar) &&
+                (!e.correct || !e.hinted)).GroupBy(e => e.grammar))
+            {
+                var recent = group.Reverse().Take(10).ToList();
+                int misses = recent.Count(e => !e.correct);
+                if (misses < 2) continue;
+                int streak = recent.TakeWhile(e => !e.correct).Count();
+                var recovered = recent.TakeWhile(e => e.correct).ToList();
+                if (recovered.Count >= 3 && recovered.Any(e => !e.familiar) &&
+                    recovered.Select(e => e.prompt ?? e.question).Distinct().Count() >= 2) continue;
+                int box = save.grammarReview.Find(r => r.grammarId == group.Key)?.box ?? 0;
+                double risk = (double)misses / recent.Count + .12 * streak
+                    + .05 * recent.Count(e => !e.correct && !e.familiar) - .04 * box;
+                ranks.Add((group.Key, misses, risk));
+            }
+            return ranks.OrderByDescending(r => r.risk).ThenBy(r => r.key, StringComparer.Ordinal)
+                .Select(r => (r.key, r.misses)).ToList();
+        }
+
+        // Unseen sentences first. Avoid the previous error when another example is available.
+        public static List<QuestionData> Sentences(IEnumerable<QuestionData> pool, SaveData save, Random random)
+        {
+            var last = new Dictionary<string, int>();
+            for (int i = 0; i < save.playLog.Count; i++)
+                last[save.playLog[i].prompt ?? ""] = i;
+            return pool.GroupBy(q => q.prompt).Select(g => g.First())
+                .OrderBy(q => last.TryGetValue(q.prompt ?? "", out int index) ? index : -1)
+                .ThenBy(q => random.Next()).ToList();
         }
 
         //The soonest review after now, 0 when nothing is scheduled at all

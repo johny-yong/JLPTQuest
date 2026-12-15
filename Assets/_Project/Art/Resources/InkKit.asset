@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 115c93c477e46bc46b69905513e00374, type: 3}
   m_Name: InkKit
   m_EditorClassIdentifier: JLPTQuest.Runtime::JLPTQuest.InkKit
+  underline: {fileID: 21300000, guid: 66102bf97bcda194a8cd8220bdf23531, type: 3}
   card: {fileID: 21300000, guid: 17872cc966434a7b9abc4c5215cb3e93, type: 3}
   tile: {fileID: 21300000, guid: 6f2253cc07cd7284a82883e9328cc0d3, type: 3}
   button: {fileID: 21300000, guid: a4b1ec569c689a84eba71ee9edcbe3c5, type: 3}

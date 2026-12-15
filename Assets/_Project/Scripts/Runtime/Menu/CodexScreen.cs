@@ -94,6 +94,17 @@ namespace JLPTQuest
                 case CodexTab.Custom: BuildCustom(); break;
                 default: BuildSeals(); break;
             }
+            UpdateActionRow();
+        }
+
+        // A disabled button still leaves the row's LayoutElement in the Codex stack.
+        // Use activeSelf so returning from Kana can reactivate the hidden row.
+        private void UpdateActionRow()
+        {
+            if (!actionOne || !actionTwo) return;
+            var row = actionOne.transform.parent;
+            if (row && row != transform && row == actionTwo.transform.parent)
+                row.gameObject.SetActive(actionOne.gameObject.activeSelf || actionTwo.gameObject.activeSelf);
         }
 
         //caption null hides the button. A button with no action shows as a dim note
@@ -172,7 +183,7 @@ namespace JLPTQuest
                     if (!lessons.Contains(lesson)) lessons.Add(lesson);
             lessons.Sort();
 
-            int met = 0;
+            int met = 0, mastered = 0;
             int total = 0;
             foreach (int lesson in lessons)
             {
@@ -186,11 +197,12 @@ namespace JLPTQuest
                     if (seen) met++;
                     total++;
                     var record = progress.ReviewRecord(point.id);
+                    if (record?.box == GrammarReviewRecord.MaxBox) mastered++;
                     string mastery = seen && record != null ? StudyPanel.MasteryName(record.box) : null;
                     Row().Show(point, seen, () => StudyPanel.GrammarCard(transform, Font, Database, point, () => Router.OpenScrollAt(point), Refresh), mastery);
                 }
             }
-            countLabel.text = met + " / " + total + " grammar points seen";
+            countLabel.text = "N5 course  ·  " + met + "/" + total + " seen  ·  " + mastered + " mastered";
 
             var weak = StudyPlan.WeakGrammar(Save).Select(w => w.grammar).Take(4).ToList();
             if (weak.Count > 0)
@@ -203,18 +215,18 @@ namespace JLPTQuest
             var notebook = Save.mistakes.Select(Database.GetQuestion).Where(q => q != null).ToList();
             var words = StudyPlan.MissedWords(Save, Database.words);
             int total = notebook.Count + words.Count;
-            countLabel.text = total == 0 ? "Nothing to fix" : total + (total == 1 ? " mistake to fix" : " mistakes to fix");
+            countLabel.text = total == 0 ? (weak.Count > 0 ? "Keep practising" : "Nothing to fix") : total + (total == 1 ? " mistake to fix" : " mistakes to fix");
 
             if (total + weak.Count == 0)
             {
                 Row().Show("No mistakes yet", "Wrong answers from battles land here, ready to fix.", false, null);
                 return;
             }
-            if (total > 0) SetAction(actionOne, "Practise all  ·  " + total, () => StudyPanel.PractiseMistakes(transform, Font, Database, Refresh));
+            if (total > 0) SetAction(actionOne, "Practise  ·  " + (Mathf.Min(10, notebook.Count) + Mathf.Min(5, words.Count)), () => StudyPanel.PractiseMistakes(transform, Font, Database, Refresh));
 
             if (weak.Count > 0)
             {
-                Heading("MOST MISSED GRAMMAR");
+                Heading("GRAMMAR TO REVISIT");
                 foreach (var (point, misses) in weak)
                     Row().Show(point.name, point.pattern, true, () => StudyPanel.GrammarCard(transform, Font, Database, point, () => Router.OpenScrollAt(point), Refresh), "missed " + misses + "×");
             }

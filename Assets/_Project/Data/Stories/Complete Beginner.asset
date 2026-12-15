@@ -88,7 +88,7 @@ MonoBehaviour:
   - id: 017b2f96971243a0bdb9e0d4b7028319
     title: Reply2
     kind: 0
-    position: {x: 317.9114, y: 46.751034}
+    position: {x: 317.9114, y: 45.907166}
     notes: 
     chapter: 
     lines:
@@ -112,13 +112,13 @@ MonoBehaviour:
       speed: 0
       cues:
       - effect: 2
-        timing: 1
+        timing: 0
         parallel: 0
-        seconds: 0.35
+        seconds: 0.2
         delay: 0
         actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
         expression: 
-        position: {x: 0.74, y: 0}
+        position: {x: 2, y: 0}
         amount: 1
         sprite: {fileID: 0}
         background: {fileID: 0}

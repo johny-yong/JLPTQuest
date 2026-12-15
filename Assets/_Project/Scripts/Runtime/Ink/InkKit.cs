@@ -10,6 +10,7 @@ namespace JLPTQuest
     [CreateAssetMenu(menuName = "JLPT Quest/Ink Kit")]
     public class InkKit : ScriptableObject
     {
+        public Sprite underline;
         public Sprite card;    //ScrollPaper, the washi card
         public Sprite tile;    //TileShade, tinted lacquer for normal buttons
         public Sprite button;  //Vermilion, the main button

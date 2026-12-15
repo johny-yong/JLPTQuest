@@ -104,9 +104,11 @@ namespace JLPTQuest
         private TMP_Text reviewLabel, reviewNote;
 
         //The card says what's waiting, so the tap is never a surprise
+        float nextReviewCheck;
         private void RefreshReview()
         {
             if (reviewLabel == null || Router == null) return;
+            nextReviewCheck = Time.unscaledTime + 30f;
             var due = StudyPanel.Summary(Router.Database);
             if (due.Total > 0)
             {
@@ -141,6 +143,7 @@ namespace JLPTQuest
         void Update()
         {
             if (!IsOpen) return;
+            if (!StudyPanel.Visible && Time.unscaledTime >= nextReviewCheck) RefreshReview();
             var frames = Router?.Companion?.homeFrames;
             if (companionArt == null || frames == null || frames.Length == 0) return;
             if (talking)
