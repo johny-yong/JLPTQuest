@@ -133,10 +133,12 @@ namespace JLPTQuest
                 talking = false;
                 idleTime = 0f;
             }
-            idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.homeIdle)) % frames.Length;
-            int index = (int)idleTime;
+            var data = Router.Companion;
+            var pose = data.Animation(data.slots.homeIdle);
+            idleTime += Time.deltaTime * Mathf.Max(1f, data.animationSpeeds.homeIdle);
+            int index = pose.FrameAt((int)idleTime);
             if (blend == null) blend = new FrameBlend(companionArt);
-            blend.Show(frames[index], Router.Companion.blendIdleFrames && frames.Length > 1 ? frames[(index + 1) % frames.Length] : null, idleTime - index);
+            blend.Show(frames[index], Router.Companion.blendIdleFrames && frames.Length > 1 ? frames[pose.FrameAt((int)idleTime + 1)] : null, idleTime - Mathf.Floor(idleTime));
         }
 
         public override void Open()

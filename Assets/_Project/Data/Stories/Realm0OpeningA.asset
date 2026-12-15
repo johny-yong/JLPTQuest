@@ -24,16 +24,178 @@ MonoBehaviour:
   - id: f8f6c345111746a6b282506568dc8ffe
     title: Dialogue 1
     kind: 0
-    position: {x: 144.72572, y: 131.6456}
+    position: {x: -4.2115316, y: 77.08445}
     notes: 
     chapter: 
     lines:
     - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
       expression: Talking
       afterTyping: Idle
-      text: Holy shit fuck you man
+      text: Over here! Over here!
       translation: 
-      reply: Whoa what is with the attitude!
+      reply: Wait... Wait up...
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 0
+        timing: 0
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 6
+        timing: 0
+        parallel: 0
+        seconds: 0.3
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 6
+        timing: 0
+        parallel: 0
+        seconds: 0.3
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 8cd9c9c276064d15b03d220be61a28a4
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: b2bc0e8d1a45494a96603387db5fd332
+    title: End 2
+    kind: 5
+    position: {x: 501.1131, y: 326.56863}
+    notes: To be attached to BattleStoryManager. Always press Return To Caller for
+      these types.
+    chapter: 
+    lines: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+    destination: {fileID: 11400000, guid: f7460a5812b23b24ba0d4e68934f0afa, type: 2}
+  - id: 8cd9c9c276064d15b03d220be61a28a4
+    title: Dialogue 2
+    kind: 0
+    position: {x: -4.504216, y: 320.7643}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Frustrated
+      afterTyping: FrustratedIdle
+      text: You are just too slow! Are you taking this seriously?
+      translation: 
+      reply: You are just too fast... (pant)
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 57315abadd524230ba4f02345389e693
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: 57315abadd524230ba4f02345389e693
+    title: Dialogue 4
+    kind: 0
+    position: {x: 239.72859, y: 318.46503}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: "Well, anyway! This is the base of the tower, how nostalgic!\t"
+      translation: 
+      reply: I am getting nervous...
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: ConfusionIdle
+      afterTyping: 
+      text: You are getting nervous before you even began?
+      translation: 
+      reply: I am afraid that I can't even past the first realm...
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 13
+        timing: 1
+        parallel: 0
+        seconds: 1
+        delay: 0
+        actor: {fileID: 0}
+        expression: 
+        position: {x: 0.74, y: 0.9}
+        amount: 2.03
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: '?'
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Ah, I see. Be not afraid, this tower is very lenient. If you fail, just
+        try again! Most importantly, don't rush yourself
+      translation: 
+      reply: Thank you for the encouragement.
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Without further ado, let's begin! If I remember correctly, realm 0 teaches
+        you the Kanas beginning from Hiragana, then Katakana, whilst teaching you
+        some simple vocabs along the way.
+      translation: 
+      reply: Alright, here I go!
       voice: {fileID: 0}
       speed: 0
       cues: []
@@ -42,21 +204,6 @@ MonoBehaviour:
     rules: []
     any: 0
     next: b2bc0e8d1a45494a96603387db5fd332
-    otherwise: 
-    outcome: 
-    destination: {fileID: 0}
-  - id: b2bc0e8d1a45494a96603387db5fd332
-    title: End 2
-    kind: 5
-    position: {x: 430.82288, y: 120.48528}
-    notes: 
-    chapter: 
-    lines: []
-    choices: []
-    actions: []
-    rules: []
-    any: 0
-    next: 
     otherwise: 
     outcome: 
     destination: {fileID: 0}

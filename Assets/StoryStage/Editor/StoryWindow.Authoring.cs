@@ -14,6 +14,60 @@ namespace StoryStage.Editor
         Cue movingCue;
         Vector2 grabOffset;
         [SerializeField] List<Fact> simulated = new List<Fact>();
+        [SerializeField] List<string> openFolds = new List<string>();
+
+        /*
+            Which rows are open lives here instead of Unity's own expanded flags, so nothing outside this window can shut them.
+            Keys use the node's id rather than its index, so they survive nodes being added or removed.
+        */
+        string FoldKey(SerializedProperty p)
+        {
+            var path=p.propertyPath;
+            const string head="nodes.Array.data[";
+            if(path.StartsWith(head))
+            {
+                int close=path.IndexOf(']');
+                if(int.TryParse(path.Substring(head.Length,close-head.Length),out int i)&&i<story.nodes.Count)return story.nodes[i].id+path.Substring(close+1);
+            }
+            return path;
+        }
+        void SetOpen(SerializedProperty p,bool open)
+        {
+            var key=FoldKey(p);
+            if(!open)openFolds.Remove(key);
+            else if(!openFolds.Contains(key))openFolds.Add(key);
+        }
+        //Drawn as a toggle so it never grabs keyboard focus, a stray arrow or Enter key while editing used to close it
+        bool FoldRow(SerializedProperty p,string label)
+        {
+            bool open=openFolds.Contains(FoldKey(p));
+            var rect=EditorGUILayout.GetControlRect(false,18,EditorStyles.foldout,GUILayout.MinWidth(40));
+            bool now=GUI.Toggle(rect,open,label,EditorStyles.foldout);
+            if(now!=open)SetOpen(p,now);
+            return now;
+        }
+        //Open rows follow their item when a list is reordered, instead of staying on the same slot number
+        void Reindex(SerializedProperty list,Func<int,int> map)
+        {
+            string prefix=FoldKey(list)+".Array.data[";
+            var moved=new List<string>();
+            for(int k=openFolds.Count-1;k>=0;k--)
+            {
+                var key=openFolds[k];
+                if(!key.StartsWith(prefix))continue;
+                int close=key.IndexOf(']',prefix.Length);
+                if(close<0||!int.TryParse(key.Substring(prefix.Length,close-prefix.Length),out int i))continue;
+                openFolds.RemoveAt(k);
+                int to=map(i);
+                if(to>=0)moved.Add(prefix+to+key.Substring(close));
+            }
+            foreach(var key in moved)if(!openFolds.Contains(key))openFolds.Add(key);
+        }
+        static string Shorten(string text,int max=46)
+        {
+            text=(text??"").Replace('\n',' ');
+            return text.Length<=max?text:text.Substring(0,max-1)+"…";
+        }
         static void Field(SerializedProperty root,string key,string label=null)
         {
             var p=root.FindPropertyRelative(key);
@@ -30,14 +84,24 @@ namespace StoryStage.Editor
             p.objectReferenceValue=index==0?null:actors[index-1];
             var actor=p.objectReferenceValue as ActorProfile;
             if(!actor)return;
-            var names=new[]{"Keep pose"}.Concat(actor.expressions.Select(x=>x.name??"")).ToArray();
+            var names=new[]{"Keep pose"}.Concat(actor.Expressions.Where(x=>x!=null&&!string.IsNullOrWhiteSpace(x.name)).Select(x=>x.name).Distinct()).ToArray();
             var pose=item.FindPropertyRelative("expression");
-            int ix=EditorGUILayout.Popup("Expression",Mathf.Max(0,Array.IndexOf(names,pose.stringValue)),names);
-            pose.stringValue=ix==0?"":names[ix];
-            var after=item.FindPropertyRelative("afterTyping");
-            if(after==null)return;
-            int end=EditorGUILayout.Popup("After typing",Mathf.Max(0,Array.IndexOf(names,after.stringValue)),names);
-            after.stringValue=end==0?"":names[end];
+            void Choose(string label, SerializedProperty field)
+            {
+                int index = string.IsNullOrEmpty(field.stringValue) ? 0 : Array.IndexOf(names, field.stringValue);
+                // Opening a graph with a missing or temporarily unlinked pose must not erase its key.
+                var options = names;
+                if (index < 0)
+                {
+                    index = names.Length;
+                    options = names.Concat(new[] { "Missing / " + field.stringValue }).ToArray();
+                }
+                int choice = EditorGUILayout.Popup(label, index, options);
+                if (choice != index) field.stringValue = choice == 0 ? "" : names[choice];
+            }
+            Choose("Expression", pose);
+            var after = item.FindPropertyRelative("afterTyping");
+            if (after != null) Choose("After typing", after);
         }
         void Cues(SerializedProperty list,bool timing)
         {
@@ -45,15 +109,16 @@ namespace StoryStage.Editor
             {
                 var p=list.GetArrayElementAtIndex(i);
                 var type=p.FindPropertyRelative("effect");
+                bool open;
                 using(new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
                 {
                     using(new EditorGUILayout.HorizontalScope())
                     {
-                        p.isExpanded=EditorGUILayout.Foldout(p.isExpanded,(i+1)+"  "+type.enumDisplayNames[type.enumValueIndex],true);
-                        if(i>0 && GUILayout.Button("↑",GUILayout.Width(27))){list.MoveArrayElement(i,i-1);return;}
-                        if(GUILayout.Button("−",GUILayout.Width(27))){list.DeleteArrayElementAtIndex(i);return;}
+                        open=FoldRow(p,(i+1)+"  "+type.enumDisplayNames[type.enumValueIndex]);
+                        if(i>0 && GUILayout.Button("↑",GUILayout.Width(27))){int at=i;list.MoveArrayElement(at,at-1);Reindex(list,x=>x==at?at-1:x==at-1?at:x);return;}
+                        if(GUILayout.Button("−",GUILayout.Width(27))){int at=i;list.DeleteArrayElementAtIndex(at);Reindex(list,x=>x==at?-1:x>at?x-1:x);return;}
                     }
-                    if(!p.isExpanded) continue;
+                    if(!open) continue;
                     Field(p,"effect");
                     var k=(Effect)type.enumValueIndex;
                     if(timing)Field(p,"timing");
@@ -91,7 +156,7 @@ namespace StoryStage.Editor
             {
                 int i=list.arraySize++;
                 var p=list.GetArrayElementAtIndex(i);
-                p.boxedValue=new Cue();p.isExpanded=true;
+                p.boxedValue=new Cue();SetOpen(p,true);
             }
         }
         void Lines(SerializedProperty lines,bool simple)
@@ -101,16 +166,18 @@ namespace StoryStage.Editor
                 var p=lines.GetArrayElementAtIndex(i);
                 using(new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
                 {
+                    bool open=true;
                     using(new EditorGUILayout.HorizontalScope())
                     {
+                        int at=i;
                         if(simple)GUILayout.Label("Line "+(i+1),EditorStyles.boldLabel);
-                        else p.isExpanded=EditorGUILayout.Foldout(p.isExpanded,(i+1)+"   "+p.FindPropertyRelative("text").stringValue,true);
-                        if(i>0&&GUILayout.Button("↑",GUILayout.Width(26))){lines.MoveArrayElement(i,i-1);return;}
-                        if(i<lines.arraySize-1&&GUILayout.Button("↓",GUILayout.Width(26))){lines.MoveArrayElement(i,i+1);return;}
-                        if(GUILayout.Button("+",GUILayout.Width(26))){lines.InsertArrayElementAtIndex(i+1);var insert=lines.GetArrayElementAtIndex(i+1);insert.boxedValue=new Beat();insert.isExpanded=true;return;}
-                        if(GUILayout.Button("−",GUILayout.Width(26))){lines.DeleteArrayElementAtIndex(i);return;}
+                        else open=FoldRow(p,(i+1)+"   "+Shorten(p.FindPropertyRelative("text").stringValue));
+                        if(i>0&&GUILayout.Button("↑",GUILayout.Width(26))){lines.MoveArrayElement(at,at-1);Reindex(lines,x=>x==at?at-1:x==at-1?at:x);return;}
+                        if(i<lines.arraySize-1&&GUILayout.Button("↓",GUILayout.Width(26))){lines.MoveArrayElement(at,at+1);Reindex(lines,x=>x==at?at+1:x==at+1?at:x);return;}
+                        if(GUILayout.Button("+",GUILayout.Width(26))){Reindex(lines,x=>x>at?x+1:x);lines.InsertArrayElementAtIndex(at+1);var insert=lines.GetArrayElementAtIndex(at+1);insert.boxedValue=new Beat();SetOpen(insert,true);return;}
+                        if(GUILayout.Button("−",GUILayout.Width(26))){lines.DeleteArrayElementAtIndex(at);Reindex(lines,x=>x==at?-1:x>at?x-1:x);return;}
                     }
-                    if(!simple&&!p.isExpanded)continue;
+                    if(!open)continue;
                     ActorField(p);Field(p,"text","Dialogue");Field(p,"reply","Continue text");
                     if(!simple)
                     {
@@ -122,7 +189,7 @@ namespace StoryStage.Editor
             if(GUILayout.Button("+  Line"))
             {
                 var p=lines.GetArrayElementAtIndex(lines.arraySize++);
-                p.boxedValue=new Beat();p.isExpanded=true;
+                p.boxedValue=new Beat();SetOpen(p,true);
             }
         }
         void Destination(SerializedProperty p,string label)
@@ -254,7 +321,7 @@ namespace StoryStage.Editor
             foreach(var pair in frame.cast.OrderBy(k=>k.Key==frame.focus))
             {
                 var spr=pair.Key.Still(pair.Value.pose);if(!spr)continue;
-                var dest=FigureRect(pair.Value,spr,w,h);
+                var dest=FigureRect(pair.Key,pair.Value,spr,w,h);
                 var uv=spr.rect;uv.x/=spr.texture.width;uv.width/=spr.texture.width;uv.y/=spr.texture.height;uv.height/=spr.texture.height;
                 if(pair.Value.flip){uv.x+=uv.width;uv.width=-uv.width;}
                 var old=GUI.color;

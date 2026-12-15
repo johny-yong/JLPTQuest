@@ -107,14 +107,15 @@ namespace StoryStage.Editor
             }
         }
 
-        static Rect FigureRect(Figure f,Sprite sprite,float w,float h)
+        static Rect FigureRect(ActorProfile actor,Figure f,Sprite sprite,float w,float h)
         {
             float baseY=w/h>1.18f?.205f:.174f;
             float layer=h*(.922f-baseY);
             float full=layer*f.scale;
             float height=full*Mathf.Lerp(.87f,1,Mathf.InverseLerp(.48f,1.04f,w/layer));
             float width=height*sprite.rect.width/sprite.rect.height;
-            return new Rect(w*f.pos.x-width/2,h*(1-baseY)-f.pos.y*layer-(full-height)*.76f-height,width,height);
+            var position=actor.StagePosition(f.pos);
+            return new Rect(w*position.x-width/2,h*(1-baseY)-position.y*layer-(full-height)*.76f-height,width,height);
         }
         void DrawFrame(Node n,Rect cardRect)
         {
@@ -133,7 +134,7 @@ namespace StoryStage.Editor
                 if(pair.Value.flip){uv.x+=uv.width;uv.width=-uv.width;}
                 var old=GUI.color;
                 if(f.focus && pair.Key!=f.focus)GUI.color=new Color(.62f,.62f,.62f);
-                GUI.DrawTextureWithTexCoords(FigureRect(pair.Value,spr,w,h),spr.texture,uv);
+                GUI.DrawTextureWithTexCoords(FigureRect(pair.Key,pair.Value,spr,w,h),spr.texture,uv);
                 GUI.color=old;
             }
             EditorGUI.DrawRect(PanelRect(n,w,h),new Color(.035f,.05f,.09f,.84f));

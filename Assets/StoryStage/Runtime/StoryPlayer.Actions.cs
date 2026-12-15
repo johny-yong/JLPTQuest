@@ -36,7 +36,9 @@ namespace StoryStage
         void Pose(Performer a,string key)
         {
             if(string.IsNullOrEmpty(key))return;
-            a.pose=a.data.Find(key);a.view.sprite=a.data.Still(key);a.start=Time.unscaledTime;
+            var next = a.data.Find(key);
+            if (next != null && next == a.pose && next.loop && next.loopStart > 0 && a.visible) return;
+            a.pose=next;a.view.sprite=a.data.Still(key);a.start=Time.unscaledTime;
         }
         void Focus(ActorProfile focus)
         {
@@ -53,14 +55,14 @@ namespace StoryStage
                 {
                     var frames=a.pose.frames;
                     int i=(int)((Time.unscaledTime-a.start)*a.pose.fps);
-                    a.view.sprite=frames[a.pose.loop?i%frames.Length:Mathf.Min(i,frames.Length-1)];
+                    a.view.sprite=frames[a.pose.FrameAt(i)];
                 }
                 var sprite=a.view.sprite;
                 if(!sprite) { a.view.enabled=false; continue; }
                 a.view.enabled=true;
                 a.light=Mathf.MoveTowards(a.light,a.target,Time.unscaledDeltaTime*3.5f);
                 a.view.color=new Color(a.light,a.light,a.light,a.alpha);
-                rect.anchorMin=rect.anchorMax=a.position;
+                rect.anchorMin=rect.anchorMax=a.data.StagePosition(a.position);
                 float h=castLayer.rect.height*a.zoom;
                 // Reduce extreme cropping on tall phones without changing the actor's authored anchor.
                 float aspect=castLayer.rect.width/Mathf.Max(1,castLayer.rect.height);

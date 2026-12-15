@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d8012bdb45bce46a3fd7c1f4c9e4f9, type: 3}
+  m_Name: Realm0EndingA
+  m_EditorClassIdentifier: StoryStage.Runtime::StoryStage.StoryGraph
+  storyId: be1306fe298f434693942d6419161960
+  title: Realm0OpeningB
+  entry: dc3f4273d2f0464c96ce561cfefee48a
+  skin: {fileID: 11400000, guid: 18f99f0289d71344788116a5a28f5cab, type: 2}
+  background: {fileID: 2800000, guid: 9bbc9110b9e54b9daf9c07b05e73f6c3, type: 3}
+  cast:
+  - {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+  defaults: []
+  nodes:
+  - id: dc3f4273d2f0464c96ce561cfefee48a
+    title: Dialogue 1
+    kind: 0
+    position: {x: -11.392426, y: 132.48947}
+    notes: 
+    chapter: 
+    lines:
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: How is it? Not too bad right?
+      translation: 
+      reply: Yea, it went by surprisingly smooth.
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 0
+        timing: 0
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 6
+        timing: 0
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 6
+        timing: 0
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 13
+        timing: 1
+        parallel: 1
+        seconds: 1
+        delay: 0
+        actor: {fileID: 0}
+        expression: 
+        position: {x: 0.74, y: 0.8}
+        amount: 2
+        sprite: {fileID: 21300018, guid: 93e1c0b2f4a3463fa0c815da98caf9f1, type: 3}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Do not get too full yourself though, the difficulty increases as you
+        continue climbing. Please be careful!
+      translation: 
+      reply: Yes ma'am!
+      voice: {fileID: 0}
+      speed: 0
+      cues: []
+    - actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+      expression: Talking
+      afterTyping: Idle
+      text: Alright, then let's continue to move on! LET'S GO!
+      translation: 
+      reply: There she goes again...
+      voice: {fileID: 0}
+      speed: 0
+      cues:
+      - effect: 15
+        timing: 2
+        parallel: 0
+        seconds: 0.35
+        delay: 0
+        actor: {fileID: 0}
+        expression: 
+        position: {x: 0.5, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+      - effect: 2
+        timing: 2
+        parallel: 1
+        seconds: 0.1
+        delay: 0
+        actor: {fileID: 11400000, guid: a18f4abbaa1367e42a95143cfeb2423a, type: 2}
+        expression: Idle
+        position: {x: 2, y: 0}
+        amount: 1
+        sprite: {fileID: 0}
+        background: {fileID: 0}
+        audio: {fileID: 0}
+        prefab: {fileID: 0}
+        key: 
+        value: 
+        rewardId: 
+        color: {r: 1, g: 1, b: 1, a: 1}
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 1cd291062f9c4c73871054a0db6ea55d
+    otherwise: 
+    outcome: 
+    destination: {fileID: 0}
+  - id: 1cd291062f9c4c73871054a0db6ea55d
+    title: End 2
+    kind: 5
+    position: {x: 272.15192, y: 141.77213}
+    notes: 
+    chapter: 
+    lines: []
+    choices: []
+    actions: []
+    rules: []
+    any: 0
+    next: 
+    otherwise: 
+    outcome: 
+    destination: {fileID: 11400000, guid: 2ab9ece4f80196448a1a5b350c3a4e5d, type: 2}

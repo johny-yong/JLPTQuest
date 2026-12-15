@@ -90,18 +90,25 @@ namespace JLPTQuest
             bool loops = clip.loops || forceLoop;
             if (frameTime >= count)
             {
-                if (loops) frameTime %= count;
-                else if (returnToNext && !string.IsNullOrEmpty(clip.next)) { SelectClip(clip.next); clip = Clip; count = clip.frames.Length; }
+                if (clip.storyPose != null && clip.loops)
+                {
+                    int start = Mathf.Clamp(clip.storyPose.loopStart, 0, count - 1);
+                    int length = count - start;
+                    int period = clip.storyPose.pingPong ? Mathf.Max(1, 2 * (length - 1)) : length;
+                    frameTime = start + (frameTime - start) % period;
+                }
+                else if (loops) frameTime %= count;
+                else if (returnToNext && !string.IsNullOrEmpty(clip.next)) { SelectClip(clip.next); clip = Clip; if (!clip.HasFrames) return; count = clip.frames.Length; }
                 else { frameTime = count - 0.001f; playing = false; }
             }
-            int index = Mathf.Clamp((int)frameTime, 0, count - 1);
+            int index = clip.storyPose?.FrameAt((int)frameTime) ?? Mathf.Clamp((int)frameTime, 0, count - 1);
             if (index != lastFrame && index == clip.contactFrame) hitFlash = 0.25f;
             lastFrame = index;
             hitFlash -= Time.deltaTime;
 
             //Blend only on loops, like the game (action clips always hard-cut)
-            Sprite next = blend && clip.loops && count > 1 ? clip.frames[(index + 1) % count] : null;
-            frameBlend.Show(clip.frames[index], next, frameTime - index);
+            Sprite next = blend && clip.loops && count > 1 ? clip.frames[clip.storyPose?.FrameAt((int)frameTime + 1) ?? (index + 1) % count] : null;
+            frameBlend.Show(clip.frames[index], next, frameTime - Mathf.Floor(frameTime));
             Fit(clip.frames[index]);
         }
 
@@ -168,15 +175,16 @@ namespace JLPTQuest
             var clip = Clip;
             if (clip.HasFrames)
             {
-                int index = Mathf.Clamp((int)frameTime, 0, clip.frames.Length - 1);
+                int index = clip.storyPose?.FrameAt((int)frameTime) ?? Mathf.Clamp((int)frameTime, 0, clip.frames.Length - 1);
                 var sprite = clip.frames[index];
                 GUILayout.Label("Frame " + index + " / " + (clip.frames.Length - 1) + "   " + (sprite != null ? sprite.name : "missing"), normal);
                 GUILayout.Label("Unique drawings " + CountUnique(clip.frames) + "   Length " + (clip.frames.Length / Fps).ToString("0.00") + " s", normal);
                 if (sprite != null) GUILayout.Label("Frame size " + sprite.rect.width + " x " + sprite.rect.height, normal);
                 if (clip.contactFrame >= 0) GUILayout.Label("Hit frame " + clip.contactFrame + (hitFlash > 0f ? "   HIT!" : ""), normal);
 
-                float scrub = GUILayout.HorizontalSlider(frameTime, 0f, clip.frames.Length - 0.001f, GUILayout.Height(40));
-                if (!Mathf.Approximately(scrub, frameTime)) { frameTime = scrub; playing = false; }
+                float shown = clip.storyPose != null ? index : frameTime;
+                float scrub = GUILayout.HorizontalSlider(shown, 0f, clip.frames.Length - 0.001f, GUILayout.Height(40));
+                if (!Mathf.Approximately(scrub, shown)) { frameTime = scrub; playing = false; }
 
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button("|<", button)) { frameTime = Mathf.Floor(frameTime) - 1f; if (frameTime < 0) frameTime += clip.frames.Length; playing = false; }

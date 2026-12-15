@@ -90,14 +90,7 @@ namespace JLPTQuest.EditorTools
             var data=Load<CompanionData>("Data/Companions/Ryu.asset");
             var ryu=Make<ActorProfile>(Data+"Ryu.asset",a=>{
                 a.displayName=data.displayName;a.portrait=data.portrait;
-                void Pose(string name,Sprite[] frames,float fps,bool loop=true)
-                {
-                    if(frames!=null&&frames.Length>0)a.expressions.Add(new ActorProfile.Pose{name=name,frames=frames,fps=fps,loop=loop});
-                }
-                Pose("Idle",data.homeFrames,data.animationSpeeds.homeIdle);
-                Pose("Talking",data.homeTalkFrames,data.animationSpeeds.homeTalk);
-                Pose("Cheer",data.cheerFrames,15,false);Pose("Startled",data.hurtFrames,14,false);
-                Pose("Guard",data.blockFrames,15,false);
+                a.animationSource = data;
             });
             var spirit=Make<ActorProfile>(Data+"Nora.asset",a=>{
                 a.displayName="Nora";a.portrait=Load<Sprite>("Art/Resources/Enemies/nora-kana.png");

@@ -48,10 +48,12 @@ namespace JLPTQuest
             if (!IsOpen) return;
             var frames = Router?.Companion?.idleFrames;
             if (art == null || frames == null || frames.Length == 0) return;
-            idleTime = (idleTime + Time.deltaTime * Mathf.Max(1f, Router.Companion.animationSpeeds.companionPageIdle)) % frames.Length;
-            int index = (int)idleTime;
+            var data = Router.Companion;
+            var pose = data.Animation(data.slots.pageIdle);
+            idleTime += Time.deltaTime * Mathf.Max(1f, data.animationSpeeds.companionPageIdle);
+            int index = pose.FrameAt((int)idleTime);
             if (blend == null) blend = new FrameBlend(chibi);
-            blend.Show(frames[index], Router.Companion.blendIdleFrames && frames.Length > 1 ? frames[(index + 1) % frames.Length] : null, idleTime - index);
+            blend.Show(frames[index], Router.Companion.blendIdleFrames && frames.Length > 1 ? frames[pose.FrameAt((int)idleTime + 1)] : null, idleTime - Mathf.Floor(idleTime));
         }
 
         public override void Open()

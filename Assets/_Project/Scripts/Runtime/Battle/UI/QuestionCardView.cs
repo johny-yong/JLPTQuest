@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -18,11 +19,13 @@ namespace JLPTQuest
 
         private QuestionRound round;
 
-        Button dictionary;
+        WordTapper tapper;
+        List<WordData> lookups; //Words in this sentence you can tap for a meaning, null when there are none
 
         void DisableGlossary()
         {
-            if (dictionary != null) dictionary.enabled = false;
+            lookups = null;
+            if (tapper != null) tapper.enabled = false;
         }
 
         public void EnableGlossary(ContentDatabase database)
@@ -34,13 +37,14 @@ namespace JLPTQuest
                 sentence.Contains(RubyMarkup.StripReadings(w.word)) &&
                 !answers.Contains(ContentText.Comparable(w.word))).ToList();
             if (words.Count == 0) return;
+            //Highlight exactly which words have a card, and open the one that was tapped
+            prompt.Markup = PromptDisplay.WithBlanks(WordLinks.Mark(question.prompt, words));
+            lookups = words;
             var label = prompt.GetComponent<TMP_Text>();
             label.raycastTarget = true;
-            if (dictionary == null) dictionary = prompt.gameObject.AddComponent<Button>();
-            dictionary.enabled = true;
-            dictionary.transition = Selectable.Transition.None;
-            dictionary.onClick.RemoveAllListeners();
-            dictionary.onClick.AddListener(() => StudyPanel.Glossary(transform, label.font, words));
+            if (tapper == null) tapper = prompt.gameObject.AddComponent<WordTapper>();
+            tapper.enabled = true;
+            tapper.onWord = index => StudyPanel.Glossary(transform, label.font, words, index);
             SetCue(false);
         }
 
@@ -81,8 +85,8 @@ namespace JLPTQuest
             if (!string.IsNullOrWhiteSpace(english))
                 cue = "<i><color=" + InkColors.ToTag(InkColors.Ink) + ">" + english + "</color></i>" + (cue.Length > 0 ? "\n" + cue : string.Empty);
 
-            if (dictionary != null && dictionary.enabled && !withTranslation && !round.isHeart)
-                cue += (cue.Length > 0 ? "   ·   " : "") + "Tap the sentence for meanings";
+            if (lookups != null && !withTranslation && !round.isHeart)
+                cue += (cue.Length > 0 ? "   ·   " : "") + "Tap a marked word for its meaning";
             instruction.text = cue;
             instruction.gameObject.SetActive(cue.Length > 0);
         }

@@ -19,6 +19,9 @@ namespace JLPTQuest
         List<WordData> cards;
         bool placement, practice;
         int score;
+        InkKit kit;
+        RectTransform card;
+        bool entered, settle;
         static SaveData Save => SaveSystem.Data;
 
         public static StudyItem Record(string id)
@@ -40,11 +43,56 @@ namespace JLPTQuest
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
-            root.GetComponent<Image>().color = new Color32(19, 30, 51, 253);
+            root.GetComponent<Image>().color = InkColors.WithAlpha(InkColors.NightDeep, 0.9f);
             current = root.AddComponent<StudyPanel>();
             current.font = font;
+            current.kit = InkKit.Get();
             current.voice = root.GetComponent<AudioSource>();
+            current.BuildCard();
             return current;
+        }
+
+        //One washi card in the middle, the same as the new kana card in battle. Every page is drawn inside it
+        void BuildCard()
+        {
+            card = (RectTransform)new GameObject("Card", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter)).transform;
+            card.SetParent(transform, false);
+            card.anchorMin = new Vector2(0.06f, 0.5f);
+            card.anchorMax = new Vector2(0.94f, 0.5f);
+            card.pivot = new Vector2(0.5f, 0.5f);
+            card.sizeDelta = Vector2.zero;
+            var paper = card.GetComponent<Image>();
+            if (kit != null && kit.card != null)
+            {
+                paper.sprite = kit.card;
+                paper.type = Image.Type.Sliced;
+                paper.pixelsPerUnitMultiplier = 3.5f;
+            }
+            else paper.color = InkColors.Washi;
+            var layout = card.GetComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(64, 64, 60, 56);
+            layout.spacing = 14f;
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            card.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        }
+
+        //Pages are built in one go (title, then choices), so the motion waits until the whole page exists
+        void LateUpdate()
+        {
+            if (!settle) return;
+            settle = false;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(card);
+            PressSquash.AddTo(card);
+            if (!entered)
+            {
+                entered = true;
+                PanelStreak.In(card, Vector2.down);
+                Motion.Stagger(card, 0.16f, 0.03f, 10);
+            }
+            else Motion.Stagger(card, 0f, 0.025f, 10);
         }
 
         public static void Open(Transform host, TMP_FontAsset font, ContentDatabase db, Action then, Action tower)
@@ -57,12 +105,16 @@ namespace JLPTQuest
             panel.Menu();
         }
 
-        public static void Glossary(Transform host, TMP_FontAsset font, List<WordData> words)
+        public static void Glossary(Transform host, TMP_FontAsset font, List<WordData> words, int start = 0)
         {
             if (Visible || words.Count == 0) return;
             var panel = Create(host, font);
             panel.cards = words;
-            panel.Definition(0);
+            //Tapping the dim around the card goes back to the battle
+            var outside = panel.gameObject.AddComponent<Button>();
+            outside.transition = Selectable.Transition.None;
+            outside.onClick.AddListener(panel.Close);
+            panel.Definition(Mathf.Clamp(start, 0, words.Count - 1));
         }
 
         void Close()
@@ -81,57 +133,76 @@ namespace JLPTQuest
             finish();
         }
 
-        RectTransform Box(string title, float bottom, float top)
+        TMP_Text Line(string name, string content, TMP_FontAsset face, float size, Color color, float spacing = 0f)
         {
-            var rect = (RectTransform)new GameObject(title, typeof(RectTransform)).transform;
-            rect.SetParent(transform, false);
-            rect.anchorMin = new Vector2(.09f, bottom);
-            rect.anchorMax = new Vector2(.91f, top);
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-            return rect;
-        }
-
-        TMP_Text TextAt(RectTransform rect, string content, float size)
-        {
-            var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = font;
-            label.color = new Color32(251, 241, 216, 255);
+            var label = new GameObject(name, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            label.transform.SetParent(card, false);
+            label.font = face != null ? face : font;
+            label.fontSize = size;
+            label.color = color;
+            label.characterSpacing = spacing;
             label.alignment = TextAlignmentOptions.Center;
             label.raycastTarget = false;
-            label.enableAutoSizing = true;
-            label.fontSizeMin = 22;
-            label.fontSizeMax = size;
             label.text = content;
             return label;
         }
 
+        //Single kana get the big Discovery-card size, sentences come down so they still fit on two lines
+        static float MainSize(string main)
+        {
+            int length = string.IsNullOrEmpty(main) ? 0 : main.Length;
+            return length <= 2 ? 150f : length <= 4 ? 118f : length <= 10 ? 80f : length <= 22 ? 62f : 50f;
+        }
+
         void Page(string title, string main, string hint)
         {
-            foreach (Transform child in transform)
+            foreach (Transform child in card)
             {
                 child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
             }
             voice.Stop();
             slot = 0;
-            TextAt(Box("Lesson", .85f, .93f), title, 42).color = new Color32(245, 194, 117, 255);
-            TextAt(Box("Prompt", .68f, .84f), main, 88);
-            TextAt(Box("Guide", .55f, .68f), hint, 40);
+            Line("Kicker", title, kit ? kit.bold : null, 30f, InkColors.Vermilion, 8f);
+            Line("Main", main, kit ? kit.study : null, MainSize(main), InkColors.Ink);
+            if (!string.IsNullOrEmpty(hint)) Line("Guide", hint, kit ? kit.body : null, 36f, InkColors.InkSoft);
+            var gap = new GameObject("Gap", typeof(RectTransform), typeof(LayoutElement));
+            gap.transform.SetParent(card, false);
+            gap.GetComponent<LayoutElement>().preferredHeight = 8f;
+            settle = true;
         }
 
+        //The first choice on a page is the vermilion one, the rest are lacquer tiles, the same pair as Seal it / Listen again
         void Choice(string caption, Action action)
         {
-            float top = .535f - slot++ * .079f;
-            var rect = Box(caption, top - .066f, top);
-            var bg = rect.gameObject.AddComponent<Image>();
-            bg.color = slot == 1 ? new Color32(167, 58, 43, 255) : new Color32(43, 67, 89, 255);
-            var button = rect.gameObject.AddComponent<Button>();
+            bool primary = slot++ == 0;
+            var row = new GameObject(caption, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            row.transform.SetParent(card, false);
+            row.GetComponent<LayoutElement>().preferredHeight = primary ? 104f : 92f;
+            var bg = row.GetComponent<Image>();
+            Sprite sprite = kit == null ? null : primary ? kit.button : kit.tile;
+            if (sprite != null)
+            {
+                bg.sprite = sprite;
+                bg.type = Image.Type.Sliced;
+                bg.pixelsPerUnitMultiplier = 0.7777778f;
+                bg.color = primary ? Color.white : InkColors.Lacquer;
+            }
+            else bg.color = primary ? InkColors.Vermilion : InkColors.Lacquer;
+            var button = row.GetComponent<Button>();
             button.targetGraphic = bg;
             button.onClick.AddListener(() => action());
-            var label = Box("Caption", .08f, .92f);
-            label.SetParent(rect, false);
-            label.offsetMin = label.offsetMax = Vector2.zero;
-            TextAt(label, caption, 40);
+            var label = Line("Caption", caption, kit ? kit.bold : null, primary ? 44f : 38f, primary ? InkColors.OnVermilion : InkColors.Moon);
+            label.transform.SetParent(row.transform, false);
+            var area = (RectTransform)label.transform;
+            area.anchorMin = Vector2.zero;
+            area.anchorMax = Vector2.one;
+            area.offsetMin = new Vector2(28f, 0f);
+            area.offsetMax = new Vector2(-28f, 0f);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 24f;
+            label.fontSizeMax = label.fontSize;
+            settle = true;
         }
 
         void Speak(string key)
@@ -311,14 +382,16 @@ namespace JLPTQuest
             progress.lookups++;
             bool kana = w.id.StartsWith("kana-");
             string reading = Save.hideRomaji || progress.level >= 3 ? w.reading : w.reading + "   ·   " + w.romaji;
-            Page((kana ? "KANA" : "WORDS") + "   /   " + (i + 1) + " of " + cards.Count,
-                RubyMarkup.StripReadings(w.word), (kana ? w.romaji : reading + "\n" + w.meaning) +
+            string meaning = "<size=125%><color=" + InkColors.ToTag(InkColors.Ink) + ">" + w.meaning + "</color></size>";
+            Page((kana ? "KANA" : "WORD") + "   ·   " + (i + 1) + " of " + cards.Count,
+                RubyMarkup.StripReadings(w.word), (kana ? w.romaji : reading + "\n" + meaning) +
                 (database == null || string.IsNullOrEmpty(w.example) ? "" : "\n" + w.example + "   " + w.exampleEnglish));
+            if (database == null) Choice("Back to battle", Close);
             if (Resources.Load<AudioClip>("Pronunciation/" + w.audioKey))
-                Choice("Listen", () => Speak(w.audioKey));
+                Choice("♪  Listen", () => Speak(w.audioKey));
             if (cards.Count > 1)
             {
-                Choice("Next", () => Definition((i + 1) % cards.Count));
+                Choice(database == null ? "Next word" : "Next", () => Definition((i + 1) % cards.Count));
                 if (database == null) Choice("Previous", () => Definition((i + cards.Count - 1) % cards.Count));
             }
             Choice(progress.saved ? "Remove bookmark" : "Bookmark", () => { progress.saved = !progress.saved; Definition(i); });
@@ -328,7 +401,6 @@ namespace JLPTQuest
                 Choice("Test me", () => { placement = false; practice = true; Quiz(i); });
                 Choice("Back to collections", Library);
             }
-            else Choice("Resume battle", Close);
         }
     }
 }

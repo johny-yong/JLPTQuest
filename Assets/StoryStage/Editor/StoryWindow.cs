@@ -292,7 +292,7 @@ namespace StoryStage.Editor
                 }
                 e.Use();Repaint();
             }
-            if(e.type==EventType.KeyDown && GUIUtility.keyboardControl==0 && !EditorGUIUtility.editingTextField && GUIUtility.hotControl==0 && !boxing && dragged==null && linkFrom==null)
+            if(inside && e.type==EventType.KeyDown && GUIUtility.keyboardControl==0 && !EditorGUIUtility.editingTextField && GUIUtility.hotControl==0 && !boxing && dragged==null && linkFrom==null)
             {
                 if(e.keyCode==KeyCode.Delete && Pick!=null){Remove(Pick);e.Use();}
                 else if((e.control||e.command)&&e.keyCode==KeyCode.A)

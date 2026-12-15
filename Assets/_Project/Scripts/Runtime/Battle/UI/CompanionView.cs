@@ -69,7 +69,9 @@ namespace JLPTQuest
                 frames = new[] { companion.idleFrames, companion.attackFrames, companion.blockFrames, companion.hurtFrames, companion.cheerFrames,
                     companion.risingFrames?.Length > 0 ? companion.risingFrames : companion.attackFrames,
                     companion.sealFrames?.Length > 0 ? companion.sealFrames : companion.attackFrames };
-                if (System.Array.TrueForAll(frames, clip => clip != null && clip.Length > 0))
+                sequence = 0;
+                frameTime = 0f;
+                if (frames[0].Length > 0)
                 {
                     portrait.sprite = frames[0][0];
                     portrait.preserveAspect = true;
@@ -92,16 +94,18 @@ namespace JLPTQuest
             if (frames == null) return;
             frameTime += Time.deltaTime * BattleFps();
             int index = (int)frameTime;
-            if (index >= frames[sequence].Length)
+            if (sequence != 0 && index >= frames[sequence].Length)
             {
                 float excess = (frameTime - frames[sequence].Length) / BattleFps();
                 sequence = 0;
-                frameTime = excess * BattleFps() % frames[0].Length;
+                frameTime = excess * BattleFps();
                 index = (int)frameTime;
             }
+            var idle = companion.Animation(companion.slots.battleIdle);
+            if (sequence == 0) index = idle.FrameAt((int)frameTime);
             bool blendIdle = sequence == 0 && companion.blendIdleFrames && frames[0].Length > 1;
             if (blend == null) blend = new FrameBlend(portrait);
-            blend.Show(frames[sequence][index], blendIdle ? frames[0][(index + 1) % frames[0].Length] : null, frameTime - index);
+            blend.Show(frames[sequence][index], blendIdle ? frames[0][idle.FrameAt((int)frameTime + 1)] : null, frameTime - Mathf.Floor(frameTime));
             FitAspect(frames[sequence][index]);
         }
 
@@ -122,7 +126,7 @@ namespace JLPTQuest
 
         private bool PlayFrames(int clip)
         {
-            if (frames == null) return false;
+            if (frames == null || frames[clip].Length == 0) return false;
             sequence = clip;
             frameTime = 0f;
             portrait.sprite = frames[clip][0];
@@ -150,7 +154,7 @@ namespace JLPTQuest
         {
             get
             {
-                if (frames == null) return 0f;
+                if (frames == null || (sequence != 1 && sequence != 5 && sequence != 6)) return 0f;
                 Vector3Int contact = companion.attackContactFrames;
                 int frame = sequence == 5 ? contact.y : sequence == 6 ? contact.z : contact.x;
                 return Mathf.Clamp(frame, 0, frames[sequence].Length - 1) / BattleFps();
