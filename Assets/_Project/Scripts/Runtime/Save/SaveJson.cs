@@ -46,6 +46,7 @@ namespace JLPTQuest
             if (data.grammarSeen == null) data.grammarSeen = new List<string>();
             if (data.grammarReview == null) data.grammarReview = new List<GrammarReviewRecord>();
             if (data.mistakes == null) data.mistakes = new List<string>();
+            if (data.decks == null) data.decks = new List<CustomDeck>();
             var knownGrammar = new HashSet<string>(StringComparer.Ordinal);
             data.grammarReview.RemoveAll(record => record == null || string.IsNullOrWhiteSpace(record.grammarId) ||
                 !knownGrammar.Add(record.grammarId));

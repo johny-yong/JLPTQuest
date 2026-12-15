@@ -90,12 +90,39 @@ namespace JLPTQuest
                 image.raycastTarget = true;
                 foreach (var label in reviewLayer.GetComponentsInChildren<TMP_Text>(true))
                 {
-                    if (label.name == "Label") label.text = "Study now";
-                    if (label.name == "Note") label.text = "Review grammar, words and mistakes.";
+                    if (label.name == "Label") reviewLabel = label;
+                    if (label.name == "Note") reviewNote = label;
                 }
-                var review = reviewLayer.GetComponent<Button>() ?? reviewLayer.gameObject.AddComponent<Button>();
+                var review = reviewLayer.GetComponent<Button>();
+                if (review == null) review = reviewLayer.gameObject.AddComponent<Button>(); //Not ??, Unity's fake null slips past it
                 review.targetGraphic = image;
-                review.onClick.AddListener(() => StudyPanel.OpenReview(transform, speech.font, Router.Database));
+                //One tap and you're reviewing. Browsing grammar, mistakes and decks lives in the Codex
+                review.onClick.AddListener(() => StudyPanel.StartDaily(transform, speech.font, Router.Database, RefreshReview));
+            }
+        }
+
+        private TMP_Text reviewLabel, reviewNote;
+
+        //The card says what's waiting, so the tap is never a surprise
+        private void RefreshReview()
+        {
+            if (reviewLabel == null || Router == null) return;
+            var due = StudyPanel.Summary(Router.Database);
+            if (due.Total > 0)
+            {
+                reviewLabel.text = "Review  ·  " + due.Total + " due";
+                var parts = new List<string>();
+                if (due.grammar > 0) parts.Add(due.grammar + " grammar");
+                if (due.words > 0) parts.Add(due.words + (due.words == 1 ? " word" : " words"));
+                if (due.mistakes > 0) parts.Add(due.mistakes + (due.mistakes == 1 ? " mistake" : " mistakes"));
+                parts.Add(StudyPlan.Minutes(due.Total));
+                if (reviewNote) reviewNote.text = string.Join("  ·  ", parts);
+            }
+            else
+            {
+                reviewLabel.text = "All caught up";
+                if (reviewNote) reviewNote.text = due.nextDue == 0 ? "Win battles and your reviews start here." :
+                    "Next review " + StudyPlan.Until(new System.TimeSpan(due.nextDue - System.DateTime.UtcNow.Ticks)) + ".";
             }
         }
 
@@ -152,6 +179,7 @@ namespace JLPTQuest
             continueButton.interactable = next != null;
             bool allCleared = next != null && progress.AllCleared(floors);
 
+            RefreshReview();
             continueLabel.text = allCleared ? "Rematch" : "Continue";
             if (next == null) continueDetail.text = "Sync the content first";
             else if (allCleared) continueDetail.text = "Realm " + Router.Realm + " cleared  ·  chase the missing stars";

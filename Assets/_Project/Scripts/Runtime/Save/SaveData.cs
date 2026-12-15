@@ -29,7 +29,17 @@ namespace JLPTQuest
         public List<GrammarReviewRecord> grammarReview = new List<GrammarReviewRecord>();
         public List<AnswerHistory> playLog = new List<AnswerHistory>();
         public List<string> mistakes = new List<string>();
+        public List<CustomDeck> decks = new List<CustomDeck>(); //The player's own study decks, the Codex's Custom tab
         public SettingsData settings = new SettingsData();
+    }
+
+    //A study deck the player put together. Cards are word ids for now, the list can hold grammar ids later
+    [Serializable]
+    public class CustomDeck
+    {
+        public string id, name;
+        public List<string> cards = new List<string>();
+        public long createdUtcTicks;
     }
 
     [Serializable]

@@ -1,27 +1,30 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace JLPTQuest
 {
+    /*
+        The study card: one washi card over a night dim, built from code with the Ink kit so it matches the prefabs.
+        Daily review, practice rounds, word cards, grammar cards and custom decks all draw through Page and Choice.
+        Battle opens it for word lookups, Home for the daily review, the Codex for everything else.
+    */
     public partial class StudyPanel : MonoBehaviour
     {
         static StudyPanel current;
         public static bool Visible => current != null;
         TMP_FontAsset font;
         ContentDatabase database;
-        Action finish, climb;
+        Action closed; //Lets the screen underneath refresh its counts once the card goes away
         AudioSource voice;
         int slot;
         List<WordData> cards;
-        bool placement, practice;
-        int score;
         InkKit kit;
         RectTransform card;
         bool entered, settle;
+        string doneCaption = "Done"; //"Back to battle" when a battle opened it
         static SaveData Save => SaveSystem.Data;
 
         public static StudyItem Record(string id)
@@ -35,9 +38,9 @@ namespace JLPTQuest
             return item;
         }
 
-        static StudyPanel Create(Transform host, TMP_FontAsset font)
+        static StudyPanel Create(Transform host, TMP_FontAsset font, ContentDatabase db, Action closed)
         {
-            var root = new GameObject("Ryū • Study", typeof(RectTransform), typeof(Image), typeof(AudioSource));
+            var root = new GameObject("Ryū • Study", typeof(RectTransform), typeof(Image), typeof(AudioSource), typeof(Button));
             var rect = (RectTransform)root.transform;
             rect.SetParent(host.GetComponentInParent<Canvas>().rootCanvas.transform, false);
             rect.anchorMin = Vector2.zero;
@@ -46,10 +49,45 @@ namespace JLPTQuest
             root.GetComponent<Image>().color = InkColors.WithAlpha(InkColors.NightDeep, 0.9f);
             current = root.AddComponent<StudyPanel>();
             current.font = font;
+            current.database = db;
+            current.closed = closed;
             current.kit = InkKit.Get();
             current.voice = root.GetComponent<AudioSource>();
+            //Tapping the dim around the card closes it, the card itself blocks the tap
+            var outside = root.GetComponent<Button>();
+            outside.transition = Selectable.Transition.None;
+            outside.onClick.AddListener(current.Close);
             current.BuildCard();
             return current;
+        }
+
+        //Battle: the player tapped a marked word in the sentence
+        public static void Glossary(Transform host, TMP_FontAsset font, List<WordData> words, int start = 0)
+        {
+            if (Visible || words.Count == 0) return;
+            var panel = Create(host, font, null, null);
+            panel.doneCaption = "Back to battle";
+            panel.cards = words;
+            panel.Definition(Mathf.Clamp(start, 0, words.Count - 1));
+        }
+
+        //Codex: a found Word Seal, a missed word or a bookmark
+        public static void WordCards(Transform host, TMP_FontAsset font, ContentDatabase db, List<WordData> words, int start, Action closed)
+        {
+            if (Visible || words.Count == 0) return;
+            var panel = Create(host, font, db, closed);
+            panel.cards = words;
+            panel.Definition(Mathf.Clamp(start, 0, words.Count - 1));
+        }
+
+        void Close()
+        {
+            if (current != this) return;
+            SaveSystem.Save();
+            current = null;
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+            closed?.Invoke();
         }
 
         //One washi card in the middle, the same as the new kana card in battle. Every page is drawn inside it
@@ -93,44 +131,6 @@ namespace JLPTQuest
                 Motion.Stagger(card, 0.16f, 0.03f, 10);
             }
             else Motion.Stagger(card, 0f, 0.025f, 10);
-        }
-
-        public static void Open(Transform host, TMP_FontAsset font, ContentDatabase db, Action then, Action tower)
-        {
-            if (Visible) return;
-            var panel = Create(host, font);
-            panel.database = db;
-            panel.finish = then;
-            panel.climb = tower;
-            panel.Menu();
-        }
-
-        public static void Glossary(Transform host, TMP_FontAsset font, List<WordData> words, int start = 0)
-        {
-            if (Visible || words.Count == 0) return;
-            var panel = Create(host, font);
-            panel.cards = words;
-            //Tapping the dim around the card goes back to the battle
-            var outside = panel.gameObject.AddComponent<Button>();
-            outside.transition = Selectable.Transition.None;
-            outside.onClick.AddListener(panel.Close);
-            panel.Definition(Mathf.Clamp(start, 0, words.Count - 1));
-        }
-
-        void Close()
-        {
-            SaveSystem.Save();
-            current = null;
-            gameObject.SetActive(false);
-            Destroy(gameObject);
-        }
-
-        void Enter(bool guided)
-        {
-            Save.beginnerTower = false;
-            Save.guided = guided;
-            Close();
-            finish();
         }
 
         TMP_Text Line(string name, string content, TMP_FontAsset face, float size, Color color, float spacing = 0f)
@@ -214,167 +214,7 @@ namespace JLPTQuest
             if (voice.clip) voice.Play();
         }
 
-        void Menu()
-        {
-            Page("REALM 0   /   THE AWAKENING", "Where shall we start?", "Learn hiragana with Ryū and face Rakugaki on Floor 15.");
-            Choice("I’m new to Japanese", () =>
-            {
-                Save.beginnerTower = true;
-                Save.guided = true;
-                Close();
-                climb();
-            });
-            Choice("Study cards", () => StartCourse(false));
-            Choice("Check my kana", () => StartCourse(true));
-            Choice("Practice and bookmarks", Library);
-            Choice("Start Floor 1 with guidance", () => Enter(true));
-            Choice("I’m ready for normal battles", () => Enter(false));
-        }
-
-        static List<WordData> Kana(bool katakana)
-        {
-            var list = new List<WordData>();
-            foreach (var section in KanaChart.Sections.Take(3))
-            foreach (var entry in section.entries)
-            {
-                if (entry.IsBlank) continue;
-                string glyph = katakana ? entry.Katakana : entry.kana;
-                list.Add(new WordData { id = "kana-" + glyph, word = glyph, reading = glyph,
-                    romaji = entry.romaji, meaning = entry.romaji, audioKey = "kana-" + entry.kana });
-            }
-            return list;
-        }
-
-        void StartCourse(bool check)
-        {
-            practice = false;
-            placement = check;
-            score = 0;
-            cards = Kana(false).Take(5).ToList();
-            if (check)
-            {
-                cards.AddRange(Kana(true).Take(5));
-                Quiz(0);
-                return;
-            }
-            cards.AddRange(database.words.Where(w => w.dojoOrder > 0).OrderBy(w => w.dojoOrder));
-            if (Save.dojoStep >= cards.Count) { Sentence(); return; }
-            Page("RYŪ'S FIRST LESSON", "あ   ア   雨", "あ and ア both sound like “a”. The kanji 雨 means “rain”.");
-            Choice("Learn five vowel sounds", () => Teach(Save.dojoStep));
-            Choice("Back", Menu);
-        }
-
-        void Teach(int i)
-        {
-            if (i >= cards.Count) { Sentence(); return; }
-            var w = cards[i];
-            Page("THE AWAKENING   /   " + (i + 1) + " of " + cards.Count,
-                RubyMarkup.StripReadings(w.word), w.id.StartsWith("kana-") ? "This sound is “" + w.romaji + "”." :
-                w.reading + "   ·   " + w.romaji + "\n" + w.meaning);
-            Speak(w.audioKey);
-            Choice("Try it", () => Quiz(i));
-            Choice("Listen again", () => Speak(w.audioKey));
-            Choice("Back to lessons", Menu);
-        }
-
-        void Quiz(int i)
-        {
-            var w = cards[i];
-            bool kana = w.id.StartsWith("kana-");
-            var pool = cards.Where(x => x.id.StartsWith("kana-") == kana && x.meaning != w.meaning).ToList();
-            if (practice && pool.Count == 0)
-                pool = (kana ? Kana(false) : database.words).Where(x => x.meaning != w.meaning).ToList();
-            if (pool.Count == 0) { Menu(); return; }
-            var other = pool[UnityEngine.Random.Range(0, pool.Count)];
-            Page(placement ? "KANA CHECK" : "RECOVER THE SEAL", RubyMarkup.StripReadings(w.word),
-                kana ? "Which sound does this make?" : "What does this mean?");
-            var pair = new[] { w, other };
-            if (UnityEngine.Random.value < .5f) Array.Reverse(pair);
-            foreach (var answer in pair) Choice(answer.meaning, () => Resolve(i, answer == w));
-            Choice("Back to lessons", Menu);
-        }
-
-        void Resolve(int i, bool right)
-        {
-            var word = cards[i];
-            var item = Record(word.id);
-            if (database && database.words.Exists(w => w.id == word.id)) item.Review(right, DateTime.UtcNow);
-            else item.level = right ? Mathf.Min(5, item.level + 1) : 0;
-            if (right) score++;
-            if (!placement && !practice && right) Save.dojoStep = i + 1;
-            SaveSystem.Save();
-            if (placement)
-            {
-                if (i + 1 < cards.Count) { Quiz(i + 1); return; }
-                Page("VOWEL CHECK", score + " / " + cards.Count, score >= 8 ? "Try the first sentence with Ryū." : "Try the five vowels with Ryū.");
-                Choice(score >= 8 ? "First sentence" : "Start learning", () => { if (score >= 8) Sentence(); else StartCourse(false); });
-                Choice("Back", Menu);
-                return;
-            }
-            Page(right ? "SEAL RECOVERED" : "TRY AGAIN", RubyMarkup.StripReadings(word.word), word.romaji + "   ·   " + word.meaning);
-            Speak(word.audioKey);
-            if (practice)
-            {
-                Choice(right ? "Next challenge" : "Try again", () => Quiz(right ? (i + 1) % cards.Count : i));
-                Choice("View card", () => Definition(i));
-                Choice("Back", Library);
-                return;
-            }
-            Choice(right ? "Continue" : "Try again", () => { if (right) Teach(i + 1); else Quiz(i); });
-            Choice("Back to lessons", Menu);
-        }
-
-        void Sentence()
-        {
-            Page("YOUR FIRST SENTENCE", "わたし は 学生 です。", "watashi wa gakusei desu\nI am a student. Here は sounds like wa and marks the topic.");
-            Speak("first");
-            Choice("Change one word", () => SentenceTrial(false));
-            Choice("Listen again", () => Speak("first"));
-            Choice("Replay the lessons", () => { Save.dojoStep = 0; StartCourse(false); });
-            Choice("Back", Menu);
-        }
-
-        void SentenceTrial(bool retry)
-        {
-            Page("RYŪ'S CHALLENGE", "わたし は ＿ です。", retry ? "学生 means student. Find the teacher." : "Tell Ryū “I am a teacher.”");
-            Choice("学生   gakusei", () => SentenceTrial(true));
-            Choice("先生   sensei", () =>
-            {
-                Page("FIRST SENTENCE COMPLETE", "わたし は 先生 です。", "watashi wa sensei desu\nI am a teacher. Try your first battle without a timer.");
-                Speak("second");
-                Choice("Enter Floor 1", () => Enter(true));
-                Choice("Back to lessons", Menu);
-            });
-            Choice("Back", Menu);
-        }
-
-        void Library()
-        {
-            Page("PRACTICE", "Pick a collection", "Practice here without losing your place.");
-            Choice("Hiragana", () => { cards = Kana(false); Definition(0); });
-            Choice("Katakana", () => { cards = Kana(true); Definition(0); });
-            Choice("Vocabulary", () => WordBank(0));
-            Choice("Bookmarks", () =>
-            {
-                cards = Kana(false).Concat(Kana(true)).Concat(database.words)
-                    .Where(w => Save.study.Exists(x => x.id == w.id && x.saved)).ToList();
-                if (cards.Count > 0) Definition(0);
-                else
-                {
-                    Page("BOOKMARKS", "No bookmarks yet", "Bookmark a word or sound to save it here.");
-                    Choice("Back", Library);
-                }
-            });
-            Choice("Back to lessons", Menu);
-        }
-
-        void WordBank(int offset)
-        {
-            cards = database.words.Where(w => w.lesson <= 1 || database.stages.Any(stage =>
-                stage.lessons.Contains(w.lesson) && SaveSystem.Progress.IsUnlocked(stage, database.stages))).ToList();
-            if (cards.Count > 0) Definition(offset);
-        }
-
+        //One word: reading, meaning, example, and the things you can do with it
         void Definition(int i)
         {
             var w = cards[i];
@@ -383,24 +223,16 @@ namespace JLPTQuest
             bool kana = w.id.StartsWith("kana-");
             string reading = Save.hideRomaji || progress.level >= 3 ? w.reading : w.reading + "   ·   " + w.romaji;
             string meaning = "<size=125%><color=" + InkColors.ToTag(InkColors.Ink) + ">" + w.meaning + "</color></size>";
+            bool example = database != null && !string.IsNullOrEmpty(w.example);
             Page((kana ? "KANA" : "WORD") + "   ·   " + (i + 1) + " of " + cards.Count,
                 RubyMarkup.StripReadings(w.word), (kana ? w.romaji : reading + "\n" + meaning) +
-                (database == null || string.IsNullOrEmpty(w.example) ? "" : "\n" + w.example + "   " + w.exampleEnglish));
-            if (database == null) Choice("Back to battle", Close);
+                (example ? "\n" + w.example + "   " + w.exampleEnglish : ""));
+            Choice(doneCaption, Close);
             if (Resources.Load<AudioClip>("Pronunciation/" + w.audioKey))
                 Choice("♪  Listen", () => Speak(w.audioKey));
-            if (cards.Count > 1)
-            {
-                Choice(database == null ? "Next word" : "Next", () => Definition((i + 1) % cards.Count));
-                if (database == null) Choice("Previous", () => Definition((i + cards.Count - 1) % cards.Count));
-            }
+            if (cards.Count > 1) Choice("Next word", () => Definition((i + 1) % cards.Count));
             Choice(progress.saved ? "Remove bookmark" : "Bookmark", () => { progress.saved = !progress.saved; Definition(i); });
             if (!kana) Choice(Save.hideRomaji ? "Show romaji" : "Hide romaji", () => { Save.hideRomaji = !Save.hideRomaji; Definition(i); });
-            if (database != null)
-            {
-                Choice("Test me", () => { placement = false; practice = true; Quiz(i); });
-                Choice("Back to collections", Library);
-            }
         }
     }
 }
